@@ -35,6 +35,7 @@ table.m td.c{cursor:pointer}table.m td.c:hover{background:var(--acc2)}
 .bubble{border-radius:12px;padding:10px 12px;margin:8px 0;max-width:90%}
 .me{background:var(--acc2);margin-left:auto}.tu{background:var(--card);border:1px solid var(--line)}
 .legend{font-size:13px}
+#lessonBar button{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:15px;cursor:pointer}#lessonBar button.on{background:var(--ink);color:var(--bg)}
 .sticky{position:sticky;top:var(--navh,56px);z-index:4;box-shadow:0 4px 12px rgba(0,0,0,.08)}
 table.g3{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}table.g3 td,table.g3 th{border:1px solid var(--line);padding:4px 6px;vertical-align:top;text-align:left}
 table.g3 td.fm{font-size:13px;line-height:1.5;white-space:nowrap}table.g3 td.pl{color:var(--ink)}table.g3 td.done{background:#d8f3e3;color:#0c5a2e;font-weight:600}
@@ -43,12 +44,13 @@ table.g3 td.cur{outline:3px solid var(--mid);outline-offset:-3px}
 </style>
 </head>
 <body><main>
-<h1>Урок 1. Скелет языка</h1>
-<p class="muted" style="margin:0">Версия 1.9 · 26.11.2026</p>
-<p class="muted">Европейский португальский · метод «глагольной таблицы» · приветствия, глаголы <b>falar</b> (говорить), <b>morar</b> (жить), <b>trabalhar</b> (работать) в трёх временах.</p>
+<div id="lessonBar" style="display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 8px"></div>
+<h1 id="lTitle">Урок 1. Скелет языка</h1>
+<p class="muted" style="margin:0">Версия 2.0 · 01.12.2026</p>
+<p class="muted" id="lDesc"></p>
 <nav id="nav">
 <button data-t="today">📅 Сегодня</button>
-<button data-t="greet" class="on">1. Приветствия</button>
+<button data-t="greet" class="on" id="tab1">1. Приветствия</button>
 <button data-t="matrix">2. Таблица</button>
 <button data-t="phr">3. Фразы</button>
 <button data-t="drill">4. Тренажёр</button>
@@ -85,13 +87,13 @@ table.g3 td.cur{outline:3px solid var(--mid);outline-offset:-3px}
 <section id="t-matrix">
 <div class="card">
 <h2>Глагольная таблица</h2>
-<p class="muted">Главная схема урока. Нажмите на любую клетку, чтобы послушать. Вопрос задаётся интонацией, отрицание — словом <b>não</b> (нáу(н)) перед глаголом. Сочетание «(н)» в транскрипции означает носовой звук.</p>
+<div class="muted" id="gramBox"></div>
 <label>Глагол</label>
-<select id="verbSel"><option value="falar">falar — говорить</option><option value="morar">morar — жить</option><option value="trabalhar">trabalhar — работать</option></select>
+<select id="verbSel"></select>
 <div id="matrix" style="margin-top:10px"></div>
 </div>
 <div class="card">
-<h2>Вопрос и отрицание</h2>
+<h2 id="qnTitle">Вопрос и отрицание</h2>
 <div id="qnList"></div>
 </div>
 </section>
@@ -104,7 +106,7 @@ table.g3 td.cur{outline:3px solid var(--mid);outline-offset:-3px}
 <section id="t-drill">
 <div class="card sticky" id="gridCard">
 <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><b>Глагол:</b>
-<select id="dVerbSel" style="width:auto"><option value="falar">falar — говорить</option><option value="morar">morar — жить</option><option value="trabalhar">trabalhar — работать</option></select>
+<select id="dVerbSel" style="width:auto"></select>
 <button class="b s" id="gClear" style="margin:0;padding:5px 10px;font-size:14px">Очистить таблицу</button></div>
 <div id="grid"></div>
 </div>
@@ -219,13 +221,73 @@ const PHR=[
 {pt:"Não trabalho amanhã.",tr:"Нáу(н) трабáлью амынья́(н).",ru:"Завтра я не работаю."}
 ];
 
+/* ===================== УРОК 2: ser / estar ===================== */
+VERBS.ser={ru:"быть (постоянно)",obj:{pt:["estudante","estudante","estudante","estudantes","estudantes"],tr:["штудáнт","штудáнт","штудáнт","штудáнтш","штудáнтш"],ru:""},
+ pres:[["sou","со"],["és","эш"],["é","э"],["somos","сóмуш"],["são","сáу(н)"]],
+ past:[["fui","фуй"],["foste","фóшт"],["foi","фой"],["fomos","фóмуш"],["foram","фóрау(н)"]],
+ inf:["ser","сэр"],
+ ruf:{pres:["студент","студент","студент","студенты","студенты"],past:["был студентом","был студентом","был студентом","были студентами","были студентами"],fut:["буду студентом","будешь студентом","будет студентом","будем студентами","будут студентами"]}};
+VERBS.estar={ru:"быть, находиться (временно)",obj:{pt:"em casa",tr:"ай(н) кáза",ru:""},
+ pres:[["estou","штó"],["estás","шташ"],["está","шта"],["estamos","штáмуш"],["estão","штáу(н)"]],
+ past:[["estive","штив"],["estiveste","штивэ́шт"],["esteve","штэв"],["estivemos","штивэ́муш"],["estiveram","штивэ́рау(н)"]],
+ inf:["estar","штар"],
+ ruf:{pres:["дома","дома","дома","дома","дома"],past:["был дома","был дома","был дома","были дома","были дома"],fut:["буду дома","будешь дома","будет дома","будем дома","будут дома"]}};
+const L2_INTRO=[
+{pt:"Quem?",tr:"Кай(н)?",ru:"Кто?"},
+{pt:"Onde?",tr:"Óнд?",ru:"Где?"},
+{pt:"Quando?",tr:"Куáнду?",ru:"Когда?"},
+{pt:"O quê?",tr:"У кэ?",ru:"Что?"},
+{pt:"Porquê?",tr:"Пуркэ́?",ru:"Почему?"},
+{pt:"Como?",tr:"Кóму?",ru:"Как?"},
+{pt:"Como estás?",tr:"Кóму шташ?",ru:"Как дела? (Как ты?)"},
+{pt:"Estou bem, obrigado.",tr:"Штó бай(н), обригáду.",ru:"Хорошо, спасибо."}
+];
+const L2_QN=[
+{pt:"Eu sou estudante.",tr:"Эу со штудáнт.",ru:"Я студент. (кто я — ser)"},
+{pt:"Eu estou em casa.",tr:"Эу штó ай(н) кáза.",ru:"Я дома. (где я сейчас — estar)"},
+{pt:"Sou da Ucrânia.",tr:"Со да Укрáнья.",ru:"Я из Украины. (откуда — ser)"},
+{pt:"Estou cansado.",tr:"Штó кансáду.",ru:"Я устал. (как себя чувствую сейчас — estar)"}
+];
+const L2_PHR=[
+{pt:"Onde estás?",tr:"Óнд шташ?",ru:"Где ты?"},
+{pt:"Estou em casa.",tr:"Штó ай(н) кáза.",ru:"Я дома."},
+{pt:"Quem é ele?",tr:"Кай(н) э эл?",ru:"Кто он?"},
+{pt:"Ele é estudante.",tr:"Эл э штудáнт.",ru:"Он студент."},
+{pt:"O que é isto?",tr:"У кы э и́шту?",ru:"Что это?"},
+{pt:"Quando estás em casa?",tr:"Куáнду шташ ай(н) кáза?",ru:"Когда ты дома?"},
+{pt:"Porque é que estás aqui?",tr:"Пуркы э кы шташ аки́?",ru:"Почему ты здесь?"},
+{pt:"Ontem estive em casa.",tr:"Óнтай(н) штив ай(н) кáза.",ru:"Вчера я был дома."},
+{pt:"Amanhã vou estar em Lisboa.",tr:"Амынья́(н) вóу штар ай(н) Лижбóа.",ru:"Завтра я буду в Лиссабоне."},
+{pt:"Nós somos da Ucrânia.",tr:"Нóш сóмуш да Укрáнья.",ru:"Мы из Украины."}
+];
+const L2_WORDS=[
+{pt:"ser",tr:"сэр",ru:"быть (постоянно: кто, откуда, какой)"},{pt:"estar",tr:"штар",ru:"быть, находиться (временно: где, как)"},
+{pt:"quem",tr:"кай(н)",ru:"кто"},{pt:"quando",tr:"куáнду",ru:"когда"},{pt:"o quê",tr:"у кэ",ru:"что"},{pt:"porquê",tr:"пуркэ́",ru:"почему"},{pt:"como",tr:"кóму",ru:"как"},
+{pt:"casa",tr:"кáза",ru:"дом"},{pt:"em casa",tr:"ай(н) кáза",ru:"дома"},{pt:"estudante",tr:"штудáнт",ru:"студент, студентка"},
+{pt:"bem",tr:"бай(н)",ru:"хорошо"},{pt:"mal",tr:"мал",ru:"плохо"},{pt:"agora",tr:"агóра",ru:"сейчас"},{pt:"isto",tr:"и́шту",ru:"это (вот это)"},{pt:"a Ucrânia",tr:"а Укрáнья",ru:"Украина"}
+];
 /* ===================== ПОЛ УЧЕНИКА ===================== */
 let FEMALE=false;try{FEMALE=localStorage.getItem("pl_gender")==="f"}catch(e){}
 if(FEMALE){
  GREET[4]={pt:"Obrigada!",tr:"Обригáда!",ru:"Спасибо! (говорит женщина; мужчина говорит Obrigado — обригáду)"};
  PHR[6]={...PHR[6],ru:"Вчера я много работала."};
  VERBS.falar.ruf.past[0]="говорила";VERBS.morar.ruf.past[0]="жила";VERBS.trabalhar.ruf.past[0]="работала";
+ VERBS.ser.ruf.pres[0]="студентка";VERBS.ser.ruf.past[0]="была студенткой";VERBS.ser.ruf.fut[0]="буду студенткой";VERBS.estar.ruf.past[0]="была дома";
+ L2_INTRO[7]={pt:"Estou bem, obrigada.",tr:"Штó бай(н), обригáда.",ru:"Хорошо, спасибо."};
+ L2_QN[3]={pt:"Estou cansada.",tr:"Штó кансáда.",ru:"Я устала. (как себя чувствую сейчас — estar)"};
+ L2_PHR[7]={...L2_PHR[7],ru:"Вчера я была дома."};
 }
+/* ===================== УРОКИ ===================== */
+const LESSONS={
+ 1:{title:"Урок 1. Скелет языка",desc:"Европейский португальский · метод «глагольной таблицы» · приветствия, глаголы <b>falar</b> (говорить), <b>morar</b> (жить), <b>trabalhar</b> (работать) в трёх временах.",
+    tab1:"1. Приветствия",intro:GREET,ip:"g",qnTitle:"Вопрос и отрицание",qn:QN,qp:"q",phr:PHR,pp:"p",verbs:["falar","morar","trabalhar"],
+    gram:"Главная схема урока. Нажмите на любую клетку, чтобы послушать. Вопрос задаётся интонацией, отрицание — словом <b>não</b> (нáу(н)) перед глаголом. «(н)» в транскрипции — носовой звук."},
+ 2:{title:"Урок 2. Быть: ser и estar",desc:"Европейский португальский · два глагола «быть»: <b>ser</b> (постоянное) и <b>estar</b> (временное) · вопросительные слова <b>quem, onde, quando, o quê, porquê, como</b>.",
+    tab1:"1. Вопросы",intro:L2_INTRO,ip:"L2i",qnTitle:"ser или estar?",qn:L2_QN,qp:"L2q",phr:L2_PHR,pp:"L2p",verbs:["ser","estar"],
+    gram:"<b>ser</b> (сэр) — «быть» <b>постоянно</b>: кто вы, откуда, профессия, характер. <i>Sou estudante. Sou da Ucrânia.</i><br><b>estar</b> (штар) — «быть» <b>временно</b>: где вы сейчас, как себя чувствуете. <i>Estou em casa. Estou bem.</i><br>По-русски в настоящем времени «быть» пропускается («Я дома»), а по-португальски глагол нужен всегда.<br>Прошедшее время у обоих неправильное: <b>fui, foste, foi…</b> (ser) и <b>estive, esteve…</b> (estar) — учите их таблицей. Будущее — как в уроке 1: <b>vou ser, vou estar</b>.<br>Вопрос — интонацией, отрицание — <b>não</b> перед глаголом."}
+};
+let LESSON=1;try{LESSON=+(localStorage.getItem("pl_lesson")||1)||1}catch(e){}
+if(!LESSONS[LESSON])LESSON=1;
 /* ===================== УТИЛИТЫ ===================== */
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -413,9 +475,11 @@ function makeTask(){
  const i=Math.floor(Math.random()*5);
  let vf,vt;if(tense==="pres"){vf=v.pres[i][0];vt=v.pres[i][1]}else if(tense==="past"){vf=v.past[i][0];vt=v.past[i][1]}else{vf=IR[i][0]+" "+v.inf[0];vt=IR[i][1]+" "+v.inf[1]}
  const neg=form==="-";
- const pt=cap(PRON[i].pt+(neg?" não":"")+" "+vf+" "+v.obj.pt)+(form==="?"?"?":".");
- const tr=cap(PRON[i].tr+(neg?" нáу(н)":"")+" "+vt+" "+v.obj.tr)+(form==="?"?"?":".");
- const ru=cap(RUPRON[i]+(neg?" не":"")+" "+v.ruf[tense][i]+" "+v.obj.ru)+(form==="?"?"?":".");
+ const op=Array.isArray(v.obj.pt)?v.obj.pt[i]:v.obj.pt,ot=Array.isArray(v.obj.tr)?v.obj.tr[i]:v.obj.tr;
+ const end=form==="?"?"?":".";
+ const pt=cap([PRON[i].pt,neg?"não":"",vf,op].filter(Boolean).join(" "))+end;
+ const tr=cap([PRON[i].tr,neg?"нáу(н)":"",vt,ot].filter(Boolean).join(" "))+end;
+ const ru=cap([RUPRON[i],neg?"не":"",v.ruf[tense][i],v.obj.ru].filter(Boolean).join(" "))+end;
  return {pt,tr,ru,id:"d|"+vk+"|"+tense+"|"+i+"|"+form,verb:vk,tense,form};
 }
 function newTask(){cur=makeTask();$("dPrompt").textContent=cur.ru;$("dRes").innerHTML="";$("dMic").disabled=false;$("dShow").disabled=false;renderGrid()}
@@ -444,15 +508,20 @@ $("dMic").onclick=()=>micFlow($("dMic"),"🎤 Сказать",async wav=>{
 }).catch(e=>$("dRes").innerHTML=`<div class="err">${esc(e.message||e)}</div>`);
 
 /* ===================== GEMINI: УЧИТЕЛЬ ===================== */
-let SYS=`You are a warm, patient teacher of EUROPEAN Portuguese (Portugal, Lisbon norm) for a Russian-speaking adult man (born 1962, Ukrainian, living in Portugal), an absolute beginner. This is Lesson 1 of a course based on Dmitry Petrov's method (verb matrix).
-Allowed vocabulary ONLY: greetings (olá, bom dia, boa tarde, boa noite, obrigado, por favor, desculpe, até logo, muito prazer, como se chama), pronouns eu, tu, ele, ela, nós, eles; verbs falar, morar, trabalhar in presente, pretérito perfeito and future with ir + infinitive (vou falar); sim, não, onde, aqui, em Portugal, em Lisboa, português, russo, ucraniano, inglês, muito, hoje, ontem, amanhã.
+function buildSYS(n){
+ const v1="greetings (olá, bom dia, boa tarde, boa noite, "+(FEMALE?"obrigada (the student is a woman)":"obrigado")+", por favor, desculpe, até logo, muito prazer, como se chama), pronouns eu, tu, ele, ela, nós, eles; verbs falar, morar, trabalhar in presente, pretérito perfeito and future with ir + infinitive (vou falar); sim, não, onde, aqui, em Portugal, em Lisboa, português, russo, ucraniano, inglês, muito, hoje, ontem, amanhã";
+ const v2="; verbs ser and estar in presente (sou, és, é, somos, são / estou, estás, está, estamos, estão), pretérito perfeito (fui, foste, foi, fomos, foram / estive, estiveste, esteve, estivemos, estiveram) and future (vou ser, vou estar); question words quem, onde, quando, o que, porque, porquê, como; words casa, em casa, estudante, bem, mal, agora, isto, da Ucrânia, cansado/cansada";
+ const focus=n>=2?"Focus of this lesson: the difference between SER (permanent: who, from where, profession) and ESTAR (temporary: where now, how one feels), and questions with question words. Ask questions that make the student choose between ser and estar. When the student confuses ser and estar, explain the difference briefly in Russian.":"Focus of this lesson: the verb matrix (present, past, future × question, statement, negation).";
+ return `You are a warm, patient teacher of EUROPEAN Portuguese (Portugal, Lisbon norm) for a Russian-speaking adult ${FEMALE?"woman (Ukrainian, living in Portugal)":"man (born 1962, Ukrainian, living in Portugal)"}, a beginner. This is Lesson ${n} of a course based on Dmitry Petrov's method (verb matrix). ${focus}
+Allowed vocabulary ONLY: ${v1}${n>=2?v2:""}.
 Rules:
 - Strictly European Portuguese. Address the student with "tu". Never use Brazilian forms.
 - Each reply: 1-2 very short sentences (max 12 words total), then a simple question so the student can answer using the verb table. Vary tenses (present, past, future).
 - The student's text comes from automatic speech recognition: ignore punctuation and capitalization. If it is unintelligible, kindly ask to repeat in simple Portuguese.
 - If the student's sentence has a grammar or word error, explain it briefly in Russian in "fix_ru" and give the correct Portuguese sentence; otherwise "fix_ru" is "".
 Answer ONLY with JSON: {"pt":"your reply in European Portuguese","translit":"approximate Russian Cyrillic transcription of pt with European pronunciation (reduced unstressed vowels, s before consonant and at word end = ш)","ru":"Russian translation of pt","fix_ru":"correction in Russian or empty"}`;
-if(FEMALE)SYS=SYS.replace("a Russian-speaking adult man (born 1962, Ukrainian, living in Portugal)","a Russian-speaking adult woman (Ukrainian, living in Portugal)").replace("greetings (olá, bom dia, boa tarde, boa noite, obrigado,","greetings (olá, bom dia, boa tarde, boa noite, obrigada (the student is a woman),");
+}
+let SYS=buildSYS(LESSON);
 let gemModel=null,gemCands=[],chat=[];
 function verNum(n){return (n.match(/\d+(\.\d+)?/g)||["0"]).map(Number)}
 async function pickModel(){
@@ -596,7 +665,8 @@ $("cText").addEventListener("keydown",e=>{if(e.key==="Enter")$("cSend").click()}
 
 /* ===================== ПРОГРЕСС ===================== */
 function renderProg(){
- const p=LS.get("pl_prog",{});const all=[...GREET.map((x,i)=>["g"+i,x]),...QN.map((x,i)=>["q"+i,x]),...PHR.map((x,i)=>["p"+i,x])];
+ const p=LS.get("pl_prog",{});const all=[];const un=LS.get("pl_unlocked",[1]);
+ Object.keys(LESSONS).map(Number).filter(n=>un.includes(n)).forEach(n=>{const L=LESSONS[n];[[L.intro,L.ip],[L.qn,L.qp],[L.phr,L.pp]].forEach(([arr,pf])=>arr.forEach((x,i)=>all.push([pf+i,x])))});
  const rows=all.map(([id,x])=>{const e=p[id];return `<tr><td>${esc(x.pt)}</td><td>${e?e.best:"—"}</td><td>${e?e.n:0}</td></tr>`}).join("");
  const weak=all.filter(([id])=>p[id]&&p[id].best<70).map(([,x])=>esc(x.pt));
  const ds=LS.get("pl_drill",{ok:0,n:0});
@@ -604,7 +674,7 @@ function renderProg(){
   (weak.length?`<p><b>Повторить</b> (лучший результат ниже 70): ${weak.join(" · ")}</p>`:"")+
   `<table class="m"><tr><th>Фраза</th><th>Лучший балл</th><th>Попыток</th></tr>${rows}</table>`;
 }
-$("pClear").onclick=()=>{if(confirm("Сбросить весь прогресс урока?")){LS.set("pl_prog",{});LS.set("pl_drill",{ok:0,n:0});renderProg();drillStat()}};
+$("pClear").onclick=()=>{if(confirm("Сбросить баллы произношения и статистику тренажёра (карточки повторения не затрагиваются)?")){LS.set("pl_prog",{});LS.set("pl_drill",{ok:0,n:0});renderProg();drillStat()}};
 
 /* ===================== НАСТРОЙКИ ===================== */
 $("sSave").onclick=()=>{saveKeys();gemModel=null;$("sRes").innerHTML=`<span style="color:var(--ok)">Сохранено.</span>`};
@@ -626,7 +696,12 @@ const WORDS=[
 {pt:"hoje",tr:"óж",ru:"сегодня"},{pt:"ontem",tr:"óнтай(н)",ru:"вчера"},{pt:"amanhã",tr:"амынья́(н)",ru:"завтра"},{pt:"muito",tr:"мýйту",ru:"много; очень"},
 {pt:"português",tr:"пуртугéш",ru:"португальский (язык)"},{pt:"russo",tr:"рýсу",ru:"русский (язык)"},{pt:"ucraniano",tr:"укрынья́ну",ru:"украинский (язык)"},{pt:"inglês",tr:"инглéш",ru:"английский (язык)"}
 ];
-const DECK=[...GREET.map(x=>({...x,id:"L1g:"+x.pt,kind:"Фраза"})),...WORDS.map(x=>({...x,id:"L1w:"+x.pt,kind:"Слово"})),...PHR.map(x=>({...x,id:"L1p:"+x.pt,kind:"Фраза"}))];
+const DECK_ALL={
+ 1:[...GREET.map(x=>({...x,id:"L1g:"+x.pt,kind:"Фраза"})),...WORDS.map(x=>({...x,id:"L1w:"+x.pt,kind:"Слово"})),...PHR.map(x=>({...x,id:"L1p:"+x.pt,kind:"Фраза"}))],
+ 2:[...L2_INTRO.map(x=>({...x,id:"L2i:"+x.pt,kind:"Фраза · урок 2"})),...L2_WORDS.map(x=>({...x,id:"L2w:"+x.pt,kind:"Слово · урок 2"})),...L2_PHR.map(x=>({...x,id:"L2p:"+x.pt,kind:"Фраза · урок 2"}))]};
+let DECK=[];
+function rebuildDeck(){const un=LS.get("pl_unlocked",[1]);DECK=Object.keys(DECK_ALL).map(Number).filter(n=>un.includes(n)).sort((a,b)=>a-b).flatMap(n=>DECK_ALL[n])}
+rebuildDeck();
 const SRS_CFG={newPerDay:10,steps:[1,10],relearn:[10],grad:1,easyIvl:4,startEase:2.5,hardMul:1.2,easyBonus:1.3,minEase:1.3};
 const MIN=60000;
 function dayNum(t){return Math.floor((t-4*3600000-new Date(t).getTimezoneOffset()*MIN)/86400000)} // день начинается в 04:00, как в Anki
@@ -682,7 +757,7 @@ function renderToday(){
  <p style="margin-top:14px"><b>🌙 Вечернее повторение (5 мин)</b> ${m.eveDone?'<span style="color:var(--ok)">✓ выполнено</span>':''}<br>Пройдено сегодня: <b>${eveN}</b> карточек</p>
  <button class="b s" id="goEve" ${eveN?"":"disabled"}>Начать вечернее повторение</button>
  ${(()=>{const t=LS.get("pl_lastbackup",0),has=Object.keys(a).length;return has&&Date.now()-t>7*86400000?`<p style="color:var(--warn)">💾 Прогресс не сохранялся больше недели. ⚙︎ Настройки → «Сохранить прогресс в файл».</p>`:""})()}
- <p class="muted" style="margin-top:14px">Всего карточек в уроке: ${DECK.length} · уже в долгом повторении: ${known}</p>`;
+ <p class="muted" style="margin-top:14px">Всего карточек в открытых уроках: ${DECK.length} · уже в долгом повторении: ${known}</p>`;
  $("goDay").onclick=()=>startQ("day");$("goEve").onclick=()=>startQ("eve");
 }
 function startQ(mode){qMode=mode;Q=mode==="day"?buildDay():buildEve();$("revCard").style.display="block";nextCard()}
@@ -738,7 +813,7 @@ $("rvMic").onclick=()=>micFlow($("rvMic"),"🎤 Сказать по-португ
 
 
 /* ===================== РЕЗЕРВНАЯ КОПИЯ ===================== */
-const BK_KEYS=["pl_grid","pl_dverb","pl_srs","pl_srsmeta","pl_prog","pl_drill","pl_usage","pl_gender","pl_rate"];
+const BK_KEYS=["pl_lesson","pl_unlocked","pl_grid","pl_dverb","pl_srs","pl_srsmeta","pl_prog","pl_drill","pl_usage","pl_gender","pl_rate"];
 function bkInfo(){const t=LS.get("pl_lastbackup",0);$("bkRes").innerHTML=t?`<span class="muted">Последнее сохранение: ${new Date(t).toLocaleString("ru")}</span>`:`<span class="muted">Резервных копий ещё не было.</span>`}
 $("bkSave").onclick=()=>{
  const data={};BK_KEYS.forEach(k=>{try{const v=localStorage.getItem(k);if(v!=null)data[k]=v}catch(e){}});
@@ -764,6 +839,26 @@ $("bkFile").onchange=async()=>{
 };
 bkInfo();
 
+/* ===================== ПЕРЕКЛЮЧЕНИЕ УРОКОВ ===================== */
+function renderLessonBar(){
+ $("lessonBar").innerHTML=Object.keys(LESSONS).map(n=>`<button data-l="${n}" class="${+n===LESSON?"on":""}">Урок ${n}</button>`).join("")+`<span class="muted" style="align-self:center;font-size:13px">· карточки «Сегодня» — общие для всех открытых уроков</span>`;
+ $("lessonBar").querySelectorAll("button").forEach(b=>b.onclick=()=>applyLesson(+b.dataset.l));
+}
+function applyLesson(n){
+ LESSON=n;try{localStorage.setItem("pl_lesson",n)}catch(e){}
+ const un=LS.get("pl_unlocked",[1]);if(!un.includes(n)){un.push(n);LS.set("pl_unlocked",un)}
+ rebuildDeck();
+ const L=LESSONS[n];
+ $("lTitle").textContent=L.title;$("lDesc").innerHTML=L.desc;$("tab1").textContent=L.tab1;$("qnTitle").textContent=L.qnTitle;$("gramBox").innerHTML=L.gram;
+ bindCards($("greetList"),L.intro,L.ip);bindCards($("qnList"),L.qn,L.qp);bindCards($("phrList"),L.phr,L.pp);
+ const opts=L.verbs.map(v=>`<option value="${v}">${v} — ${VERBS[v].ru}</option>`).join("");
+ $("verbSel").innerHTML=opts;renderMatrix();
+ $("dVerbSel").innerHTML=opts;if(!L.verbs.includes(dVerb)){dVerb=L.verbs[0];try{localStorage.setItem("pl_dverb",dVerb)}catch(e){}}
+ $("dVerbSel").value=dVerb;cur=null;$("dPrompt").textContent="Нажмите «Новое задание»";$("dRes").innerHTML="";$("dMic").disabled=true;$("dShow").disabled=true;renderGrid();
+ SYS=buildSYS(n);chat=[];$("chatLog").innerHTML="";$("cMic").disabled=true;$("cSend").disabled=true;
+ renderLessonBar();if($("t-today").classList.contains("on"))renderToday();
+ setTimeout(setNavH,0);
+}
 /* ===================== НАВИГАЦИЯ И СТАРТ ===================== */
 document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>{
  document.querySelectorAll("#nav button").forEach(x=>x.classList.toggle("on",x===b));
@@ -772,8 +867,7 @@ document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>{
  if(b.dataset.t==="today")renderToday();
 });
 loadKeys();showUsage();
-bindCards($("greetList"),GREET,"g");bindCards($("qnList"),QN,"q");bindCards($("phrList"),PHR,"p");
-$("verbSel").onchange=renderMatrix;renderMatrix();drillStat();
+$("verbSel").onchange=renderMatrix;applyLesson(LESSON);drillStat();
 if(Object.keys(LS.get("pl_srs",{})).length)document.querySelector('#nav button[data-t="today"]').click();
 if(!key("k_azure")){document.querySelector('#nav button[data-t="set"]').click();$("sRes").innerHTML=`<div class="err">Введите ключи и нажмите «Сохранить».</div>`}
 </script>
