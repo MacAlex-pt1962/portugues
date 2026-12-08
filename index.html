@@ -46,7 +46,7 @@ table.g3 td.cur{outline:3px solid var(--mid);outline-offset:-3px}
 <body><main>
 <div id="lessonBar" style="display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 8px"></div>
 <h1 id="lTitle">Урок 1. Скелет языка</h1>
-<p class="muted" style="margin:0">Версия 3.0 · 08.12.2026</p>
+<p class="muted" style="margin:0">Версия 4.1 · 08.12.2026</p>
 <p class="muted" id="lDesc"></p>
 <nav id="nav">
 <button data-t="today">📅 Сегодня</button>
@@ -576,6 +576,208 @@ const L3_12={
  focus:"renting and household problems: talking to a landlord or a repairman, HÁ / NÃO HÁ, ESTÁ AVARIADO, NÃO FUNCIONA, verb PAGAR. Role-play: you are the landlord."}
 };
 
+/* ===================== УРОКИ 13–19: ГЛАГОЛЫ ===================== */
+Object.assign(VERBS,{
+viver:{ru:"жить",pastLabel:"Прошедшее (imperfeito — «раньше»)",obj:{pt:"na Ucrânia",tr:"на Укрáнья",ru:""},
+ pres:[["vivo","ви́ву"],["vives","ви́вш"],["vive","вив"],["vivemos","вивэ́муш"],["vivem","ви́вай(н)"]],
+ past:[["vivia","виви́а"],["vivias","виви́аш"],["vivia","виви́а"],["vivíamos","виви́амуш"],["viviam","виви́ау(н)"]],
+ inf:["viver","вивэ́р"],
+ ruPre:{past:"раньше"},
+ ruf:{pres:["живу в Украине","живёшь в Украине","живёт в Украине","живём в Украине","живут в Украине"],past:M3("жил в Украине","жили в Украине"),fut:["буду жить в Украине","будешь жить в Украине","будет жить в Украине","будем жить в Украине","будут жить в Украине"]},
+ fem:{past0:"жила в Украине"}},
+ligar:{ru:"звонить",obj:{pt:"para o médico",tr:"пра у мэ́дику",ru:""},
+ pres:[["ligo","ли́гу"],["ligas","ли́гаш"],["liga","ли́га"],["ligamos","лигáмуш"],["ligam","ли́гау(н)"]],
+ past:[["liguei","лигэ́й"],["ligaste","лигáшт"],["ligou","лигó"],["ligámos","лигáмуш"],["ligaram","лигáрау(н)"]],
+ inf:["ligar","лигáр"],
+ ruf:{pres:["звоню врачу","звонишь врачу","звонит врачу","звоним врачу","звонят врачу"],past:M3("позвонил врачу","позвонили врачу"),fut:["позвоню врачу","позвонишь врачу","позвонит врачу","позвоним врачу","позвонят врачу"]},
+ fem:{past0:"позвонила врачу"}},
+renovar:{ru:"продлевать",obj:{pt:"a autorização de residência",tr:"а аутуризасáу(н) ды рызидэ́нсья",ru:""},
+ pres:[["renovo","рынóву"],["renovas","рынóваш"],["renova","рынóва"],["renovamos","рынувáмуш"],["renovam","рынóвау(н)"]],
+ past:[["renovei","рынувэ́й"],["renovaste","рынувáшт"],["renovou","рынувó"],["renovámos","рынувáмуш"],["renovaram","рынувáрау(н)"]],
+ inf:["renovar","рынувáр"],
+ ruf:{pres:["продлеваю вид на жительство","продлеваешь вид на жительство","продлевает вид на жительство","продлеваем вид на жительство","продлевают вид на жительство"],past:M3("продлил вид на жительство","продлили вид на жительство"),fut:["продлю вид на жительство","продлишь вид на жительство","продлит вид на жительство","продлим вид на жительство","продлят вид на жительство"]},
+ fem:{past0:"продлила вид на жительство"}},
+abastecer:{ru:"заправлять (машину)",obj:{pt:"o carro",tr:"у кáрру",ru:""},
+ pres:[["abasteço","абаштэ́су"],["abasteces","абаштэ́сш"],["abastece","абаштэ́с"],["abastecemos","абаштысэ́муш"],["abastecem","абаштэ́сай(н)"]],
+ past:[["abasteci","абаштыси́"],["abasteceste","абаштысэ́шт"],["abasteceu","абаштысэ́у"],["abastecemos","абаштысэ́муш"],["abasteceram","абаштысэ́рау(н)"]],
+ inf:["abastecer","абаштысэ́р"],
+ ruf:{pres:["заправляю машину","заправляешь машину","заправляет машину","заправляем машину","заправляют машину"],past:M3("заправил машину","заправили машину"),fut:["заправлю машину","заправишь машину","заправит машину","заправим машину","заправят машину"]},
+ fem:{past0:"заправила машину"}},
+chamar:{ru:"вызывать, звать",obj:{pt:"o reboque",tr:"у рыбóк",ru:""},
+ pres:[["chamo","шáму"],["chamas","шáмаш"],["chama","шáма"],["chamamos","шамáмуш"],["chamam","шáмау(н)"]],
+ past:[["chamei","шамэ́й"],["chamaste","шамáшт"],["chamou","шамó"],["chamámos","шамáмуш"],["chamaram","шамáрау(н)"]],
+ inf:["chamar","шамáр"],
+ ruf:{pres:["вызываю эвакуатор","вызываешь эвакуатор","вызывает эвакуатор","вызываем эвакуатор","вызывают эвакуатор"],past:M3("вызвал эвакуатор","вызвали эвакуатор"),fut:["вызову эвакуатор","вызовешь эвакуатор","вызовет эвакуатор","вызовем эвакуатор","вызовут эвакуатор"]},
+ fem:{past0:"вызвала эвакуатор"}},
+cortar:{ru:"резать",obj:{pt:"a carne",tr:"а карн",ru:""},
+ pres:[["corto","кóрту"],["cortas","кóрташ"],["corta","кóрта"],["cortamos","куртáмуш"],["cortam","кóртау(н)"]],
+ past:[["cortei","куртэ́й"],["cortaste","куртáшт"],["cortou","куртó"],["cortámos","куртáмуш"],["cortaram","куртáрау(н)"]],
+ inf:["cortar","куртáр"],
+ ruf:{pres:["режу мясо","режешь мясо","режет мясо","режем мясо","режут мясо"],past:M3("порезал мясо","порезали мясо"),fut:["порежу мясо","порежешь мясо","порежет мясо","порежем мясо","порежут мясо"]},
+ fem:{past0:"порезала мясо"}}
+});
+
+/* ===================== УРОКИ 13–19: СОДЕРЖАНИЕ ===================== */
+const L13_19={
+13:{title:"Урок 13. Как было раньше: imperfeito",
+ desc:"Прошедшее время <b>imperfeito</b>: «раньше, обычно, долго» — <b>vivia, trabalhava, era, tinha, estava</b> · отличие от <b>perfeito</b> (один раз): trabalhei / trabalhava.",
+ tab1:"1. Раньше",
+ intro:[W_("Quando era jovem, vivia na Ucrânia.","Куáнду э́ра жóвай(н), виви́а на Укрáнья.","Когда я был молодым, я жил в Украине.",{ruF:"Когда я была молодой, я жила в Украине."}),
+  W_("Antes trabalhava muito.","Áнтыш трабалья́ва мýйту.","Раньше я много работал.",{ruF:"Раньше я много работала."}),W_("O que fazias antes?","У кы фази́аш áнтыш?","Чем ты занимался раньше?"),
+  W_("Estava a chover.","Штáва а шувэ́р.","Шёл дождь."),W_("Tinha muitos amigos.","Ти́нья мýйтуш ами́гуш.","У меня было много друзей."),W_("Todos os dias ia à praia.","Тóдуж уж ди́аш и́а а прáя.","Каждый день я ходил на пляж.",{ruF:"Каждый день я ходила на пляж."}),
+  W_("Quando cheguei, ele estava a dormir.","Куáнду шыгэ́й, эл штáва а дурми́р.","Когда я пришёл, он спал.",{ruF:"Когда я пришла, он спал."}),W_("Antes não falava português.","Áнтыш нáу(н) фалáва пуртугéш.","Раньше я не говорил по-португальски.",{ruF:"Раньше я не говорила по-португальски."})],
+ qnTitle:"perfeito (один раз) или imperfeito (раньше, обычно)?",
+ qn:[W_("Ontem trabalhei.","Óнтай(н) трабалья́й.","Вчера я работал. (один раз — perfeito)",{ruF:"Вчера я работала. (один раз — perfeito)"}),W_("Antes trabalhava aqui.","Áнтыш трабалья́ва аки́.","Раньше я работал здесь. (долго — imperfeito)",{ruF:"Раньше я работала здесь. (долго — imperfeito)"}),
+  W_("Fui a Lisboa.","Фуй а Лижбóа.","Я съездил в Лиссабон. (один раз)",{ruF:"Я съездила в Лиссабон. (один раз)"}),W_("Ia a Lisboa todas as semanas.","И́а а Лижбóа тóдаж аш сымáнаш.","Я ездил в Лиссабон каждую неделю. (привычка)",{ruF:"Я ездила в Лиссабон каждую неделю. (привычка)"})],
+ phr:[W_("Onde vivias antes?","Óнд виви́аш áнтыш?","Где ты жил раньше?"),W_("Vivia numa cidade grande.","Виви́а нýма сидáд гранд.","Я жил в большом городе.",{ruF:"Я жила в большом городе."}),
+  W_("O meu pai era médico.","У мéу пай э́ра мэ́дику.","Мой отец был врачом."),W_("Quando era criança, gostava de futebol.","Куáнду э́ра криáнса, гуштáва ды футбóл.","В детстве я любил футбол.",{ruF:"В детстве я любила футбол."}),
+  W_("Antigamente não havia telemóveis.","Антигамэ́нт нáу(н) ави́а тылымóвэйш.","Раньше не было мобильных телефонов."),W_("Estava em casa quando ligaste.","Штáва ай(н) кáза куáнду лигáшт.","Я был дома, когда ты позвонил.",{ruF:"Я была дома, когда ты позвонил."}),
+  W_("Fazia frio.","Фази́а фри́у.","Было холодно."),W_("Tinha vinte anos.","Ти́нья винт áнуш.","Мне было двадцать лет."),W_("Eu sabia, mas esqueci-me.","Эу саби́а, маж шкыси́-мы.","Я знал, но забыл.",{ruF:"Я знала, но забыла."}),
+  W_("Antes vivíamos no campo.","Áнтыш виви́амуш ну кáмпу.","Раньше мы жили в деревне.")],
+ words:[W_("viver","вивэ́р","жить"),W_("antes","áнтыш","раньше"),W_("antigamente","антигамэ́нт","в прежние времена"),W_("jovem","жóвай(н)","молодой"),W_("a criança","а криáнса","ребёнок"),
+  W_("o pai / a mãe","у пай / а мáй(н)","отец / мать"),W_("a cidade","а сидáд","город"),W_("o campo","у кáмпу","деревня, сельская местность"),W_("o amigo","у ами́гу","друг"),W_("todos os dias","тóдуж уж ди́аш","каждый день"),
+  W_("era","э́ра","был (ser, imperfeito)"),W_("estava","штáва","был, находился (estar)"),W_("tinha","ти́нья","имел, было (ter)"),W_("havia","ави́а","было, имелось (há → havia)"),W_("chover","шувэ́р","идти (о дожде)")],
+ verbs:["viver"],
+ gram:"<b>imperfeito</b> — прошедшее «раньше, обычно, долго, фон»: Antes <b>trabalhava</b> muito (раньше много работал). <b>perfeito</b> (урок 1) — одно законченное действие: Ontem <b>trabalhei</b> (вчера поработал).<br>Окончания: на -ar → <b>-ava</b> (falava, trabalhava, morava); на -er/-ir → <b>-ia</b> (vivia, comia, saía). Ударение у «мы» на 2-м слоге с конца с чёрточкой: falávamos, vivíamos.<br>Неправильные: ser → <b>era</b>, ter → <b>tinha</b>, vir → <b>vinha</b>, pôr → <b>punha</b>; há → <b>havia</b> (было).<br>Фон + событие: <b>Estava</b> em casa quando <b>ligaste</b> — я был дома (фон), когда ты позвонил (событие). «Был занят чем-то»: <b>estava a</b> + глагол.<br>В таблице этого урока в колонке «Прошедшее» — imperfeito.",
+ vocab:"imperfeito (falava, trabalhava, morava, vivia, comia, ia, era, tinha, estava, havia, fazia, sabia, gostava) versus pretérito perfeito; antes, antigamente, quando era jovem/criança, todos os dias, estava a + infinitive; words cidade, campo, pai, mãe, amigo, criança, chover, dormir, verb viver",
+ focus:"IMPERFEITO versus PRETÉRITO PERFEITO: ask the student about his past life (where he lived, what he did, what it was like) and make him choose between habitual/background (imperfeito) and single events (perfeito)."},
+
+14:{title:"Урок 14. Телефон и вежливые просьбы: ligar",
+ desc:"Разговор по телефону: <b>Estou?</b>, <b>Quem fala?</b>, <b>Pode repetir?</b> · вежливые формы <b>podia, queria, gostaria</b> · глагол <b>ligar</b> (звонить).",
+ tab1:"1. По телефону",
+ intro:[W_("Estou?","Штó?","Алло? (так отвечают по телефону в Португалии)"),W_("Quem fala?","Кай(н) фáла?","Кто говорит?"),W_("Posso falar com o senhor Silva?","Пóсу фалáр кун у сыньóр Си́лва?","Можно поговорить с сеньором Силвой?"),
+  W_("Um momento, por favor.","Ун мумэ́нту, пур фавóр.","Минутку, пожалуйста."),W_("Pode repetir, por favor?","Пóд рыпыти́р, пур фавóр?","Можете повторить, пожалуйста?"),W_("Pode falar mais devagar?","Пóд фалáр майж дывагáр?","Можете говорить медленнее?"),
+  W_("Desculpe, não percebi.","Дышкýлп, нáу(н) пырсыби́.","Извините, я не понял.",{ruF:"Извините, я не поняла."}),W_("Ligo mais tarde.","Ли́гу майш тард.","Я перезвоню позже.")],
+ qnTitle:"Вежливее: podia, queria, gostaria",
+ qn:[W_("Pode ajudar-me?","Пóд ажудáр-мы?","Вы можете мне помочь?"),W_("Podia ajudar-me?","Пуди́а ажудáр-мы?","Не могли бы Вы мне помочь? (вежливее)"),
+  W_("Quero marcar uma consulta.","Кéру маркáр ýма кунсýльта.","Хочу записаться на приём."),W_("Queria marcar uma consulta.","Кыри́а маркáр ýма кунсýльта.","Я хотел бы записаться на приём. (вежливее)",{ruF:"Я хотела бы записаться на приём. (вежливее)"})],
+ phr:[W_("Liguei para o senhorio.","Лигэ́й пра у сыньури́у.","Я позвонил хозяину квартиры.",{ruF:"Я позвонила хозяину квартиры."}),W_("Ninguém atende.","Нингáй(н) атэ́нд.","Никто не отвечает."),
+  W_("Deixe uma mensagem.","Дэйш ýма мэнсáжай(н).","Оставьте сообщение."),W_("Qual é o melhor horário para ligar?","Куал э у мыльóр орáрью пра лигáр?","Когда лучше позвонить?"),W_("Pode enviar-me um email?","Пóд энвиáр-мы ун имэ́йл?","Можете прислать мне e-mail?"),
+  W_("Vou enviar uma mensagem.","Вóу энвиáр ýма мэнсáжай(н).","Я отправлю сообщение."),W_("Podia soletrar, por favor?","Пуди́а сулытрáр, пур фавóр?","Не могли бы Вы продиктовать по буквам?"),
+  W_("Gostaria de falar com o gerente.","Гуштари́а ды фалáр кун у жырэ́нт.","Я хотел бы поговорить с управляющим.",{ruF:"Я хотела бы поговорить с управляющим."}),W_("A chamada caiu.","А шамáда каи́у.","Звонок оборвался."),
+  W_("Obrigado pela ajuda.","Обригáду пэ́ла ажýда.","Спасибо за помощь.",{ptF:"Obrigada pela ajuda.",trF:"Обригáда пэ́ла ажýда."})],
+ words:[W_("ligar","лигáр","звонить"),W_("atender","атэндэ́р","отвечать на звонок"),W_("a chamada","а шамáда","звонок"),W_("a mensagem","а мэнсáжай(н)","сообщение"),W_("o telemóvel","у тылымóвэл","мобильный телефон"),
+  W_("enviar","энвиáр","отправлять"),W_("repetir","рыпыти́р","повторять"),W_("perceber","пырсыбэ́р","понимать"),W_("um momento","ун мумэ́нту","минутку"),W_("podia","пуди́а","не могли бы (вежливо)"),
+  W_("gostaria","гуштари́а","хотел бы (вежливо)",{ruF:"хотела бы (вежливо)"}),W_("ninguém","нингáй(н)","никто"),W_("mais tarde","майш тард","позже"),W_("soletrar","сулытрáр","называть по буквам"),W_("o gerente","у жырэ́нт","управляющий")],
+ verbs:["ligar"],
+ gram:"По телефону в Португалии отвечают <b>Estou?</b> (Штó?) или <b>Sim?</b> — «Алло?». Кто говорит — <b>Quem fala?</b><br>Звонить кому-то — <b>ligar para</b> (или ligar a): Liguei para o médico. Перезвонить — <b>ligar mais tarde</b> / <b>voltar a ligar</b>.<br><b>Вежливые формы</b>: вместо pode → <b>podia</b> (не могли бы), вместо quero → <b>queria</b> (я хотел бы), ещё вежливее — <b>gostaria de</b> (хотел бы).<br><b>perceber</b> — «понимать» (в Португалии чаще, чем entender): Não percebi — я не понял.",
+ vocab:"telephone: estou?, quem fala?, posso falar com…, um momento, pode repetir, mais devagar, ligo mais tarde, ninguém atende, deixe uma mensagem, a chamada caiu, soletrar, enviar, email, mensagem, telemóvel; polite forms podia, queria, gostaria de; verbs ligar (ligar para), atender, perceber",
+ focus:"phone calls and POLITE requests (podia, queria, gostaria de). Simulate a phone call: you answer with 'Estou?'; let the student make an appointment or ask for someone; ask him to repeat or spell when needed."},
+
+15:{title:"Урок 15. Документы: продление ВНЖ (AIMA)",
+ desc:"Слова и фразы для продления вида на жительство: <b>renovação</b>, <b>agendamento</b>, <b>comprovativo de morada</b>, <b>taxa</b> · глагол <b>renovar</b> (продлевать). Языковой урок, не юридическая консультация.",
+ tab1:"1. Документы",
+ intro:[W_("a autorização de residência","а аутуризасáу(н) ды рызидэ́нсья","вид на жительство (ВНЖ)"),W_("o título de residência","у ти́тулу ды рызидэ́нсья","карточка ВНЖ"),W_("a renovação","а рынувасáу(н)","продление"),
+  W_("o agendamento","у ажэндамэ́нту","запись на приём"),W_("o passaporte","у пасапóрт","паспорт"),W_("o comprovativo de morada","у кумпрувати́ву ды мурáда","подтверждение адреса"),
+  W_("o número de Segurança Social","у нýмыру ды Сыгурáнса Сусьял","номер соцстрахования (NISS)"),W_("o registo criminal","у рыжи́шту крими́нал","справка о несудимости")],
+ qnTitle:"Сроки",
+ qn:[W_("O meu título expira em março.","У мéу ти́тулу шпи́ра ай(н) мáрсу.","Мой ВНЖ истекает в марте."),W_("Faltam dois meses.","Фáльтау(н) дойж мэ́зш.","Осталось два месяца."),
+  W_("O título está caducado.","У ти́тулу шта кадукáду.","Срок действия ВНЖ истёк."),W_("Posso pedir a renovação online?","Пóсу пыди́р а рынувасáу(н) онлáйн?","Можно подать на продление онлайн?")],
+ phr:[W_("Queria renovar a minha autorização de residência.","Кыри́а рынувáр а ми́нья аутуризасáу(н) ды рызидэ́нсья.","Я хотел бы продлить свой вид на жительство.",{ruF:"Я хотела бы продлить свой вид на жительство."}),
+  W_("Já fiz o pedido no portal da AIMA.","Жа фиш у пыди́ду ну пуртáл да Аи́ма.","Я уже подал заявку на портале AIMA.",{ruF:"Я уже подала заявку на портале AIMA."}),
+  W_("Recebi um email para o agendamento.","Рысыби́ ун имэ́йл пра у ажэндамэ́нту.","Я получил письмо о записи на приём.",{ruF:"Я получила письмо о записи на приём."}),W_("Que documentos tenho de trazer?","Кы дукумэ́нтуш тéнью ды тразэ́р?","Какие документы мне нужно принести?"),
+  W_("Aqui está o meu passaporte.","Аки́ шта у мéу пасапóрт.","Вот мой паспорт."),W_("Este é o comprovativo de morada.","Эшт э у кумпрувати́ву ды мурáда.","Вот подтверждение адреса."),W_("Quanto custa a taxa?","Куáнту кýшта а тáша?","Сколько стоит пошлина?"),
+  W_("Quando fica pronto o cartão?","Куáнду фи́ка прóнту у картáу(н)?","Когда будет готова карточка?"),W_("O meu pedido está em análise?","У мéу пыди́ду шта ай(н) анáлиз?","Моя заявка на рассмотрении?"),W_("Pode dar-me um comprovativo?","Пóд дáр-мы ун кумпрувати́ву?","Можете дать мне подтверждение?")],
+ words:[W_("renovar","рынувáр","продлевать"),W_("o pedido","у пыди́ду","заявка; просьба"),W_("o documento","у дукумэ́нту","документ"),W_("a morada","а мурáда","адрес"),W_("o comprovativo","у кумпрувати́ву","подтверждение, справка"),
+  W_("a taxa","а тáша","пошлина, сбор"),W_("expirar","шпирáр","истекать (о сроке)"),W_("caducado","кадукáду","просроченный"),W_("trazer","тразэ́р","приносить"),W_("receber","рысыбэ́р","получать"),
+  W_("pronto","прóнту","готовый"),W_("o portal","у пуртáл","портал"),W_("válido","вáлиду","действительный"),W_("a fotografia","а футуграфи́а","фотография"),W_("o NIF","у ниф","налоговый номер")],
+ verbs:["renovar"],
+ gram:"<b>По сведениям gov.pt</b> (страница может устаревать): продление ВНЖ запрашивают на <b>портале AIMA</b>; запрос — не позднее чем <b>за 30 дней</b> до окончания срока, а подавать можно <b>с 90 дней</b> до окончания; личный приём — только по записи (<b>agendamento</b>). Список документов и пошлину (<b>taxa</b>) уточняйте на aima.gov.pt — правила меняются.<br>Полезные конструкции: <b>Tenho de trazer…?</b> (нужно принести?), <b>Já fiz o pedido</b> (уже подал заявку), <b>está em análise</b> (на рассмотрении), <b>caducado</b> (просрочен), <b>expira em</b> (истекает в).<br>Месяцы: janeiro, fevereiro, <b>março</b>, abril, maio, junho, julho, agosto, setembro, outubro, novembro, dezembro.",
+ vocab:"residence permit renewal at AIMA: autorização de residência, título/cartão de residência, renovação, renovar, pedido, portal da AIMA, agendamento, passaporte, comprovativo de morada, NIF, número de Segurança Social, registo criminal, taxa, expirar, caducado, válido, em análise, pronto, trazer, receber, fotografia; months of the year",
+ focus:"residence permit renewal at AIMA: role-play an appointment at the AIMA desk (you are the officer). Use only language practice; do NOT state legal requirements, deadlines or fees as facts — if asked, say to check aima.gov.pt."},
+
+16:{title:"Урок 16. На заправке: abastecer",
+ desc:"Заправка: <b>gasóleo</b> (дизель), <b>gasolina sem chumbo</b>, <b>Encha o depósito</b>, касса, шины, масло · глагол <b>abastecer</b> (заправлять).",
+ tab1:"1. Заправка",
+ intro:[W_("a bomba de gasolina","а бóмба ды газули́на","заправка (АЗС)"),W_("gasóleo","газóлью","дизельное топливо"),W_("gasolina sem chumbo 95","газули́на сай(н) шýмбу нувэ́нта и си́нку","бензин 95"),
+  W_("Encha o depósito, por favor.","Э́нша у дыпóзиту, пур фавóр.","Полный бак, пожалуйста."),W_("Vinte euros de gasóleo, por favor.","Винт э́уруш ды газóлью, пур фавóр.","Дизеля на двадцать евро, пожалуйста."),
+  W_("Bomba número três.","Бóмба нýмыру трэш.","Колонка номер три."),W_("Pago na caixa.","Пáгу на кáйша.","Я заплачу в кассе."),W_("Quanto é?","Куáнту э?","Сколько с меня?")],
+ qnTitle:"Полезное на заправке",
+ qn:[W_("Onde é a bomba de gasolina mais próxima?","Óнд э а бóмба ды газули́на майш прóсима?","Где ближайшая заправка?"),W_("Pode verificar o óleo?","Пóд вырификáр у óлью?","Можете проверить масло?"),
+  W_("Onde posso encher os pneus?","Óнд пóсу эншэ́р уж пнэуш?","Где подкачать шины?"),W_("Quero fatura com NIF.","Кéру фатýра кун ниф.","Мне нужен чек с моим NIF.")],
+ phr:[W_("Abasteci ontem.","Абаштыси́ óнтай(н).","Я заправился вчера.",{ruF:"Я заправилась вчера."}),W_("O carro gasta muito.","У кáрру гáшта мýйту.","Машина много расходует."),
+  W_("Tenho pouco combustível.","Тéнью пóку кумбушти́вэл.","У меня мало топлива."),W_("Aceitam cartão?","Асэ́йтау(н) картáу(н)?","Вы принимаете карты?"),W_("Pode lavar o carro?","Пóд лавáр у кáрру?","Можно помыть машину?"),
+  W_("Onde fica a casa de banho?","Óнд фи́ка а кáза ды бáнью?","Где туалет?"),W_("Uma garrafa de água, por favor.","Ýма гарáфа ды áгуа, пур фавóр.","Бутылку воды, пожалуйста."),
+  W_("A luz do óleo acendeu.","А луш ду óлью асэндэ́у.","Загорелась лампочка масла."),W_("Preciso de ar nos pneus.","Прыси́зу ды ар нуш пнэуш.","Мне нужно подкачать шины."),W_("É self-service?","Э сэлф-сéрвис?","Здесь самообслуживание?")],
+ words:[W_("abastecer","абаштысэ́р","заправлять"),W_("a gasolina","а газули́на","бензин"),W_("o gasóleo","у газóлью","дизельное топливо"),W_("o combustível","у кумбушти́вэл","топливо"),W_("o depósito","у дыпóзиту","бак"),
+  W_("encher","эншэ́р","наполнять"),W_("o óleo","у óлью","масло (моторное)"),W_("o pneu","у пнэу","шина"),W_("a caixa","а кáйша","касса"),W_("a fatura","а фатýра","чек, счёт"),
+  W_("gastar","гаштáр","расходовать, тратить"),W_("pouco","пóку","мало"),W_("o ar","у ар","воздух"),W_("lavar","лавáр","мыть"),W_("a garrafa","а гарáфа","бутылка")],
+ verbs:["abastecer"],
+ gram:"<b>abastecer</b> (абаштысэ́р) — заправлять; у «я» пишется <b>abasteço</b> (ç — чтобы сохранить звук «с»).<br>Топливо: <b>gasóleo</b> — дизель (не «diesel»); <b>gasolina sem chumbo 95 / 98</b> — бензин 95 / 98.<br>Полный бак — <b>Encha o depósito</b>. На определённую сумму — <b>Vinte euros de gasóleo</b>.<br>Платят <b>na caixa</b> (в кассе), называя номер колонки: <b>bomba número três</b>. Чек с налоговым номером — <b>fatura com NIF</b> (покупка записывается на ваш NIF).",
+ vocab:"petrol station: bomba de gasolina, gasóleo, gasolina sem chumbo 95/98, encha o depósito, vinte euros de…, bomba número…, pagar na caixa, fatura com NIF, óleo, pneus, ar, lavar o carro, combustível, gastar, garrafa, aceitam cartão, quanto é; verb abastecer (abasteço, abasteci)",
+ focus:"at the petrol station: fuel types (gasóleo vs gasolina), full tank, paying at the till with NIF, checking oil and tyres. Role-play: you are the cashier."},
+
+17:{title:"Урок 17. Поломка на дороге: эвакуатор по страховке",
+ desc:"Поломка на трассе: <b>avariou</b>, <b>berma</b>, <b>quatro piscas</b>, <b>colete refletor</b>, <b>triângulo</b> · вызов помощи по страховке (<b>assistência em viagem</b>), <b>reboque</b> · глагол <b>chamar</b> (вызывать).",
+ tab1:"1. Поломка",
+ intro:[W_("O meu carro avariou.","У мéу кáрру аварьó.","Моя машина сломалась."),W_("Estou na autoestrada A1.","Штó на аутуштрáда а ун.","Я на автостраде A1."),W_("Estou na berma.","Штó на бэ́рма.","Я на обочине."),
+  W_("Liguei os quatro piscas.","Лигэ́й уж куáтру пи́шкаш.","Я включил аварийку.",{ruF:"Я включила аварийку."}),W_("Vesti o colete refletor.","Вышти́ у кулéт рыфлэтóр.","Я надел светоотражающий жилет.",{ruF:"Я надела светоотражающий жилет."}),
+  W_("Pus o triângulo.","Пуш у триáнгулу.","Я выставил знак аварийной остановки.",{ruF:"Я выставила знак аварийной остановки."}),W_("Preciso de um reboque.","Прыси́зу ды ун рыбóк.","Мне нужен эвакуатор."),
+  W_("Tenho assistência em viagem.","Тéнью асиштэ́нсья ай(н) вьяжай(н).","У меня есть страховка «помощь в дороге».")],
+ qnTitle:"Где вы? Как объяснить",
+ qn:[W_("Estou no quilómetro cento e vinte.","Штó ну килóмытру сэ́нту и винт.","Я на 120-м километре."),W_("Sentido Lisboa.","Сынти́ду Лижбóа.","В направлении Лиссабона."),
+  W_("Perto da saída para Leiria.","Пэ́рту да саи́да пра Лэйри́а.","Рядом со съездом на Лейрию."),W_("Ninguém está ferido.","Нингáй(н) шта фыри́ду.","Никто не ранен.")],
+ phr:[W_("Qual é o número da apólice?","Куал э у нýмыру да апóлис?","Какой номер полиса?"),W_("Qual é a matrícula do carro?","Куал э а матри́кула ду кáрру?","Какой номер машины?"),
+  W_("O carro não pega.","У кáрру нáу(н) пэ́га.","Машина не заводится."),W_("Tenho um pneu furado.","Тéнью ун пнэу фурáду.","У меня пробито колесо."),W_("Fiquei sem bateria.","Фикэ́й сай(н) батыри́а.","У меня сел аккумулятор."),
+  W_("Quanto tempo demora o reboque?","Куáнту тéмпу дымóра у рыбóк?","Сколько ждать эвакуатор?"),W_("Para onde levam o carro?","Пра óнд лэ́вау(н) у кáрру?","Куда отвезут машину?"),
+  W_("Preciso de um táxi para casa.","Прыси́зу ды ун тáкси пра кáза.","Мне нужно такси домой."),W_("Chamei a assistência há meia hora.","Шамэ́й а асиштэ́нсья а мэ́я óра.","Я вызвал помощь полчаса назад.",{ruF:"Я вызвала помощь полчаса назад."}),
+  W_("Se houver feridos, ligue 112.","Сы овэ́р фыри́душ, лиг сэ́нту и доз.","Если есть раненые, звоните 112.")],
+ words:[W_("chamar","шамáр","вызывать, звать"),W_("o reboque","у рыбóк","эвакуатор"),W_("avariar","аварьáр","ломаться"),W_("a autoestrada","а аутуштрáда","автострада"),W_("a berma","а бэ́рма","обочина"),
+  W_("os quatro piscas","уж куáтру пи́шкаш","аварийная сигнализация"),W_("o colete refletor","у кулéт рыфлэтóр","светоотражающий жилет"),W_("o triângulo","у триáнгулу","знак аварийной остановки"),
+  W_("a assistência em viagem","а асиштэ́нсья ай(н) вьяжай(н)","помощь в дороге (по страховке)"),W_("a apólice","а апóлис","страховой полис"),W_("a seguradora","а сыгурадóра","страховая компания"),
+  W_("a matrícula","а матри́кула","номер машины"),W_("o pneu furado","у пнэу фурáду","пробитое колесо"),W_("a bateria","а батыри́а","аккумулятор"),W_("ferido","фыри́ду","раненый")],
+ verbs:["chamar"],
+ gram:"<b>Что делать при поломке</b> (по рекомендациям банка CGD): включить аварийку — <b>quatro piscas</b>; съехать на обочину — <b>berma</b>; надеть жилет — <b>colete refletor</b> — до выхода из машины; поставить знак — <b>triângulo</b> — примерно в 30 м; вызвать <b>assistência em viagem</b> и ждать в безопасном месте, не на проезжей части. Если есть пострадавшие — <b>112</b>. Телефон помощи вашей страховки указан в документах полиса.<br>Язык: <b>avariou</b> — сломалась (прошедшее от avariar), <b>não pega</b> — не заводится, <b>pus</b> — поставил (pôr → pus, неправильный), <b>há meia hora</b> — полчаса назад.",
+ vocab:"car breakdown: o carro avariou, não pega, pneu furado, sem bateria, autoestrada, berma, quilómetro, sentido, saída, quatro piscas, colete refletor, triângulo, assistência em viagem, seguradora, apólice, matrícula, reboque, levar o carro, táxi, ferido, 112; verbs chamar, avariar, pôr (pus), vestir (vesti)",
+ focus:"a car breakdown on the motorway: role-play a phone call to the insurer's assistência em viagem (you are the operator): ask where he is (autoestrada, quilómetro, sentido), the policy number, the plate, what happened, and whether anyone is injured."},
+
+18:{title:"Урок 18. Мясной магазин: разделка мяса",
+ desc:"В мясном магазине (<b>talho</b>): удалить рёбра, срезать мякоть, порубить, оставить целым куском · виды мяса и нарезки · глагол <b>cortar</b> (резать).",
+ tab1:"1. Просьбы",
+ intro:[W_("Bom dia! Queria carne para assar.","Бом ди́а! Кыри́а карн пра асáр.","Добрый день! Мне мясо для запекания."),W_("Queria um quilo de carne de vaca.","Кыри́а ун ки́лу ды карн ды вáка.","Мне килограмм говядины."),
+  W_("Meio quilo de carne picada.","Мэ́ю ки́лу ды карн пикáда.","Полкило фарша."),W_("Pode tirar as costelas?","Пóд тирáр аш куштэ́лаш?","Можете удалить рёбра?"),W_("Pode tirar o osso?","Пóд тирáр у óсу?","Можете убрать кость?"),
+  W_("Pode tirar a gordura?","Пóд тирáр а гурдýра?","Можете срезать жир?"),W_("Deixe inteiro, por favor.","Дэйш интэ́йру, пур фавóр.","Оставьте целым куском, пожалуйста."),W_("Pode cortar aos bocados?","Пóд куртáр ауж букáдуш?","Можете порубить на куски?"),
+  W_("Corte em bifes finos, por favor.","Корт ай(н) бифш фи́нуш, пур фавóр.","Нарежьте тонкими отбивными, пожалуйста."),W_("Pode picar esta carne?","Пóд пикáр э́шта карн?","Можете прокрутить это мясо на фарш?")],
+ qnTitle:"Какое мясо?",
+ qn:[W_("carne de porco","карн ды пóрку","свинина"),W_("carne de vaca","карн ды вáка","говядина"),W_("frango","фрáнгу","курица"),W_("borrego","бурэ́гу","баранина (ягнёнок)"),W_("peru","пырý","индейка")],
+ phr:[W_("Queria lombo de porco.","Кыри́а лóмбу ды пóрку.","Мне свиную корейку."),W_("Tem entrecosto?","Тай(н) энтрыкóшту?","У вас есть свиные рёбрышки?"),
+  W_("Pode separar a carne do osso?","Пóд сыпарáр а карн ду óсу?","Можете срезать мякоть с кости?"),W_("Só a parte limpa, sem osso.","Со а парт ли́мпа, сай(н) óсу.","Только мякоть, без кости."),
+  W_("Corte aos cubos para estufar.","Корт ауж кýбуш пра штуфáр.","Нарежьте кубиками для тушения."),W_("Corte em fatias finas.","Корт ай(н) фати́аш фи́наш.","Нарежьте тонкими ломтиками."),
+  W_("Pode pôr em dois sacos?","Пóд пор ай(н) дойш сáкуш?","Можете разложить в два пакета?"),W_("Um pedaço inteiro de dois quilos.","Ун пыдáсу интэ́йру ды дойш ки́луш.","Один целый кусок на два килограмма."),
+  W_("O frango cortado em oito.","У фрáнгу куртáду ай(н) óйту.","Курицу разрезать на восемь частей."),W_("É tudo, obrigado.","Э тýду, обригáду.","Это всё, спасибо.",{ptF:"É tudo, obrigada.",trF:"Э тýду, обригáда."})],
+ words:[W_("cortar","куртáр","резать"),W_("tirar","тирáр","убирать, снимать"),W_("picar","пикáр","рубить; крутить фарш"),W_("o talho","у тáлью","мясной магазин"),W_("o osso","у óсу","кость"),
+  W_("as costelas","аш куштэ́лаш","рёбра"),W_("a gordura","а гурдýра","жир"),W_("inteiro","интэ́йру","целый"),W_("o bocado","у букáду","кусок"),W_("o bife","у биф","отбивная, стейк"),
+  W_("a fatia","а фати́а","ломтик"),W_("o quilo","у ки́лу","килограмм"),W_("a carne picada","а карн пикáда","фарш"),W_("o lombo","у лóмбу","корейка, вырезка"),W_("o entrecosto","у энтрыкóшту","свиные рёбрышки")],
+ verbs:["cortar"],
+ gram:"В мясном магазине (<b>talho</b>, мясник — <b>talhante</b>) просят вежливо: <b>Pode tirar…?</b> (удалить), <b>Pode cortar…?</b> (нарезать), <b>Deixe inteiro</b> (оставьте целым).<br>Нарезка: <b>aos bocados</b> (кусками), <b>aos cubos</b> (кубиками), <b>em bifes</b> (отбивными), <b>em fatias</b> (ломтиками), <b>picar</b> (на фарш).<br>Мякоть без кости — <b>a parte limpa</b> / <b>sem osso</b>; срезать мякоть с кости — <b>separar a carne do osso</b>; срезать жир — <b>tirar a gordura</b>; удалить рёбра — <b>tirar as costelas</b>.<br>Мясо: porco (свинина), vaca (говядина), frango (курица), borrego (ягнятина), peru (индейка). Для чего: <b>para assar</b> (запекать), <b>para estufar</b> (тушить), <b>para grelhar</b> (гриль).",
+ vocab:"butcher shop (talho): carne de porco, de vaca, frango, borrego, peru, lombo, entrecosto, costeletas, carne picada, osso, costelas, gordura, parte limpa, sem osso, inteiro, pedaço, bocados, cubos, bifes, fatias, quilo, meio quilo, saco; requests pode tirar…, pode cortar…, deixe inteiro, pode picar, separar do osso, para assar/estufar/grelhar; verbs cortar, tirar, picar",
+ focus:"at the butcher's: role-play — you are the butcher; the student asks for meat and specific cutting (remove ribs, separate meat from the bone, cut into pieces/cubes/steaks, leave whole, mince). Confirm and ask clarifying questions (quanto? para quê?)."},
+
+19:{title:"Урок 19. Итоговый урок: всё вместе",
+ desc:"Повторение курса: все времена (<b>falo, estou a falar, falei, falava, vou falar</b>), полезные фразы для разговора, свободная беседа с учителем на все темы.",
+ tab1:"1. Фразы-выручалки",
+ intro:[W_("Desculpe, não percebi. Pode repetir?","Дышкýлп, нáу(н) пырсыби́. Пóд рыпыти́р?","Извините, я не понял. Можете повторить?",{ruF:"Извините, я не поняла. Можете повторить?"}),
+  W_("Como se diz isto em português?","Кóму сы диш и́шту ай(н) пуртугéш?","Как это сказать по-португальски?"),W_("O que quer dizer esta palavra?","У кы кэр дизэ́р э́шта палáвра?","Что значит это слово?"),
+  W_("Estou a aprender português.","Штó а апрэндэ́р пуртугéш.","Я учу португальский."),W_("Ainda falo mal.","Аи́нда фáлу мал.","Я пока плохо говорю."),W_("Moro em Portugal há três anos.","Мóру ай(н) Пуртугáл а трэз áнуш.","Я живу в Португалии три года."),
+  W_("Pode escrever, por favor?","Пóд шкрывэ́р, пур фавóр?","Можете написать, пожалуйста?"),W_("Muito obrigado pela paciência.","Мýйту обригáду пэ́ла пасьэ́нсья.","Большое спасибо за терпение.",{ptF:"Muito obrigada pela paciência.",trF:"Мýйту обригáда пэ́ла пасьэ́нсья."})],
+ qnTitle:"Какое время выбрать?",
+ qn:[W_("Falo.","Фáлу.","Говорю (вообще, обычно) — presente"),W_("Estou a falar.","Штó а фалáр.","Говорю прямо сейчас — estar a + глагол"),W_("Falei.","Фалэ́й.","Сказал, поговорил (один раз) — perfeito"),
+  W_("Falava.","Фалáва.","Говорил раньше, обычно — imperfeito"),W_("Vou falar.","Вóу фалáр.","Буду говорить, скажу — ir + глагол")],
+ phr:[W_("Sou da Ucrânia e vivo em Portugal.","Со да Укрáнья и ви́ву ай(н) Пуртугáл.","Я из Украины и живу в Португалии."),W_("Antes vivia na Ucrânia.","Áнтыш виви́а на Укрáнья.","Раньше я жил в Украине.",{ruF:"Раньше я жила в Украине."}),
+  W_("Agora estou a aprender português.","Агóра штó а апрэндэ́р пуртугéш.","Сейчас я учу португальский."),W_("Todos os dias estudo meia hora.","Тóдуж уж ди́аш штýду мэ́я óра.","Каждый день я занимаюсь полчаса."),
+  W_("Ontem fui ao Centro de Saúde.","Óнтай(н) фуй ау Сэ́нтру ды Саýд.","Вчера я ходил в поликлинику.",{ruF:"Вчера я ходила в поликлинику."}),W_("Amanhã vou ao talho.","Амынья́(н) вóу ау тáлью.","Завтра я пойду в мясной магазин."),
+  W_("Gosto muito de viver aqui.","Гóшту мýйту ды вивэ́р аки́.","Мне очень нравится жить здесь."),W_("Às vezes ainda não percebo tudo.","Аж вэ́зш аи́нда нáу(н) пырсэ́бу тýду.","Иногда я ещё не всё понимаю."),
+  W_("Qual é a sua opinião?","Куал э а сýа упиньáу(н)?","Каково Ваше мнение?"),W_("Foi um prazer falar consigo.","Фой ун прызéр фалáр кунси́гу.","Было приятно поговорить с Вами.")],
+ words:[W_("dizer","дизэ́р","говорить, сказать"),W_("escrever","шкрывэ́р","писать"),W_("a palavra","а палáвра","слово"),W_("ainda","аи́нда","ещё, пока"),W_("já","жа","уже"),W_("sempre","сэмпр","всегда"),
+  W_("nunca","нýнка","никогда"),W_("às vezes","аж вэ́зш","иногда"),W_("tudo","тýду","всё"),W_("nada","нáда","ничего"),W_("estudar","штудáр","учиться, заниматься"),W_("a paciência","а пасьэ́нсья","терпение"),
+  W_("a opinião","а упиньáу(н)","мнение"),W_("consigo","кунси́гу","с Вами (вежливо)"),W_("o ano","у áну","год")],
+ verbs:["falar","ser","estar","ter","ir","fazer","gostar"],
+ gram:"<b>Пять способов сказать о действии</b> (на примере falar): <b>falo</b> — вообще/обычно; <b>estou a falar</b> — прямо сейчас; <b>falei</b> — один раз в прошлом; <b>falava</b> — раньше/обычно в прошлом; <b>vou falar</b> — будущее.<br><b>Европейские правила</b>: частица после глагола в утверждении (chamo-me, levanto-me), но перед ним после não и вопросительных слов (não me chamo, como te chamas?); вежливое «Вы» — o senhor / a senhora; estar a + глагол вместо бразильского -ndo.<br><b>ser</b> — постоянное, <b>estar</b> — временное; <b>em / de / a</b> + артикль → no, na, do, da, ao, à.<br>Тренажёр урока — по всем основным глаголам курса: выбирайте глагол сверху.",
+ vocab:"all vocabulary of the course; useful phrases: não percebi, pode repetir, como se diz, o que quer dizer, pode escrever, estou a aprender, ainda falo mal, há três anos, ainda, já, sempre, nunca, às vezes, tudo, nada, estudar, palavra, opinião, consigo",
+ focus:"FINAL REVIEW: a free, friendly conversation mixing all topics of the course (family, past life, home, health, transport, café, petrol station, documents, butcher's) and all tenses (presente, estar a, perfeito, imperfeito, future). Ask open questions, one at a time, and gently correct mistakes."}
+};
+Object.assign(L3_12,L13_19);
+
 /* ===================== ПОЛ УЧЕНИКА ===================== */
 let FEMALE=false;try{FEMALE=localStorage.getItem("pl_gender")==="f"}catch(e){}
 if(FEMALE){
@@ -748,7 +950,7 @@ function bindCards(container,items,prefix){
 /* ===================== ТАБЛИЦА ===================== */
 function renderMatrix(){
  const v=VERBS[$("verbSel").value];
- let h=`<table class="m"><tr><th></th><th>Настоящее</th><th>Прошедшее</th><th>Будущее</th></tr>`;
+ let h=`<table class="m"><tr><th></th><th>Настоящее</th><th>${v.pastLabel||"Прошедшее"}</th><th>Будущее</th></tr>`;
  PRON.forEach((pr,i)=>{
   const f=[[pr.pt+" "+v.pres[i][0],v.pres[i][1]],[pr.pt+" "+v.past[i][0],v.past[i][1]],[pr.pt+" "+futOf(v,i)[0],futOf(v,i)[1]]];
   h+=`<tr><td><b>${pr.pt}</b><br><span class="tr">${pr.tr} — ${pr.ru}</span></td>`+f.map(x=>`<td class="c" data-say="${esc(x[0])}"><b>${esc(x[0].split(" ").slice(1).join(" "))}</b><br><span class="tr">${esc(x[1])}</span></td>`).join("")+`</tr>`;
@@ -768,7 +970,7 @@ function formsOf(vk,t){const v=VERBS[vk];return PRON.map((p,i)=>p.pt+" "+(t==="p
 function gridGet(){return LS.get("pl_grid",{})}
 function renderGrid(){
  const g=gridGet()[dVerb]||{};
- let h=`<table class="g3"><tr><th></th>${TENSES.map(t=>`<th>${t[1]}</th>`).join("")}</tr>`;
+ let h=`<table class="g3"><tr><th></th>${TENSES.map(t=>`<th>${t[0]==="past"&&VERBS[dVerb].pastLabel?VERBS[dVerb].pastLabel:t[1]}</th>`).join("")}</tr>`;
  const PL=["<b>eu</b> (эу) — я","<b>tu</b> (ту) — ты","<b>ele / ela</b> (эл / эла) — он / она","<b>nós</b> (нóш) — мы","<b>eles / elas</b> (элыш / элаш) — они"];
  const vv=VERBS[dVerb];
  const col=t=>vv[t]?vv[t].map(f=>`<b>${esc(f[0])}</b> <span class="muted">(${esc(f[1])})</span>`):IR.map(f=>`<b>${esc(f[0])} ${esc(vv.inf[0])}</b> <span class="muted">(${esc(f[1])} ${esc(vv.inf[1])})</span>`);
@@ -794,7 +996,7 @@ function makeTask(){
  const end=form==="?"?"?":".";
  const pt=cap([PRON[i].pt,neg&&!negIn?"não":"",vf,op].filter(Boolean).join(" "))+end;
  const tr=cap([PRON[i].tr,neg&&!negIn?"нáу(н)":"",vt,ot].filter(Boolean).join(" "))+end;
- const ru=cap([(v.rupron||RUPRON)[i],neg?"не":"",v.ruf[tense][i],v.obj.ru].filter(Boolean).join(" "))+end;
+ const ru=cap([(v.rupron||RUPRON)[i],(v.ruPre&&v.ruPre[tense])||"",neg?"не":"",v.ruf[tense][i],v.obj.ru].filter(Boolean).join(" "))+end;
  return {pt,tr,ru,id:"d|"+vk+"|"+tense+"|"+i+"|"+form,verb:vk,tense,form};
 }
 function newTask(){cur=makeTask();$("dPrompt").textContent=cur.ru;$("dRes").innerHTML="";$("dMic").disabled=false;$("dShow").disabled=false;renderGrid()}
