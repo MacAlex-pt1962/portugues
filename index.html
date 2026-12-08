@@ -46,7 +46,7 @@ table.g3 td.cur{outline:3px solid var(--mid);outline-offset:-3px}
 <body><main>
 <div id="lessonBar" style="display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 8px"></div>
 <h1 id="lTitle">Урок 1. Скелет языка</h1>
-<p class="muted" style="margin:0">Версия 2.0 · 01.12.2026</p>
+<p class="muted" style="margin:0">Версия 3.0 · 08.12.2026</p>
 <p class="muted" id="lDesc"></p>
 <nav id="nav">
 <button data-t="today">📅 Сегодня</button>
@@ -266,6 +266,316 @@ const L2_WORDS=[
 {pt:"casa",tr:"кáза",ru:"дом"},{pt:"em casa",tr:"ай(н) кáза",ru:"дома"},{pt:"estudante",tr:"штудáнт",ru:"студент, студентка"},
 {pt:"bem",tr:"бай(н)",ru:"хорошо"},{pt:"mal",tr:"мал",ru:"плохо"},{pt:"agora",tr:"агóра",ru:"сейчас"},{pt:"isto",tr:"и́шту",ru:"это (вот это)"},{pt:"a Ucrânia",tr:"а Укрáнья",ru:"Украина"}
 ];
+/* ===================== УРОКИ 3–12: ГЛАГОЛЫ ===================== */
+const M3=(a,b)=>[a,a,a,b,b];
+Object.assign(VERBS,{
+ter:{ru:"иметь",obj:{pt:"fome",tr:"фом",ru:""},
+ pres:[["tenho","тéнью"],["tens","тай(н)ш"],["tem","тай(н)"],["temos","тéмуш"],["têm","тáйай(н)"]],
+ past:[["tive","тив"],["tiveste","тивэ́шт"],["teve","тэв"],["tivemos","тивэ́муш"],["tiveram","тивэ́рау(н)"]],
+ inf:["ter","тэр"],
+ ruf:{pres:["голоден","голоден","голоден","голодны","голодны"],past:M3("был голоден","были голодны"),fut:["буду голоден","будешь голоден","будет голоден","будем голодны","будут голодны"]},
+ fem:{pres0:"голодна",past0:"была голодна",fut0:"буду голодна"}},
+fazer:{ru:"делать",obj:{pt:"o jantar",tr:"у жантáр",ru:""},
+ pres:[["faço","фáсу"],["fazes","фáзш"],["faz","фаш"],["fazemos","фазэ́муш"],["fazem","фáзай(н)"]],
+ past:[["fiz","фиш"],["fizeste","физэ́шт"],["fez","фэш"],["fizemos","физэ́муш"],["fizeram","физэ́рау(н)"]],
+ inf:["fazer","фазэ́р"],
+ ruf:{pres:["готовлю ужин","готовишь ужин","готовит ужин","готовим ужин","готовят ужин"],past:M3("приготовил ужин","приготовили ужин"),fut:["приготовлю ужин","приготовишь ужин","приготовит ужин","приготовим ужин","приготовят ужин"]},
+ fem:{past0:"приготовила ужин"}},
+ir:{ru:"идти, ехать",obj:{pt:"a Lisboa",tr:"а Лижбóа",ru:""},
+ pres:[["vou","вóу"],["vais","вайш"],["vai","вай"],["vamos","вáмуш"],["vão","вáу(н)"]],
+ past:[["fui","фуй"],["foste","фóшт"],["foi","фой"],["fomos","фóмуш"],["foram","фóрау(н)"]],
+ fut:[["irei","ирэ́й"],["irás","ирáш"],["irá","ирá"],["iremos","ирэ́муш"],["irão","ирáу(н)"]],
+ inf:["ir","ир"],
+ ruf:{pres:["еду в Лиссабон","едешь в Лиссабон","едет в Лиссабон","едем в Лиссабон","едут в Лиссабон"],past:M3("ездил в Лиссабон","ездили в Лиссабон"),fut:["поеду в Лиссабон","поедешь в Лиссабон","поедет в Лиссабон","поедем в Лиссабон","поедут в Лиссабон"]},
+ fem:{past0:"ездила в Лиссабон"}},
+querer:{ru:"хотеть",obj:{pt:"um café",tr:"ун кафэ́",ru:""},
+ pres:[["quero","кéру"],["queres","кéрш"],["quer","кэр"],["queremos","кырэ́муш"],["querem","кéрай(н)"]],
+ past:[["quis","киш"],["quiseste","кизэ́шт"],["quis","киш"],["quisemos","кизэ́муш"],["quiseram","кизэ́рау(н)"]],
+ inf:["querer","кырэ́р"],
+ ruf:{pres:["хочу кофе","хочешь кофе","хочет кофе","хотим кофе","хотят кофе"],past:M3("захотел кофе","захотели кофе"),fut:["захочу кофе","захочешь кофе","захочет кофе","захотим кофе","захотят кофе"]},
+ fem:{past0:"захотела кофе"}},
+poder:{ru:"мочь",obj:{pt:"ajudar",tr:"ажудáр",ru:""},
+ pres:[["posso","пóсу"],["podes","пóдш"],["pode","пóд"],["podemos","пудэ́муш"],["podem","пóдай(н)"]],
+ past:[["pude","пуд"],["pudeste","пудэ́шт"],["pôde","пóд"],["pudemos","пудэ́муш"],["puderam","пудэ́рау(н)"]],
+ inf:["poder","пудэ́р"],
+ ruf:{pres:["могу помочь","можешь помочь","может помочь","можем помочь","могут помочь"],past:M3("смог помочь","смогли помочь"),fut:["смогу помочь","сможешь помочь","сможет помочь","сможем помочь","смогут помочь"]},
+ fem:{past0:"смогла помочь"}},
+gostar:{ru:"нравиться, любить",obj:{pt:"de Portugal",tr:"ды Пуртугáл",ru:""},
+ rupron:["мне","тебе","ему","нам","им"],
+ pres:[["gosto","гóшту"],["gostas","гóшташ"],["gosta","гóшта"],["gostamos","гуштáмуш"],["gostam","гóштау(н)"]],
+ past:[["gostei","гуштэ́й"],["gostaste","гуштáшт"],["gostou","гуштó"],["gostámos","гуштáмуш"],["gostaram","гуштáрау(н)"]],
+ inf:["gostar","гуштáр"],
+ ruf:{pres:Array(5).fill("нравится Португалия"),past:Array(5).fill("понравилась Португалия"),fut:Array(5).fill("понравится Португалия")}},
+comprar:{ru:"покупать",obj:{pt:"pão",tr:"пáу(н)",ru:""},
+ pres:[["compro","кóмпру"],["compras","кóмпраш"],["compra","кóмпра"],["compramos","кумпрáмуш"],["compram","кóмпрау(н)"]],
+ past:[["comprei","кумпрэ́й"],["compraste","кумпрáшт"],["comprou","кумпрó"],["comprámos","кумпрáмуш"],["compraram","кумпрáрау(н)"]],
+ inf:["comprar","кумпрáр"],
+ ruf:{pres:["покупаю хлеб","покупаешь хлеб","покупает хлеб","покупаем хлеб","покупают хлеб"],past:M3("купил хлеб","купили хлеб"),fut:["куплю хлеб","купишь хлеб","купит хлеб","купим хлеб","купят хлеб"]},
+ fem:{past0:"купила хлеб"}},
+chegar:{ru:"приезжать, приходить",obj:{pt:"ao trabalho",tr:"ау трабáлью",ru:""},
+ pres:[["chego","шéгу"],["chegas","шéгаш"],["chega","шéга"],["chegamos","шыгáмуш"],["chegam","шéгау(н)"]],
+ past:[["cheguei","шыгэ́й"],["chegaste","шыгáшт"],["chegou","шыгó"],["chegámos","шыгáмуш"],["chegaram","шыгáрау(н)"]],
+ inf:["chegar","шыгáр"],
+ ruf:{pres:["прихожу на работу","приходишь на работу","приходит на работу","приходим на работу","приходят на работу"],past:M3("пришёл на работу","пришли на работу"),fut:["приду на работу","придёшь на работу","придёт на работу","придём на работу","придут на работу"]},
+ fem:{past0:"пришла на работу"}},
+comer:{ru:"есть (кушать)",obj:{pt:"peixe",tr:"пэйш",ru:""},
+ pres:[["como","кóму"],["comes","кóмш"],["come","кóм"],["comemos","кумэ́муш"],["comem","кóмай(н)"]],
+ past:[["comi","куми́"],["comeste","кумэ́шт"],["comeu","кумэ́у"],["comemos","кумэ́муш"],["comeram","кумэ́рау(н)"]],
+ inf:["comer","кумэ́р"],
+ ruf:{pres:["ем рыбу","ешь рыбу","ест рыбу","едим рыбу","едят рыбу"],past:M3("ел рыбу","ели рыбу"),fut:["буду есть рыбу","будешь есть рыбу","будет есть рыбу","будем есть рыбу","будут есть рыбу"]},
+ fem:{past0:"ела рыбу"}},
+beber:{ru:"пить",obj:{pt:"café",tr:"кафэ́",ru:""},
+ pres:[["bebo","бэ́бу"],["bebes","бэ́бш"],["bebe","бэб"],["bebemos","бибэ́муш"],["bebem","бэ́бай(н)"]],
+ past:[["bebi","быби́"],["bebeste","бибэ́шт"],["bebeu","бибэ́у"],["bebemos","бибэ́муш"],["beberam","бибэ́рау(н)"]],
+ inf:["beber","бибэ́р"],
+ ruf:{pres:["пью кофе","пьёшь кофе","пьёт кофе","пьём кофе","пьют кофе"],past:M3("пил кофе","пили кофе"),fut:["буду пить кофе","будешь пить кофе","будет пить кофе","будем пить кофе","будут пить кофе"]},
+ fem:{past0:"пила кофе"}},
+apanhar:{ru:"садиться (на транспорт)",obj:{pt:"o autocarro",tr:"у аутукáрру",ru:""},
+ pres:[["apanho","апáнью"],["apanhas","апáньяш"],["apanha","апáнья"],["apanhamos","апаньáмуш"],["apanham","апáньяу(н)"]],
+ past:[["apanhei","апаньэ́й"],["apanhaste","апаньáшт"],["apanhou","апаньó"],["apanhámos","апаньáмуш"],["apanharam","апаньáрау(н)"]],
+ inf:["apanhar","апаньáр"],
+ ruf:{pres:["сажусь на автобус","садишься на автобус","садится на автобус","садимся на автобус","садятся на автобус"],past:M3("сел на автобус","сели на автобус"),fut:["сяду на автобус","сядешь на автобус","сядет на автобус","сядем на автобус","сядут на автобус"]},
+ fem:{past0:"села на автобус"}},
+sair:{ru:"выходить, уезжать",obj:{pt:"de casa",tr:"ды кáза",ru:""},
+ pres:[["saio","сáйу"],["sais","сайш"],["sai","сай"],["saímos","саи́муш"],["saem","сáай(н)"]],
+ past:[["saí","саи́"],["saíste","саи́шт"],["saiu","саи́у"],["saímos","саи́муш"],["saíram","саи́рау(н)"]],
+ inf:["sair","саи́р"],
+ ruf:{pres:["выхожу из дома","выходишь из дома","выходит из дома","выходим из дома","выходят из дома"],past:M3("вышел из дома","вышли из дома"),fut:["выйду из дома","выйдешь из дома","выйдет из дома","выйдем из дома","выйдут из дома"]},
+ fem:{past0:"вышла из дома"}},
+levantar:{ru:"вставать (levantar-se)",obj:{pt:"cedo",tr:"сэ́ду",ru:""},
+ pres:[["levanto-me","лывáнту-мы"],["levantas-te","лывáнташ-ты"],["levanta-se","лывáнта-сы"],["levantamo-nos","лывантáму-нуш"],["levantam-se","лывáнтау(н)-сы"]],
+ past:[["levantei-me","лывантэ́й-мы"],["levantaste-te","лывантáшты-ты"],["levantou-se","лывантó-сы"],["levantámo-nos","лывантáму-нуш"],["levantaram-se","лывантáрау(н)-сы"]],
+ fut:[["vou levantar-me","вóу лывантáр-мы"],["vais levantar-te","вайш лывантáр-ты"],["vai levantar-se","вай лывантáр-сы"],["vamos levantar-nos","вáмуш лывантáр-нуш"],["vão levantar-se","вáу(н) лывантáр-сы"]],
+ neg:{
+  pres:[["não me levanto","нáу(н) мы лывáнту"],["não te levantas","нáу(н) ты лывáнташ"],["não se levanta","нáу(н) сы лывáнта"],["não nos levantamos","нáу(н) нуш лывантáмуш"],["não se levantam","нáу(н) сы лывáнтау(н)"]],
+  past:[["não me levantei","нáу(н) мы лывантэ́й"],["não te levantaste","нáу(н) ты лывантáшт"],["não se levantou","нáу(н) сы лывантó"],["não nos levantámos","нáу(н) нуш лывантáмуш"],["não se levantaram","нáу(н) сы лывантáрау(н)"]],
+  fut:[["não me vou levantar","нáу(н) мы вóу лывантáр"],["não te vais levantar","нáу(н) ты вайш лывантáр"],["não se vai levantar","нáу(н) сы вай лывантáр"],["não nos vamos levantar","нáу(н) нуш вáмуш лывантáр"],["não se vão levantar","нáу(н) сы вáу(н) лывантáр"]]},
+ inf:["levantar-se","лывантáр-сы"],
+ ruf:{pres:["встаю рано","встаёшь рано","встаёт рано","встаём рано","встают рано"],past:M3("встал рано","встали рано"),fut:["встану рано","встанешь рано","встанет рано","встанем рано","встанут рано"]},
+ fem:{past0:"встала рано"}},
+tomar:{ru:"принимать (лекарство)",obj:{pt:"o medicamento",tr:"у мыдикамэ́нту",ru:""},
+ pres:[["tomo","тóму"],["tomas","тóмаш"],["toma","тóма"],["tomamos","тумáмуш"],["tomam","тóмау(н)"]],
+ past:[["tomei","тумэ́й"],["tomaste","тумáшт"],["tomou","тумó"],["tomámos","тумáмуш"],["tomaram","тумáрау(н)"]],
+ inf:["tomar","тумáр"],
+ ruf:{pres:["принимаю лекарство","принимаешь лекарство","принимает лекарство","принимаем лекарство","принимают лекарство"],past:M3("принял лекарство","приняли лекарство"),fut:["приму лекарство","примешь лекарство","примет лекарство","примем лекарство","примут лекарство"]},
+ fem:{past0:"приняла лекарство"}},
+pagar:{ru:"платить",obj:{pt:"a renda",tr:"а рэ́нда",ru:""},
+ pres:[["pago","пáгу"],["pagas","пáгаш"],["paga","пáга"],["pagamos","пагáмуш"],["pagam","пáгау(н)"]],
+ past:[["paguei","пагэ́й"],["pagaste","пагáшт"],["pagou","пагó"],["pagámos","пагáмуш"],["pagaram","пагáрау(н)"]],
+ inf:["pagar","пагáр"],
+ ruf:{pres:["плачу аренду","платишь аренду","платит аренду","платим аренду","платят аренду"],past:M3("заплатил аренду","заплатили аренду"),fut:["заплачу аренду","заплатишь аренду","заплатит аренду","заплатим аренду","заплатят аренду"]},
+ fem:{past0:"заплатила аренду"}}
+});
+
+/* ===================== УРОКИ 3–12: СОДЕРЖАНИЕ ===================== */
+const W_=(pt,tr,ru,o)=>Object.assign({pt,tr,ru},o||{});
+const L3_12={
+3:{title:"Урок 3. Иметь и делать: ter, fazer",
+ desc:"Глаголы <b>ter</b> (иметь) и <b>fazer</b> (делать) · выражения <b>tenho fome, tenho sede, tenho frio</b> · «прямо сейчас»: <b>estar a + глагол</b> (европейская форма).",
+ tab1:"1. Выражения",
+ intro:[W_("Tenho fome.","Тéнью фом.","Я голоден.",{ruF:"Я голодна."}),W_("Tenho sede.","Тéнью сед.","Я хочу пить."),W_("Tenho frio.","Тéнью фрúу.","Мне холодно."),W_("Tenho calor.","Тéнью калóр.","Мне жарко."),
+  W_("Tenho tempo.","Тéнью тéмпу.","У меня есть время."),W_("Não tenho tempo.","Нáу(н) тéнью тéмпу.","У меня нет времени."),W_("Tenho dois filhos.","Тéнью дойш фи́льюш.","У меня двое детей."),
+  W_("O que estás a fazer?","У кы шташ а фазэ́р?","Что ты (сейчас) делаешь?"),W_("Estou a trabalhar.","Штó а трабалья́р.","Я (сейчас) работаю.")],
+ qnTitle:"estar a + глагол: «прямо сейчас»",
+ qn:[W_("Eu falo português.","Эу фáлу пуртугéш.","Я говорю по-португальски. (вообще)"),W_("Eu estou a falar português.","Эу штó а фалáр пуртугéш.","Я говорю по-португальски. (прямо сейчас)"),
+  W_("Ele trabalha aqui.","Эл трабáлья аки́.","Он работает здесь. (постоянно)"),W_("Ele está a trabalhar agora.","Эл шта а трабалья́р агóра.","Он сейчас работает.")],
+ phr:[W_("Tens tempo hoje?","Тай(н)ш тéмпу óж?","У тебя есть время сегодня?"),W_("Hoje não tenho tempo.","Óж нáу(н) тéнью тéмпу.","Сегодня у меня нет времени."),
+  W_("O que fazes?","У кы фáзш?","Чем ты занимаешься?"),W_("O que fizeste ontem?","У кы физэ́шт óнтай(н)?","Что ты делал вчера?"),
+  W_("Ontem fiz o jantar.","Óнтай(н) фиш у жантáр.","Вчера я приготовил ужин.",{ruF:"Вчера я приготовила ужин."}),W_("Amanhã vou fazer compras.","Амынья́(н) вóу фазэ́р кóмпраш.","Завтра я пойду за покупками."),
+  W_("Estou a fazer o jantar.","Штó а фазэ́р у жантáр.","Я (сейчас) готовлю ужин."),W_("Tenho um carro.","Тéнью ун кáрру.","У меня есть машина."),
+  W_("Temos uma casa em Portugal.","Тéмуш ýма кáза ай(н) Пуртугáл.","У нас есть дом в Португалии."),W_("Tive um problema.","Тив ун прублéма.","У меня была проблема.")],
+ words:[W_("ter","тэр","иметь"),W_("fazer","фазэ́р","делать"),W_("a fome","а фом","голод"),W_("a sede","а сед","жажда"),W_("o frio","у фрúу","холод"),W_("o calor","у калóр","жара"),
+  W_("o tempo","у тéмпу","время; погода"),W_("o carro","у кáрру","машина"),W_("o jantar","у жантáр","ужин"),W_("o almoço","у альмóсу","обед"),W_("as compras","аш кóмпраш","покупки"),
+  W_("o problema","у прублéма","проблема"),W_("um / uma","ун / ýма","один / одна (неопределённый артикль)"),W_("o filho / a filha","у фи́лью / а фи́лья","сын / дочь")],
+ verbs:["ter","fazer"],
+ gram:"<b>ter</b> (тэр) — «иметь»: Tenho um carro — у меня есть машина. По-португальски голод, жажду, холод тоже «имеют»: <b>Tenho fome</b> (я голоден), <b>Tenho sede</b> (хочу пить), <b>Tenho frio</b> (мне холодно).<br><b>fazer</b> (фазэ́р) — «делать»: O que fazes? — Чем занимаешься? Fazer o jantar — готовить ужин. Fazer compras — делать покупки.<br><b>estar a + глагол</b> — действие прямо сейчас: Estou a trabalhar — я (сейчас) работаю. Это европейская форма; бразильское «estou trabalhando» в Португалии не используют.<br>Прошедшее у ter и fazer неправильное: tive, teve…; fiz, fez… — учите таблицей.",
+ vocab:"verbs ter and fazer (presente; pretérito perfeito tive, teve, tivemos / fiz, fez, fizemos; future vou ter, vou fazer); expressions ter fome, ter sede, ter frio, ter calor, ter tempo; estar a + infinitive for actions in progress (estou a trabalhar); words carro, jantar, almoço, compras, problema, filho, filha, um, uma",
+ focus:"the verbs TER and FAZER, expressions with ter (fome, sede, frio, tempo), and the European progressive ESTAR A + INFINITIVE (never the Brazilian gerund). Ask what the student is doing now, what he did yesterday, what he has."},
+
+4:{title:"Урок 4. Идти, хотеть, мочь: ir, querer, poder",
+ desc:"Глаголы <b>ir</b> (идти, ехать), <b>querer</b> (хотеть), <b>poder</b> (мочь) · «хочу / могу + глагол» · вежливые просьбы: <b>Queria…</b>, <b>Pode…?</b>",
+ tab1:"1. Просьбы",
+ intro:[W_("Queria um café, por favor.","Кыри́а ун кафэ́, пур фавóр.","Я бы хотел кофе, пожалуйста.",{ruF:"Я бы хотела кофе, пожалуйста."}),W_("Pode ajudar-me?","Пóд ажудáр-мы?","Вы можете мне помочь?"),
+  W_("Posso entrar?","Пóсу энтрáр?","Можно войти?"),W_("Quero aprender português.","Кéру апрэндэ́р пуртугéш.","Я хочу выучить португальский."),W_("Vamos!","Вáмуш!","Пошли! Поехали!"),
+  W_("Onde vais?","Óнд вайш?","Куда ты идёшь?"),W_("Vou para casa.","Вóу пра кáза.","Я иду домой."),W_("Não posso, desculpe.","Нáу(н) пóсу, дышкýлп.","Не могу, извините.")],
+ qnTitle:"хочу / могу + глагол",
+ qn:[W_("Quero falar.","Кéру фалáр.","Хочу говорить."),W_("Posso falar.","Пóсу фалáр.","Могу говорить."),W_("Não quero ir.","Нáу(н) кéру ир.","Не хочу идти."),W_("Hoje não posso ir.","Óж нáу(н) пóсу ир.","Сегодня не могу пойти.")],
+ phr:[W_("Vou ao supermercado.","Вóу ау супырмыркáду.","Я иду в супермаркет."),W_("Ontem fui a Lisboa.","Óнтай(н) фуй а Лижбóа.","Вчера я ездил в Лиссабон.",{ruF:"Вчера я ездила в Лиссабон."}),
+  W_("Amanhã irei ao médico.","Амынья́(н) ирэ́й ау мэ́дику.","Завтра я пойду к врачу."),W_("O que queres?","У кы кéрш?","Что ты хочешь?"),W_("Quero um café.","Кéру ун кафэ́.","Я хочу кофе."),
+  W_("Podes falar mais devagar?","Пóдш фалáр майж дывагáр?","Можешь говорить медленнее?"),W_("Não pude ir.","Нáу(н) пуд ир.","Я не смог пойти.",{ruF:"Я не смогла пойти."}),
+  W_("Queres ir comigo?","Кéрш ир куми́гу?","Хочешь пойти со мной?"),W_("Posso pagar com cartão?","Пóсу пагáр кун картáу(н)?","Можно заплатить картой?"),W_("Vamos ao café?","Вáмуш ау кафэ́?","Пойдём в кафе?")],
+ words:[W_("ir","ир","идти, ехать"),W_("querer","кырэ́р","хотеть"),W_("poder","пудэ́р","мочь"),W_("ajudar","ажудáр","помогать"),W_("aprender","апрэндэ́р","учить, изучать"),W_("entrar","энтрáр","входить"),
+  W_("queria","кыри́а","я бы хотел (вежливо)",{ruF:"я бы хотела (вежливо)"}),W_("o café","у кафэ́","кофе; кафе"),W_("o médico","у мэ́дику","врач"),W_("o supermercado","у супырмыркáду","супермаркет"),
+  W_("para casa","пра кáза","домой"),W_("comigo","куми́гу","со мной"),W_("mais devagar","майж дывагáр","медленнее"),W_("o cartão","у картáу(н)","карта (банковская)")],
+ verbs:["ir","querer","poder"],
+ gram:"<b>ir</b> (ир) — идти, ехать. Будущее у ir обычно не «vou ir», а простая форма: <b>irei, irás, irá, iremos, irão</b> (пойду, поеду). В разговоре часто хватает настоящего: Amanhã vou a Lisboa — Завтра еду в Лиссабон.<br>Прошедшее ir совпадает с ser: <b>fui, foste, foi…</b> Смысл ясен из фразы: Fui a Lisboa — ездил в Лиссабон; Fui estudante — был студентом.<br><b>querer</b> (хотеть) и <b>poder</b> (мочь) + глагол в неопределённой форме: quero falar, posso ajudar. Pode (может, сейчас) и pôde (смог, прошлое) пишутся по-разному.<br>Вежливо в кафе и магазине: <b>Queria…</b> (я бы хотел) вместо quero; <b>Pode…?</b> — Вы можете…?",
+ vocab:"verbs ir (vou, fui, irei), querer (quero, quis), poder (posso, pude); modal + infinitive (quero falar, posso ajudar); polite queria and pode…?; words café, médico, supermercado, para casa, comigo, mais devagar, cartão, ajudar, aprender, entrar; contractions ao, à",
+ focus:"verbs IR, QUERER, PODER and modal + infinitive; polite requests with QUERIA and PODE…?. Ask where the student is going, what he wants, what he can do."},
+
+5:{title:"Урок 5. Нравится и «мой»: gostar de",
+ desc:"Глагол <b>gostar de</b> (нравиться, любить) · притяжательные <b>o meu, a minha</b> (мой, моя), <b>o teu, a tua</b> · вежливое обращение: <b>o senhor, a senhora</b>.",
+ tab1:"1. Мой, твой",
+ intro:[W_("o meu filho","у мéу фи́лью","мой сын"),W_("a minha casa","а ми́нья кáза","мой дом (casa — женского рода)"),W_("o teu nome","у тéу нóм","твоё имя"),W_("a tua família","а тýа фами́лья","твоя семья"),
+  W_("o senhor / a senhora","у сыньóр / а сыньóра","Вы (вежливо: мужчине / женщине)"),W_("Como se chama o senhor?","Кóму сы шáма у сыньóр?","Как Вас зовут?"),W_("Gosto muito!","Гóшту мýйту!","Мне очень нравится!"),W_("De nada.","Ды нáда.","Не за что.")],
+ qnTitle:"gostar de — всегда с «de»",
+ qn:[W_("Gosto de café.","Гóшту ды кафэ́.","Я люблю кофе. (Мне нравится кофе.)"),W_("Não gosto de chá.","Нáу(н) гóшту ды ша.","Я не люблю чай."),W_("Gostas de Portugal?","Гóшташ ды Пуртугáл?","Тебе нравится Португалия?"),W_("Gosto de viver aqui.","Гóшту ды вивэ́р аки́.","Мне нравится жить здесь.")],
+ phr:[W_("A minha mulher é da Ucrânia.","А ми́нья мульéр э да Укрáнья.","Моя жена из Украины.",{ptF:"O meu marido é da Ucrânia.",trF:"У мéу мари́ду э да Укрáнья.",ruF:"Мой муж из Украины."}),
+  W_("O meu filho trabalha em Lisboa.","У мéу фи́лью трабáлья ай(н) Лижбóа.","Мой сын работает в Лиссабоне."),W_("Qual é o teu nome?","Куал э у тéу нóм?","Как тебя зовут? (Какое твоё имя?)"),
+  W_("Esta é a minha casa.","Э́шта э а ми́нья кáза.","Это мой дом."),W_("Gostei muito do jantar.","Гуштэ́й мýйту ду жантáр.","Мне очень понравился ужин."),W_("Vais gostar de Lisboa.","Вайш гуштáр ды Лижбóа.","Тебе понравится Лиссабон."),
+  W_("O senhor fala inglês?","У сыньóр фáла инглéш?","Вы говорите по-английски? (мужчине)"),W_("A senhora é portuguesa?","А сыньóра э пуртугéза?","Вы португалка? (женщине)"),
+  W_("Do que gostas?","Ду кы гóшташ?","Что тебе нравится?"),W_("Gosto de música.","Гóшту ды мýзика.","Я люблю музыку.")],
+ words:[W_("gostar de","гуштáр ды","нравиться, любить"),W_("o meu / a minha","у мéу / а ми́нья","мой / моя"),W_("o teu / a tua","у тéу / а тýа","твой / твоя"),W_("o nosso / a nossa","у нóсу / а нóса","наш / наша"),
+  W_("o seu / a sua","у сэу / а сýа","его, её; Ваш"),W_("o senhor","у сыньóр","Вы (к мужчине); господин"),W_("a senhora","а сыньóра","Вы (к женщине); госпожа"),W_("a mulher","а мульéр","жена; женщина"),
+  W_("o marido","у мари́ду","муж"),W_("a família","а фами́лья","семья"),W_("o nome","у нóм","имя"),W_("o chá","у ша","чай"),W_("a música","а мýзика","музыка"),W_("viver","вивэ́р","жить"),W_("de nada","ды нáда","не за что")],
+ verbs:["gostar"],
+ gram:"<b>gostar de</b> (гуштáр ды) — «нравиться, любить». Строится не как по-русски: не «мне нравится», а «я люблю»: <b>Eu gosto de café</b> — Мне нравится кофе. После gostar всегда <b>de</b> (de + o = do: Gosto do jantar).<br>Притяжательные согласуются с предметом, а не с владельцем: <b>o meu</b> filho (мой сын), <b>a minha</b> casa (мой дом — casa женского рода). В Португалии перед ними ставят артикль: <b>o</b> meu, <b>a</b> minha.<br>Вежливое «Вы»: <b>o senhor</b> (мужчине), <b>a senhora</b> (женщине) + глагол как с «он/она»: O senhor fala inglês? Слово «você» в Португалии лучше не использовать — оно может звучать невежливо.",
+ vocab:"verb gostar de (gosto de, gostei, vou gostar), contractions do/da; possessives with article o meu/a minha, o teu/a tua, o nosso/a nossa, o seu/a sua; polite address o senhor / a senhora (never você); words mulher, marido, família, nome, chá, música, viver, de nada, qual",
+ focus:"GOSTAR DE (always with de) and possessives with article (o meu, a minha). Ask the student what he likes and about his family; once use o senhor to show polite address."},
+
+6:{title:"Урок 6. Числа, деньги, время: comprar",
+ desc:"Числа 0–100, цены (<b>Quanto custa?</b>), время (<b>Que horas são?</b>), дни недели · глагол <b>comprar</b> (покупать).",
+ tab1:"1. Числа",
+ intro:[W_("zero, um, dois, três","зэ́ру, ун, дойш, трэш","0, 1, 2, 3"),W_("quatro, cinco, seis","куáтру, си́нку, сэйш","4, 5, 6"),W_("sete, oito, nove, dez","сэт, óйту, нов, дэш","7, 8, 9, 10"),
+  W_("vinte, trinta, cinquenta","винт, три́нта, синкуэ́нта","20, 30, 50"),W_("cem","сай(н)","100"),W_("Quanto custa?","Куáнту кýшта?","Сколько стоит?"),W_("Custa cinco euros.","Кýшта си́нку э́уруш.","Стоит пять евро."),
+  W_("Que horas são?","Кы óраш сáу(н)?","Который час?"),W_("São três horas.","Сáу(н) трэш óраш.","Три часа."),W_("É uma hora.","Э ýма óра.","Час (один час).")],
+ qnTitle:"Дни недели",
+ qn:[W_("segunda-feira","сыгýнда-фэ́йра","понедельник"),W_("terça-feira, quarta-feira","тэ́рса-фэ́йра, куáрта-фэ́йра","вторник, среда"),W_("quinta-feira, sexta-feira","ки́нта-фэ́йра, сэ́йшта-фэ́йра","четверг, пятница"),
+  W_("sábado, domingo","сáбаду, думи́нгу","суббота, воскресенье"),W_("Hoje é sexta-feira.","Óж э сэ́йшта-фэ́йра.","Сегодня пятница.")],
+ phr:[W_("Quanto custa o pão?","Куáнту кýшта у пáу(н)?","Сколько стоит хлеб?"),W_("São dois euros e cinquenta.","Сáу(н) дойш э́уруш и синкуэ́нта.","Два евро пятьдесят."),
+  W_("Comprei pão e leite.","Кумпрэ́й пáу(н) и лэйт.","Я купил хлеб и молоко.",{ruF:"Я купила хлеб и молоко."}),W_("Vou comprar um bilhete.","Вóу кумпрáр ун бильéт.","Я куплю билет."),
+  W_("A que horas abre?","А кы óраш áбр?","Во сколько открывается?"),W_("Abre às nove.","Áбр аш нов.","Открывается в девять."),W_("Fecha às oito da noite.","Фэ́ша аш óйту да нóйт.","Закрывается в восемь вечера."),
+  W_("Qual é o seu número de telefone?","Куал э у сэу нýмыру ды тылыфóн?","Какой Ваш номер телефона?"),W_("Hoje é dia dez.","Óж э ди́а дэш.","Сегодня десятое число."),W_("É muito caro.","Э мýйту кáру.","Это очень дорого.")],
+ words:[W_("comprar","кумпрáр","покупать"),W_("custar","куштáр","стоить"),W_("o euro","у э́уру","евро"),W_("o pão","у пáу(н)","хлеб"),W_("o leite","у лэйт","молоко"),W_("o bilhete","у бильéт","билет"),
+  W_("caro / barato","кáру / барáту","дорогой / дешёвый"),W_("a hora","а óра","час"),W_("abrir","абри́р","открывать"),W_("fechar","фышáр","закрывать"),W_("o número","у нýмыру","номер; число"),
+  W_("o telefone","у тылыфóн","телефон"),W_("o dia","у ди́а","день"),W_("a semana","а сымáна","неделя"),W_("o mês","у мэш","месяц")],
+ verbs:["comprar"],
+ gram:"Числа <b>um / uma</b> (1) и <b>dois / duas</b> (2) меняются по роду: um euro, uma hora; dois euros, duas horas. Остальные не меняются.<br>Время: <b>É uma hora</b> (час), но <b>São duas / três horas</b> (два, три часа). «В три часа» — <b>às três</b>.<br>Цена: <b>Quanto custa?</b> (одна вещь), <b>Quanto custam?</b> (несколько).<br>Дни недели с понедельника по пятницу — «второй» … «шестой» день: segunda-feira, terça-feira, quarta-feira, quinta-feira, sexta-feira; затем sábado, domingo.",
+ vocab:"numbers 0-100, prices (quanto custa, euros, caro, barato), time (que horas são, é uma hora, são duas horas, às nove, da manhã, da tarde, da noite), days of the week, verb comprar, words pão, leite, bilhete, abrir, fechar, número, telefone, dia, semana, mês",
+ focus:"numbers, prices and time. Role-play a small shop: ask prices, ask what the student bought; ask what time it is and when shops open."},
+
+7:{title:"Урок 7. Где и куда: предлоги; chegar",
+ desc:"Предлоги и слияния с артиклем: <b>em → no, na</b>; <b>de → do, da</b>; <b>a → ao, à</b> · <b>Onde fica…?</b> · дорога · глагол <b>chegar</b> (приходить, приезжать).",
+ tab1:"1. Слияния",
+ intro:[W_("no banco","ну бáнку","в банке (em + o = no)"),W_("na farmácia","на фармáсья","в аптеке (em + a = na)"),W_("do Porto","ду Пóрту","из Порту (de + o = do)"),W_("da Ucrânia","да Укрáнья","из Украины (de + a = da)"),
+  W_("ao banco","ау бáнку","в банк — куда? (a + o = ao)"),W_("à praia","а прáя","на пляж — куда? (a + a = à)"),W_("Onde fica a estação?","Óнд фи́ка а штасáу(н)?","Где находится вокзал?"),W_("Fica perto.","Фи́ка пэ́рту.","Это близко.")],
+ qnTitle:"Где? (em) или куда? (a)",
+ qn:[W_("Estou no trabalho.","Штó ну трабáлью.","Я на работе. (где?)"),W_("Vou ao trabalho.","Вóу ау трабáлью.","Я иду на работу. (куда?)"),W_("Estou na praia.","Штó на прáя.","Я на пляже."),W_("Vou à praia.","Вóу а прáя.","Я иду на пляж.")],
+ phr:[W_("Onde fica o Centro de Saúde?","Óнд фи́ка у Сэ́нтру ды Саýд?","Где находится поликлиника (Centro de Saúde)?"),W_("Fica ao lado da farmácia.","Фи́ка ау лáду да фармáсья.","Рядом с аптекой."),
+  W_("Vire à direita.","Вир а дирэ́йта.","Поверните направо."),W_("Vire à esquerda.","Вир а шкэ́рда.","Поверните налево."),W_("Siga em frente.","Си́га ай(н) фрэнт.","Идите прямо."),
+  W_("A que horas chegas?","А кы óраш шéгаш?","Во сколько ты приезжаешь?"),W_("Cheguei a casa às seis.","Шыгэ́й а кáза аш сэйш.","Я пришёл домой в шесть.",{ruF:"Я пришла домой в шесть."}),
+  W_("O comboio chega às dez.","У кумбóйу шéга аш дэш.","Поезд прибывает в десять."),W_("É longe daqui?","Э лóнж даки́?","Это далеко отсюда?"),W_("Moro perto do centro.","Мóру пэ́рту ду сэ́нтру.","Я живу недалеко от центра.")],
+ words:[W_("chegar","шыгáр","приходить, приезжать"),W_("ficar","фикáр","находиться; оставаться"),W_("perto","пэ́рту","близко"),W_("longe","лóнж","далеко"),W_("à direita","а дирэ́йта","направо, справа"),
+  W_("à esquerda","а шкэ́рда","налево, слева"),W_("em frente","ай(н) фрэнт","прямо; напротив"),W_("ao lado de","ау лáду ды","рядом с"),W_("o banco","у бáнку","банк"),W_("a farmácia","а фармáсья","аптека"),
+  W_("a praia","а прáя","пляж"),W_("a estação","а штасáу(н)","вокзал, станция"),W_("o centro","у сэ́нтру","центр"),W_("o comboio","у кумбóйу","поезд"),W_("o trabalho","у трабáлью","работа")],
+ verbs:["chegar"],
+ gram:"Предлоги сливаются с артиклем (<b>o</b> — м.р., <b>a</b> — ж.р.):<br><b>em</b> (в, на — где?): <b>no</b> = em+o, <b>na</b> = em+a: no banco, na farmácia.<br><b>de</b> (из, от): <b>do</b>, <b>da</b>: do Porto, da Ucrânia.<br><b>a</b> (в, на — куда?): <b>ao</b>, <b>à</b>: ao banco, à praia.<br>Где? — <b>estar em</b>: Estou no trabalho. Куда? — <b>ir a</b>: Vou ao trabalho. Дома — <b>em casa</b>, домой — <b>para casa</b> / <b>a casa</b> (без артикля).<br>«Где находится?» — <b>Onde fica…?</b>",
+ vocab:"prepositions em/de/a and contractions no, na, do, da, ao, à; onde fica; directions à direita, à esquerda, em frente, perto, longe, ao lado de, vire, siga; verbs chegar, ficar; places banco, farmácia, praia, estação, centro, Centro de Saúde, trabalho; comboio, daqui",
+ focus:"prepositions EM / DE / A and their contractions with articles (no, na, do, da, ao, à); asking for and giving directions. Ask where places are and where the student is going; check contractions."},
+
+8:{title:"Урок 8. В кафе: comer, beber",
+ desc:"Глаголы <b>comer</b> (есть) и <b>beber</b> (пить) · заказ в кафе: <b>Queria…</b>, <b>A conta, por favor</b> · европейские слова: pequeno-almoço, sumo, bica, galão, ementa.",
+ tab1:"1. В кафе",
+ intro:[W_("Queria uma bica, por favor.","Кыри́а ýма би́ка, пур фавóр.","Эспрессо, пожалуйста. (bica — так говорят в Лиссабоне)"),W_("Um galão, por favor.","Ун галáу(н), пур фавóр.","Кофе с молоком в стакане, пожалуйста."),
+  W_("Uma água sem gás.","Ýма áгуа сай(н) гаш.","Воду без газа."),W_("Um sumo de laranja.","Ун сýму ды ларáнжа.","Апельсиновый сок."),W_("Tem mesa para dois?","Тай(н) мэ́за пра дойш?","У вас есть столик на двоих?"),
+  W_("A conta, por favor.","А кóнта, пур фавóр.","Счёт, пожалуйста."),W_("Bom apetite!","Бом апыти́т!","Приятного аппетита!"),W_("Estava ótimo!","Штáва óтиму!","Было отлично!")],
+ qnTitle:"comer — есть, beber — пить",
+ qn:[W_("Como peixe.","Кóму пэйш.","Я ем рыбу."),W_("Bebo café.","Бэ́бу кафэ́.","Я пью кофе."),W_("Comi muito.","Куми́ мýйту.","Я много съел.",{ruF:"Я много съела."}),W_("Bebi água.","Быби́ áгуа.","Я выпил воды.",{ruF:"Я выпила воды."})],
+ phr:[W_("O que vais comer?","У кы вайш кумэ́р?","Что ты будешь есть?"),W_("Vou comer peixe grelhado.","Вóу кумэ́р пэйш грыльáду.","Я буду рыбу на гриле."),W_("Não como carne.","Нáу(н) кóму карн.","Я не ем мясо."),
+  W_("O que queres beber?","У кы кéрш бибэ́р?","Что ты хочешь пить?"),W_("Ao pequeno-almoço bebo café.","Ау пыкéну-альмóсу бэ́бу кафэ́.","На завтрак я пью кофе."),W_("Ontem comemos bacalhau.","Óнтай(н) кумэ́муш бакальáу.","Вчера мы ели треску."),
+  W_("Queria a ementa, por favor.","Кыри́а а имэ́нта, пур фавóр.","Меню, пожалуйста."),W_("A sopa do dia, por favor.","А сóпа ду ди́а, пур фавóр.","Суп дня, пожалуйста."),W_("Está muito bom!","Шта мýйту бом!","Очень вкусно!"),W_("Mais um pão, por favor.","Майз ун пáу(н), пур фавóр.","Ещё хлеба, пожалуйста.")],
+ words:[W_("comer","кумэ́р","есть"),W_("beber","бибэ́р","пить"),W_("a bica","а би́ка","эспрессо (Лиссабон)"),W_("o galão","у галáу(н)","кофе с молоком в стакане"),W_("a água","а áгуа","вода"),W_("o sumo","у сýму","сок"),
+  W_("a laranja","а ларáнжа","апельсин"),W_("a conta","а кóнта","счёт"),W_("a ementa","а имэ́нта","меню"),W_("o peixe","у пэйш","рыба"),W_("a carne","а карн","мясо"),W_("a sopa","а сóпа","суп"),
+  W_("o bacalhau","у бакальáу","треска"),W_("o pequeno-almoço","у пыкéну-альмóсу","завтрак"),W_("a mesa","а мэ́за","стол")],
+ verbs:["comer","beber"],
+ gram:"<b>comer</b> (кумэ́р) — есть, <b>beber</b> (бибэ́р) — пить: правильные глаголы на -er: como, comes, come, comemos, comem; прошедшее comi, comeste, comeu, comemos, comeram.<br>Внимание: «мы едим» и «мы ели» — одно слово <b>comemos</b>. Время понятно по словам ontem, hoje, amanhã.<br>В кафе вежливо: <b>Queria…</b> (я бы хотел), в конце — <b>A conta, por favor</b>.<br>Европейские слова: <b>pequeno-almoço</b> (завтрак; в Бразилии café da manhã), <b>sumo</b> (сок; в Бразилии suco), <b>ementa</b> (меню), <b>bica</b> (эспрессо в Лиссабоне), <b>galão</b> (кофе с молоком в стакане).",
+ vocab:"verbs comer, beber (presente, pretérito perfeito, vou comer); café vocabulary: bica, galão, água sem gás, sumo de laranja, conta, ementa, mesa, sopa do dia, peixe, carne, bacalhau, pão, pequeno-almoço, almoço, jantar, grelhado; queria, bom apetite, está muito bom",
+ focus:"COMER and BEBER, ordering politely in a Portuguese café or restaurant (queria…, a conta, por favor). Role-play: you are the waiter."},
+
+9:{title:"Урок 9. Транспорт: apanhar, sair",
+ desc:"Глаголы <b>apanhar</b> (садиться на транспорт; европейское слово) и <b>sair</b> (выходить, уезжать) · автобус, поезд, метро, билеты · <b>tenho de</b> (мне нужно).",
+ tab1:"1. В дороге",
+ intro:[W_("Onde é a paragem do autocarro?","Óнд э а парáжай(н) ду аутукáрру?","Где автобусная остановка?"),W_("Este autocarro vai para o centro?","Эшт аутукáрру вай прó сэ́нтру?","Этот автобус идёт в центр?"),
+  W_("Um bilhete para o Porto, por favor.","Ун бильéт прó Пóрту, пур фавóр.","Билет до Порту, пожалуйста."),W_("Ida e volta.","И́да и вóльта.","Туда и обратно."),W_("A que horas parte o comboio?","А кы óраш парт у кумбóйу?","Во сколько отправляется поезд?"),
+  W_("Qual é a próxima estação?","Куал э а прóсима штасáу(н)?","Какая следующая станция?"),W_("Onde fica o metro?","Óнд фи́ка у мэ́тру?","Где метро?"),W_("Vou de táxi.","Вóу ды тáкси.","Я поеду на такси.")],
+ qnTitle:"apanhar — «садиться на» транспорт",
+ qn:[W_("Apanho o autocarro.","Апáнью у аутукáрру.","Сажусь на автобус. (Еду автобусом.)"),W_("Apanhei o comboio.","Апаньэ́й у кумбóйу.","Я сел на поезд.",{ruF:"Я села на поезд."}),W_("Vou apanhar um táxi.","Вóу апаньáр ун тáкси.","Я возьму такси."),W_("Perdi o autocarro.","Пырди́ у аутукáрру.","Я опоздал на автобус.",{ruF:"Я опоздала на автобус."})],
+ phr:[W_("Saio de casa às oito.","Сáйу ды кáза аш óйту.","Я выхожу из дома в восемь."),W_("Ontem saí tarde.","Óнтай(н) саи́ тард.","Вчера я вышел поздно.",{ruF:"Вчера я вышла поздно."}),
+  W_("A que horas sais do trabalho?","А кы óраш сайш ду трабáлью?","Во сколько ты уходишь с работы?"),W_("Onde compro o passe?","Óнд кóмпру у пас?","Где купить проездной?"),W_("Tenho de mudar de comboio?","Тéнью ды мудáр ды кумбóйу?","Мне нужно делать пересадку?"),
+  W_("O autocarro está atrasado.","У аутукáрру шта атразáду.","Автобус опаздывает."),W_("Desculpe, esta é a minha paragem.","Дышкýлп, э́шта э а ми́нья парáжай(н).","Извините, это моя остановка."),
+  W_("Quanto tempo demora?","Куáнту тéмпу дымóра?","Сколько времени ехать?"),W_("Demora meia hora.","Дымóра мэ́я óра.","Полчаса."),W_("Vou a pé.","Вóу а пэ.","Я пойду пешком.")],
+ words:[W_("apanhar","апаньáр","садиться (на транспорт), ловить"),W_("sair","саи́р","выходить, уезжать"),W_("o autocarro","у аутукáрру","автобус"),W_("a paragem","а парáжай(н)","остановка"),
+  W_("o metro","у мэ́тру","метро"),W_("o táxi","у тáкси","такси"),W_("ida e volta","и́да и вóльта","туда и обратно"),W_("o passe","у пас","проездной"),W_("partir","парти́р","отправляться"),
+  W_("perder","пырдэ́р","опоздать на; потерять"),W_("atrasado","атразáду","опаздывающий"),W_("tarde","тард","поздно"),W_("cedo","сэ́ду","рано"),W_("a pé","а пэ","пешком"),W_("meia hora","мэ́я óра","полчаса")],
+ verbs:["apanhar","sair"],
+ gram:"<b>apanhar</b> (апаньáр) — «ловить», а с транспортом — «садиться на»: apanhar o autocarro (сесть на автобус), apanhar um táxi (взять такси). Это европейское слово; бразильское «pegar» в этом смысле в Португалии не используют.<br><b>sair</b> (саи́р) — выходить, уезжать; неправильный: saio, sais, sai, saímos, saem; прошедшее saí, saíste, saiu… «Откуда» — с <b>de</b>: sair de casa, sair do trabalho.<br>«Мне нужно…» по-европейски — <b>tenho de</b> + глагол: Tenho de mudar de comboio.<br>Европейские слова: <b>autocarro</b> (автобус; в Бразилии ônibus), <b>comboio</b> (поезд; trem), <b>paragem</b> (остановка), <b>passe</b> (проездной).",
+ vocab:"verbs apanhar (apanhar o autocarro), sair (saio, saí), partir, perder, demorar, mudar de comboio; tenho de + infinitive; transport words autocarro, paragem, comboio, metro, táxi, bilhete, ida e volta, passe, estação, próxima, atrasado, cedo, tarde, a pé, meia hora",
+ focus:"transport: APANHAR (European, never pegar) and SAIR; buying tickets, asking about times and stops; TENHO DE + infinitive. Role-play at a ticket office or a bus stop."},
+
+10:{title:"Урок 10. Мой день: возвратные глаголы",
+ desc:"Возвратные глаголы и европейский порядок местоимений: <b>levanto-me</b> (встаю), но <b>não me levanto</b> · распорядок дня.",
+ tab1:"1. Мой день",
+ intro:[W_("Como te chamas?","Кóму ты шáмаш?","Как тебя зовут?"),W_("Levanto-me às sete.","Лывáнту-мы аш сэт.","Я встаю в семь."),W_("Deito-me tarde.","Дэ́йту-мы тард.","Я ложусь поздно."),
+  W_("Lavo-me e visto-me.","Лáву-мы и ви́шту-мы.","Я умываюсь и одеваюсь."),W_("Sinto-me bem.","Си́нту-мы бай(н).","Я чувствую себя хорошо."),W_("Não me sinto bem.","Нáу(н) мы си́нту бай(н).","Я плохо себя чувствую."),
+  W_("Despacha-te!","Дышпáша-ты!","Поторопись!"),W_("Lembras-te?","Лэ́мбраш-ты?","Ты помнишь?")],
+ qnTitle:"Где стоит me, te, se?",
+ qn:[W_("Levanto-me cedo.","Лывáнту-мы сэ́ду.","Я встаю рано. (утверждение — после глагола)"),W_("Não me levanto cedo.","Нáу(н) мы лывáнту сэ́ду.","Я не встаю рано. (после não — перед глаголом)"),
+  W_("Quando te levantas?","Куáнду ты лывáнташ?","Когда ты встаёшь? (после вопросительного слова — перед глаголом)"),W_("Levantas-te cedo?","Лывáнташ-ты сэ́ду?","Ты встаёшь рано? (вопрос без вопросительного слова — после глагола)")],
+ phr:[W_("A que horas te levantas?","А кы óраш ты лывáнташ?","Во сколько ты встаёшь?"),W_("Ontem levantei-me às seis.","Óнтай(н) лывантэ́й-мы аш сэйш.","Вчера я встал в шесть.",{ruF:"Вчера я встала в шесть."}),
+  W_("Amanhã vou levantar-me cedo.","Амынья́(н) вóу лывантáр-мы сэ́ду.","Завтра я встану рано."),W_("Primeiro tomo o pequeno-almoço.","Примэ́йру тóму у пыкéну-альмóсу.","Сначала я завтракаю."),
+  W_("Depois vou trabalhar.","Дыпóйш вóу трабалья́р.","Потом иду на работу."),W_("À noite vejo televisão.","А нóйт вэ́жу тылывизáу(н).","Вечером смотрю телевизор."),W_("Deito-me às onze.","Дэ́йту-мы аш óнз.","Ложусь в одиннадцать."),
+  W_("Esqueci-me da chave.","Шкыси́-мы да шав.","Я забыл ключ.",{ruF:"Я забыла ключ."}),W_("Não me lembro.","Нáу(н) мы лэ́мбру.","Я не помню."),W_("Senta-te, por favor.","Сэ́нта-ты, пур фавóр.","Садись, пожалуйста.")],
+ words:[W_("levantar-se","лывантáр-сы","вставать"),W_("deitar-se","дэйтáр-сы","ложиться"),W_("chamar-se","шамáр-сы","называться, зваться"),W_("lavar-se","лавáр-сы","умываться"),W_("vestir-se","выштúр-сы","одеваться"),
+  W_("sentir-se","сэнти́р-сы","чувствовать себя"),W_("lembrar-se","лэмбрáр-сы","помнить"),W_("esquecer-se","шкысэ́р-сы","забывать"),W_("sentar-se","сэнтáр-сы","садиться"),W_("primeiro","примэ́йру","сначала"),
+  W_("depois","дыпóйш","потом"),W_("de manhã","ды манья́(н)","утром"),W_("à noite","а нóйт","вечером, ночью"),W_("a chave","а шав","ключ"),W_("a televisão","а тылывизáу(н)","телевизор")],
+ verbs:["levantar"],
+ gram:"Возвратные глаголы — с частицей «-ся»: <b>levantar-se</b> (вставать), <b>chamar-se</b> (зваться). Частица меняется по лицам: <b>me, te, se, nos, se</b>.<br><b>Главная европейская особенность:</b> в обычном утверждении частица стоит <b>после</b> глагола через дефис: <b>Levanto-me</b> cedo. Но <b>перед</b> глаголом — после <b>não</b>, после вопросительных слов (quando, onde, como…) и некоторых наречий: <b>Não me levanto</b> cedo. <b>Quando te levantas?</b><br>У «мы» перед -nos выпадает s: levantamos + nos → <b>levantamo-nos</b>.<br>В Бразилии частицу почти всегда ставят перед глаголом (me levanto); в Португалии в утверждении так не говорят.",
+ vocab:"reflexive verbs levantar-se, deitar-se, chamar-se, lavar-se, vestir-se, sentir-se, lembrar-se, esquecer-se, sentar-se, despachar-se with EUROPEAN pronoun placement (enclisis levanto-me; proclisis after não and question words: não me levanto, quando te levantas); daily routine primeiro, depois, de manhã, à tarde, à noite, ver televisão, chave",
+ focus:"reflexive verbs and EUROPEAN pronoun placement (levanto-me; não me levanto; quando te levantas?). Ask about the student's daily routine. Clearly correct pronoun position mistakes."},
+
+11:{title:"Урок 11. Здоровье: tomar",
+ desc:"Аптека и Centro de Saúde · <b>Dói-me…</b> (у меня болит…), <b>Estou doente</b> · глагол <b>tomar</b> (принимать лекарство).",
+ tab1:"1. Болит",
+ intro:[W_("Dói-me a cabeça.","Дóй-мы а кабэ́са.","У меня болит голова."),W_("Dói-me a garganta.","Дóй-мы а гаргáнта.","У меня болит горло."),W_("Dói-me a barriga.","Дóй-мы а барри́га.","У меня болит живот."),
+  W_("Doem-me as costas.","Дóай(н)-мы аш кóшташ.","У меня болит спина."),W_("Estou doente.","Штó дуэ́нт.","Я болен.",{ruF:"Я больна."}),W_("Tenho febre.","Тéнью фэбр.","У меня температура."),
+  W_("Tenho tosse.","Тéнью тос.","У меня кашель."),W_("Preciso de um médico.","Прыси́зу ды ун мэ́дику.","Мне нужен врач.")],
+ qnTitle:"Dói-me (одно) / Doem-me (несколько)",
+ qn:[W_("Dói-me o dente.","Дóй-мы у дэнт.","У меня болит зуб."),W_("Doem-me os dentes.","Дóай(н)-мы уж дэнтш.","У меня болят зубы."),W_("Dói-te alguma coisa?","Дóй-ты альгýма кóйза?","У тебя что-то болит?"),W_("Já não me dói.","Жа нáу(н) мы дóй.","Уже не болит.")],
+ phr:[W_("Queria marcar uma consulta.","Кыри́а маркáр ýма кунсýльта.","Я хотел бы записаться на приём.",{ruF:"Я хотела бы записаться на приём."}),W_("Qual é o seu número de utente?","Куал э у сэу нýмыру ды утэ́нт?","Какой Ваш номер пациента (número de utente)?"),
+  W_("Tem alguma coisa para a dor de cabeça?","Тай(н) альгýма кóйза пра дор ды кабэ́са?","У вас есть что-нибудь от головной боли?"),W_("Tome este medicamento três vezes por dia.","Тóм эшт мыдикамэ́нту трэш вэ́зш пур ди́а.","Принимайте это лекарство три раза в день."),
+  W_("Tomei um comprimido.","Тумэ́й ун кумприми́ду.","Я принял таблетку.",{ruF:"Я приняла таблетку."}),W_("Preciso de receita?","Прыси́зу ды рысэ́йта?","Нужен рецепт?"),
+  W_("Sou alérgico à penicilina.","Со алэ́ржику а пынисили́на.","У меня аллергия на пенициллин.",{ptF:"Sou alérgica à penicilina.",trF:"Со алэ́ржика а пынисили́на."}),
+  W_("Desde quando?","Дэ́жд куáнду?","С какого времени?"),W_("Desde ontem.","Дэ́жд óнтай(н).","Со вчерашнего дня."),W_("Estou melhor, obrigado.","Штó мыльóр, обригáду.","Мне лучше, спасибо.",{ptF:"Estou melhor, obrigada.",trF:"Штó мыльóр, обригáда."})],
+ words:[W_("tomar","тумáр","принимать (лекарство); пить (кофе)"),W_("doer","дуэ́р","болеть"),W_("doente","дуэ́нт","больной"),W_("a cabeça","а кабэ́са","голова"),W_("a garganta","а гаргáнта","горло"),
+  W_("a barriga","а барри́га","живот"),W_("as costas","аш кóшташ","спина"),W_("o dente","у дэнт","зуб"),W_("a febre","а фэбр","температура, жар"),W_("a tosse","а тос","кашель"),
+  W_("o medicamento","у мыдикамэ́нту","лекарство"),W_("o comprimido","у кумприми́ду","таблетка"),W_("a receita","а рысэ́йта","рецепт"),W_("a consulta","а кунсýльта","приём у врача"),W_("precisar de","прысизáр ды","нуждаться в, нужно")],
+ verbs:["tomar"],
+ gram:"«У меня болит…» — <b>Dói-me…</b> (букв. «болит мне»): Dói-me a cabeça. Если болит несколько — <b>Doem-me</b>: Doem-me as costas. После não и в вопросе с вопросительным словом частица — перед глаголом: Não me dói. O que te dói?<br><b>tomar</b> (тумáр) — «принимать» лекарство, а также «пить» кофе и в выражении tomar o pequeno-almoço (завтракать).<br>«Мне нужно…» — <b>preciso de</b> + слово: Preciso de um médico.<br>Centro de Saúde — государственная поликлиника; <b>número de utente</b> — ваш номер в национальной системе здравоохранения (SNS). Экстренный номер — <b>112</b>; телефон медицинской консультации SNS 24 — <b>808 24 24 24</b>.",
+ vocab:"health: dói-me / doem-me + body parts (cabeça, garganta, barriga, costas, dente), estou doente, estou melhor, tenho febre, tenho tosse, preciso de um médico, marcar uma consulta, número de utente, receita, medicamento, comprimido, alérgico, farmácia, Centro de Saúde, desde quando; verb tomar",
+ focus:"health: describing symptoms with DÓI-ME / DOEM-ME, at the pharmacy and the Centro de Saúde, verb TOMAR. Role-play: you are a pharmacist or a doctor. Never give real medical advice; keep it a language exercise."},
+
+12:{title:"Урок 12. Дом и услуги: pagar",
+ desc:"Аренда и коммунальные услуги · поломки: <b>está avariado</b>, <b>não funciona</b> · <b>há / não há</b> (есть / нет) · глагол <b>pagar</b> (платить).",
+ tab1:"1. Дом",
+ intro:[W_("A renda inclui a água?","А рэ́нда инклýй а áгуа?","Вода входит в аренду?"),W_("Falei com o senhorio.","Фалэ́й кун у сыньури́у.","Я поговорил с хозяином квартиры.",{ruF:"Я поговорила с хозяином квартиры."}),W_("o contrato de arrendamento","у кунтрáту ды арэндамэ́нту","договор аренды"),
+  W_("a fatura da luz","а фатýра да луш","счёт за электричество"),W_("a água e o gás","а áгуа и у гаш","вода и газ"),W_("O frigorífico está avariado.","У фригури́фику шта аварья́ду.","Холодильник сломался."),
+  W_("A torneira pinga.","А турнэ́йра пи́нга.","Кран капает."),W_("Não há água quente.","Нáу(н) а áгуа кэнт.","Нет горячей воды.")],
+ qnTitle:"há — «есть, имеется»",
+ qn:[W_("Há água quente?","А áгуа кэнт?","Горячая вода есть?"),W_("Não há luz.","Нáу(н) а луш.","Нет света."),W_("Há um problema na cozinha.","А ун прублéма на кузи́нья.","На кухне проблема."),W_("Há dois dias.","А дойш ди́аш.","Два дня назад.")],
+ phr:[W_("Quanto é a renda?","Куáнту э а рэ́нда?","Сколько стоит аренда?"),W_("A renda é de oitocentos euros.","А рэ́нда э ды ойтусэ́нтуш э́уруш.","Аренда — восемьсот евро."),
+  W_("Já paguei a renda.","Жа пагэ́й а рэ́нда.","Я уже заплатил аренду.",{ruF:"Я уже заплатила аренду."}),W_("Posso pagar por transferência?","Пóсу пагáр пур транжфырэ́нсья?","Можно заплатить банковским переводом?"),
+  W_("Preciso de um canalizador.","Прыси́зу ды ун канализадóр.","Мне нужен сантехник."),W_("O eletricista vem amanhã.","У илытриси́шта вай(н) амынья́(н).","Электрик придёт завтра."),
+  W_("A máquina de lavar não funciona.","А мáкина ды лавáр нáу(н) фунсьóна.","Стиральная машина не работает."),W_("Pode vir hoje?","Пóд вир óж?","Вы можете прийти сегодня?"),
+  W_("Onde pago a fatura?","Óнд пáгу а фатýра?","Где оплатить счёт?"),W_("O contrato acaba em junho.","У кунтрáту акáба ай(н) жýнью.","Договор заканчивается в июне.")],
+ words:[W_("pagar","пагáр","платить"),W_("a renda","а рэ́нда","аренда (плата)"),W_("o senhorio","у сыньури́у","арендодатель"),W_("o contrato","у кунтрáту","договор"),W_("a fatura","а фатýра","счёт"),
+  W_("a luz","а луш","свет, электричество"),W_("avariado","аварья́ду","сломанный (о технике)"),W_("funcionar","фунсьунáр","работать (о технике)"),W_("a torneira","а турнэ́йра","кран"),
+  W_("quente / frio","кэнт / фри́у","горячий / холодный"),W_("há","а","есть, имеется"),W_("a cozinha","а кузи́нья","кухня"),W_("a casa de banho","а кáза ды бáнью","ванная, туалет"),
+  W_("o canalizador","у канализадóр","сантехник"),W_("a transferência","а транжфырэ́нсья","банковский перевод")],
+ verbs:["pagar"],
+ gram:"<b>pagar</b> (пагáр) — платить; в прошедшем у «я» пишется <b>paguei</b> (с u — чтобы сохранить звук «г»).<br><b>há</b> (а) — «есть, имеется»: Há água quente? Não há luz — Нет света. С временем <b>há</b> = «назад»: há dois dias — два дня назад.<br>Поломки: <b>está avariado / avariada</b> — сломан (о технике), европейское слово; не работает — <b>não funciona</b>.<br>Жильё: renda (аренда), senhorio (хозяин), contrato de arrendamento (договор), caução (залог), fatura (счёт), luz (электричество).",
+ vocab:"home and services: renda, senhorio, contrato de arrendamento, caução, fatura, luz, água, gás, avariado, não funciona, torneira, frigorífico, máquina de lavar, cozinha, casa de banho, canalizador, eletricista, vir, há / não há, há dois dias; verb pagar (paguei), transferência",
+ focus:"renting and household problems: talking to a landlord or a repairman, HÁ / NÃO HÁ, ESTÁ AVARIADO, NÃO FUNCIONA, verb PAGAR. Role-play: you are the landlord."}
+};
+
 /* ===================== ПОЛ УЧЕНИКА ===================== */
 let FEMALE=false;try{FEMALE=localStorage.getItem("pl_gender")==="f"}catch(e){}
 if(FEMALE){
@@ -276,6 +586,8 @@ if(FEMALE){
  L2_INTRO[7]={pt:"Estou bem, obrigada.",tr:"Штó бай(н), обригáда.",ru:"Хорошо, спасибо."};
  L2_QN[3]={pt:"Estou cansada.",tr:"Штó кансáда.",ru:"Я устала. (как себя чувствую сейчас — estar)"};
  L2_PHR[7]={...L2_PHR[7],ru:"Вчера я была дома."};
+ Object.values(VERBS).forEach(v=>{if(v.fem){if(v.fem.pres0)v.ruf.pres[0]=v.fem.pres0;if(v.fem.past0)v.ruf.past[0]=v.fem.past0;if(v.fem.fut0)v.ruf.fut[0]=v.fem.fut0}});
+ Object.values(L3_12).forEach(L=>["intro","qn","phr","words"].forEach(a=>L[a].forEach((x,i)=>{L[a][i]={...x,pt:x.ptF||x.pt,tr:x.trF||x.tr,ru:x.ruF||x.ru}})));
 }
 /* ===================== УРОКИ ===================== */
 const LESSONS={
@@ -286,6 +598,7 @@ const LESSONS={
     tab1:"1. Вопросы",intro:L2_INTRO,ip:"L2i",qnTitle:"ser или estar?",qn:L2_QN,qp:"L2q",phr:L2_PHR,pp:"L2p",verbs:["ser","estar"],
     gram:"<b>ser</b> (сэр) — «быть» <b>постоянно</b>: кто вы, откуда, профессия, характер. <i>Sou estudante. Sou da Ucrânia.</i><br><b>estar</b> (штар) — «быть» <b>временно</b>: где вы сейчас, как себя чувствуете. <i>Estou em casa. Estou bem.</i><br>По-русски в настоящем времени «быть» пропускается («Я дома»), а по-португальски глагол нужен всегда.<br>Прошедшее время у обоих неправильное: <b>fui, foste, foi…</b> (ser) и <b>estive, esteve…</b> (estar) — учите их таблицей. Будущее — как в уроке 1: <b>vou ser, vou estar</b>.<br>Вопрос — интонацией, отрицание — <b>não</b> перед глаголом."}
 };
+Object.entries(L3_12).forEach(([n,L])=>{LESSONS[n]={...L,ip:"L"+n+"i",qp:"L"+n+"q",pp:"L"+n+"p"}});
 let LESSON=1;try{LESSON=+(localStorage.getItem("pl_lesson")||1)||1}catch(e){}
 if(!LESSONS[LESSON])LESSON=1;
 /* ===================== УТИЛИТЫ ===================== */
@@ -297,6 +610,7 @@ const KEYS=["k_azure","r_azure","k_gemini","m_gemini","k_openai","m_openai"];
 function loadKeys(){KEYS.forEach(k=>{let v;try{v=localStorage.getItem("ptt_"+k)}catch(e){};if(v)$(k).value=v})}
 function saveKeys(){KEYS.forEach(k=>{try{localStorage.setItem("ptt_"+k,$(k).value.trim())}catch(e){}})}
 const key=id=>$(id).value.trim();
+function futOf(v,i){return v.fut?v.fut[i]:[IR[i][0]+" "+v.inf[0],IR[i][1]+" "+v.inf[1]]}
 
 /* расход */
 function month(){const d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)}
@@ -436,7 +750,7 @@ function renderMatrix(){
  const v=VERBS[$("verbSel").value];
  let h=`<table class="m"><tr><th></th><th>Настоящее</th><th>Прошедшее</th><th>Будущее</th></tr>`;
  PRON.forEach((pr,i)=>{
-  const f=[[pr.pt+" "+v.pres[i][0],v.pres[i][1]],[pr.pt+" "+v.past[i][0],v.past[i][1]],[pr.pt+" "+IR[i][0]+" "+v.inf[0],IR[i][1]+" "+v.inf[1]]];
+  const f=[[pr.pt+" "+v.pres[i][0],v.pres[i][1]],[pr.pt+" "+v.past[i][0],v.past[i][1]],[pr.pt+" "+futOf(v,i)[0],futOf(v,i)[1]]];
   h+=`<tr><td><b>${pr.pt}</b><br><span class="tr">${pr.tr} — ${pr.ru}</span></td>`+f.map(x=>`<td class="c" data-say="${esc(x[0])}"><b>${esc(x[0].split(" ").slice(1).join(" "))}</b><br><span class="tr">${esc(x[1])}</span></td>`).join("")+`</tr>`;
  });
  h+=`</table><p class="muted">В прошедшем времени у «мы» пишется ударение: <b>falámos</b> — это европейская норма (в Бразилии пишут falamos).</p>`;
@@ -450,7 +764,7 @@ function cap(s){return s.charAt(0).toUpperCase()+s.slice(1)}
 const TENSES=[["past","Прошедшее"],["pres","Настоящее"],["fut","Будущее"]];
 const FORMS=[["?","❓ Вопрос"],["+","✅ Утверждение"],["-","❌ Отрицание"]];
 let dVerb="falar";try{dVerb=localStorage.getItem("pl_dverb")||"falar"}catch(e){}
-function formsOf(vk,t){const v=VERBS[vk];return PRON.map((p,i)=>p.pt+" "+(t==="pres"?v.pres[i][0]:t==="past"?v.past[i][0]:IR[i][0]+" "+v.inf[0]))}
+function formsOf(vk,t){const v=VERBS[vk];return PRON.map((p,i)=>p.pt+" "+(t==="pres"?v.pres[i][0]:t==="past"?v.past[i][0]:futOf(v,i)[0]))}
 function gridGet(){return LS.get("pl_grid",{})}
 function renderGrid(){
  const g=gridGet()[dVerb]||{};
@@ -473,13 +787,14 @@ function makeTask(){
  const all=[];TENSES.forEach(t=>FORMS.forEach(f=>all.push([t[0],f[0]])));
  const pool=cells.length?cells:all;const [tense,form]=pool[Math.floor(Math.random()*pool.length)];
  const i=Math.floor(Math.random()*5);
- let vf,vt;if(tense==="pres"){vf=v.pres[i][0];vt=v.pres[i][1]}else if(tense==="past"){vf=v.past[i][0];vt=v.past[i][1]}else{vf=IR[i][0]+" "+v.inf[0];vt=IR[i][1]+" "+v.inf[1]}
  const neg=form==="-";
+ let vf,vt;if(tense==="pres"){vf=v.pres[i][0];vt=v.pres[i][1]}else if(tense==="past"){vf=v.past[i][0];vt=v.past[i][1]}else{const f=futOf(v,i);vf=f[0];vt=f[1]}
+ const negIn=!!(neg&&v.neg);if(negIn){vf=v.neg[tense][i][0];vt=v.neg[tense][i][1]}
  const op=Array.isArray(v.obj.pt)?v.obj.pt[i]:v.obj.pt,ot=Array.isArray(v.obj.tr)?v.obj.tr[i]:v.obj.tr;
  const end=form==="?"?"?":".";
- const pt=cap([PRON[i].pt,neg?"não":"",vf,op].filter(Boolean).join(" "))+end;
- const tr=cap([PRON[i].tr,neg?"нáу(н)":"",vt,ot].filter(Boolean).join(" "))+end;
- const ru=cap([RUPRON[i],neg?"не":"",v.ruf[tense][i],v.obj.ru].filter(Boolean).join(" "))+end;
+ const pt=cap([PRON[i].pt,neg&&!negIn?"não":"",vf,op].filter(Boolean).join(" "))+end;
+ const tr=cap([PRON[i].tr,neg&&!negIn?"нáу(н)":"",vt,ot].filter(Boolean).join(" "))+end;
+ const ru=cap([(v.rupron||RUPRON)[i],neg?"не":"",v.ruf[tense][i],v.obj.ru].filter(Boolean).join(" "))+end;
  return {pt,tr,ru,id:"d|"+vk+"|"+tense+"|"+i+"|"+form,verb:vk,tense,form};
 }
 function newTask(){cur=makeTask();$("dPrompt").textContent=cur.ru;$("dRes").innerHTML="";$("dMic").disabled=false;$("dShow").disabled=false;renderGrid()}
@@ -511,9 +826,9 @@ $("dMic").onclick=()=>micFlow($("dMic"),"🎤 Сказать",async wav=>{
 function buildSYS(n){
  const v1="greetings (olá, bom dia, boa tarde, boa noite, "+(FEMALE?"obrigada (the student is a woman)":"obrigado")+", por favor, desculpe, até logo, muito prazer, como se chama), pronouns eu, tu, ele, ela, nós, eles; verbs falar, morar, trabalhar in presente, pretérito perfeito and future with ir + infinitive (vou falar); sim, não, onde, aqui, em Portugal, em Lisboa, português, russo, ucraniano, inglês, muito, hoje, ontem, amanhã";
  const v2="; verbs ser and estar in presente (sou, és, é, somos, são / estou, estás, está, estamos, estão), pretérito perfeito (fui, foste, foi, fomos, foram / estive, estiveste, esteve, estivemos, estiveram) and future (vou ser, vou estar); question words quem, onde, quando, o que, porque, porquê, como; words casa, em casa, estudante, bem, mal, agora, isto, da Ucrânia, cansado/cansada";
- const focus=n>=2?"Focus of this lesson: the difference between SER (permanent: who, from where, profession) and ESTAR (temporary: where now, how one feels), and questions with question words. Ask questions that make the student choose between ser and estar. When the student confuses ser and estar, explain the difference briefly in Russian.":"Focus of this lesson: the verb matrix (present, past, future × question, statement, negation).";
+ const focus=n>=3?"Focus of this lesson: "+LESSONS[n].focus:n>=2?"Focus of this lesson: the difference between SER (permanent: who, from where, profession) and ESTAR (temporary: where now, how one feels), and questions with question words. Ask questions that make the student choose between ser and estar. When the student confuses ser and estar, explain the difference briefly in Russian.":"Focus of this lesson: the verb matrix (present, past, future × question, statement, negation).";
  return `You are a warm, patient teacher of EUROPEAN Portuguese (Portugal, Lisbon norm) for a Russian-speaking adult ${FEMALE?"woman (Ukrainian, living in Portugal)":"man (born 1962, Ukrainian, living in Portugal)"}, a beginner. This is Lesson ${n} of a course based on Dmitry Petrov's method (verb matrix). ${focus}
-Allowed vocabulary ONLY: ${v1}${n>=2?v2:""}.
+Allowed vocabulary ONLY: ${v1}${n>=2?v2:""}${n>=3?"; "+Object.keys(LESSONS).map(Number).filter(k=>k>=3&&k<=n).map(k=>LESSONS[k].vocab).join("; "):""}.
 Rules:
 - Strictly European Portuguese. Address the student with "tu". Never use Brazilian forms.
 - Each reply: 1-2 very short sentences (max 12 words total), then a simple question so the student can answer using the verb table. Vary tenses (present, past, future).
@@ -699,6 +1014,7 @@ const WORDS=[
 const DECK_ALL={
  1:[...GREET.map(x=>({...x,id:"L1g:"+x.pt,kind:"Фраза"})),...WORDS.map(x=>({...x,id:"L1w:"+x.pt,kind:"Слово"})),...PHR.map(x=>({...x,id:"L1p:"+x.pt,kind:"Фраза"}))],
  2:[...L2_INTRO.map(x=>({...x,id:"L2i:"+x.pt,kind:"Фраза · урок 2"})),...L2_WORDS.map(x=>({...x,id:"L2w:"+x.pt,kind:"Слово · урок 2"})),...L2_PHR.map(x=>({...x,id:"L2p:"+x.pt,kind:"Фраза · урок 2"}))]};
+Object.entries(L3_12).forEach(([n,L])=>{DECK_ALL[n]=[...L.intro.map(x=>({...x,id:"L"+n+"i:"+x.pt,kind:"Фраза · урок "+n})),...L.words.map(x=>({...x,id:"L"+n+"w:"+x.pt,kind:"Слово · урок "+n})),...L.phr.map(x=>({...x,id:"L"+n+"p:"+x.pt,kind:"Фраза · урок "+n}))]});
 let DECK=[];
 function rebuildDeck(){const un=LS.get("pl_unlocked",[1]);DECK=Object.keys(DECK_ALL).map(Number).filter(n=>un.includes(n)).sort((a,b)=>a-b).flatMap(n=>DECK_ALL[n])}
 rebuildDeck();
@@ -841,7 +1157,7 @@ bkInfo();
 
 /* ===================== ПЕРЕКЛЮЧЕНИЕ УРОКОВ ===================== */
 function renderLessonBar(){
- $("lessonBar").innerHTML=Object.keys(LESSONS).map(n=>`<button data-l="${n}" class="${+n===LESSON?"on":""}">Урок ${n}</button>`).join("")+`<span class="muted" style="align-self:center;font-size:13px">· карточки «Сегодня» — общие для всех открытых уроков</span>`;
+ $("lessonBar").innerHTML=Object.keys(LESSONS).map(n=>`<button data-l="${n}" class="${+n===LESSON?"on":""}">Урок ${n}</button>`).join("")+`<span class="muted" style="align-self:center;font-size:13px">· «Сегодня» — карточки всех открытых уроков</span>`;
  $("lessonBar").querySelectorAll("button").forEach(b=>b.onclick=()=>applyLesson(+b.dataset.l));
 }
 function applyLesson(n){
