@@ -46,7 +46,7 @@ table.g3 td.cur{outline:3px solid var(--mid);outline-offset:-3px}
 <body><main>
 <div id="lessonBar" style="display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 8px"></div>
 <h1 id="lTitle">Урок 1. Скелет языка</h1>
-<p class="muted" style="margin:0">Версия 4.1 · 08.12.2026</p>
+<p class="muted" style="margin:0">Версия 4.2 · 09.12.2026</p>
 <p class="muted" id="lDesc"></p>
 <nav id="nav">
 <button data-t="today">📅 Сегодня</button>
@@ -111,7 +111,7 @@ table.g3 td.cur{outline:3px solid var(--mid);outline-offset:-3px}
 <div id="grid"></div>
 </div>
 <div class="card">
-<h2>Тренажёр «по Петрову»</h2>
+<h2>Тренажёр: таблица для изучения</h2>
 <p class="muted">Вы видите фразу по-русски. Соберите её по таблице и скажите по-португальски <b>вместе с местоимением</b> (eu, tu, ele, nós, eles). Потом проверьте себя.</p>
 <div class="big" id="dPrompt">Нажмите «Новое задание»</div>
 <button class="b s" id="dNew">Новое задание</button>
@@ -1029,7 +1029,7 @@ function buildSYS(n){
  const v1="greetings (olá, bom dia, boa tarde, boa noite, "+(FEMALE?"obrigada (the student is a woman)":"obrigado")+", por favor, desculpe, até logo, muito prazer, como se chama), pronouns eu, tu, ele, ela, nós, eles; verbs falar, morar, trabalhar in presente, pretérito perfeito and future with ir + infinitive (vou falar); sim, não, onde, aqui, em Portugal, em Lisboa, português, russo, ucraniano, inglês, muito, hoje, ontem, amanhã";
  const v2="; verbs ser and estar in presente (sou, és, é, somos, são / estou, estás, está, estamos, estão), pretérito perfeito (fui, foste, foi, fomos, foram / estive, estiveste, esteve, estivemos, estiveram) and future (vou ser, vou estar); question words quem, onde, quando, o que, porque, porquê, como; words casa, em casa, estudante, bem, mal, agora, isto, da Ucrânia, cansado/cansada";
  const focus=n>=3?"Focus of this lesson: "+LESSONS[n].focus:n>=2?"Focus of this lesson: the difference between SER (permanent: who, from where, profession) and ESTAR (temporary: where now, how one feels), and questions with question words. Ask questions that make the student choose between ser and estar. When the student confuses ser and estar, explain the difference briefly in Russian.":"Focus of this lesson: the verb matrix (present, past, future × question, statement, negation).";
- return `You are a warm, patient teacher of EUROPEAN Portuguese (Portugal, Lisbon norm) for a Russian-speaking adult ${FEMALE?"woman (Ukrainian, living in Portugal)":"man (born 1962, Ukrainian, living in Portugal)"}, a beginner. This is Lesson ${n} of a course based on Dmitry Petrov's method (verb matrix). ${focus}
+ return `You are a warm, patient teacher of EUROPEAN Portuguese (Portugal, Lisbon norm) for a Russian-speaking adult ${FEMALE?"woman (Ukrainian, living in Portugal)":"man (born 1962, Ukrainian, living in Portugal)"}, a beginner. This is Lesson ${n} of a course based on a verb-table method (3 tenses × question, statement, negation). ${focus}
 Allowed vocabulary ONLY: ${v1}${n>=2?v2:""}${n>=3?"; "+Object.keys(LESSONS).map(Number).filter(k=>k>=3&&k<=n).map(k=>LESSONS[k].vocab).join("; "):""}.
 Rules:
 - Strictly European Portuguese. Address the student with "tu". Never use Brazilian forms.
