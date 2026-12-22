@@ -49,7 +49,7 @@ table.g3 td.cur{outline:3px solid var(--mid);outline-offset:-3px}
 <body><main>
 <div id="lessonBar" style="display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 8px"></div>
 <h1 id="lTitle">Урок 1</h1>
-<p class="muted" style="margin:0">Английский (американский) · путь к B2 · Версия 1.0 · 22.12.2026</p>
+<p class="muted" style="margin:0">Английский (американский) · путь к B2 · Версия 1.1 · 22.12.2026</p>
 <p class="muted" id="lDesc"></p>
 <nav id="nav">
 <button data-t="today">📅 Сегодня</button>
@@ -729,7 +729,7 @@ Answer ONLY with JSON: {"pt":"your reply in English","ru":"Russian translation o
 const DIAG_SYS=()=>`You are an experienced examiner running a short spoken English PLACEMENT TEST for ${STUDENT()}. The test has exactly 10 questions, asked ONE at a time, getting gradually harder: A2 (about yourself, daily routine), B1 (past experience, future plans, describing a problem), B2 (opinions with reasons, hypothetical situations "What would you do if…", comparing options), C1 (abstract topics). Use American English. Do not correct mistakes during the test ("fix_ru" is always ""). Keep each question short and clear.
 The student's text is speech-recognition output: ignore punctuation.
 For questions 1-10 answer ONLY with JSON: {"pt":"short comment + next question in English","ru":"Russian translation","fix_ru":"","q":question_number}
-After the student's answer to question 10, answer ONLY with JSON: {"done":true,"pt":"short thank-you in English","ru":"translation","fix_ru":"","level":"A2|A2+|B1|B1+|B2|B2+|C1","report_ru":"report IN RUSSIAN: 1) estimated CEFR level and why; 2) strengths; 3) typical mistakes with 3-5 concrete examples from the answers and corrections; 4) three priorities for the next month","lessons":[list of recommended lesson numbers from: ${Object.entries(LESSONS).map(([k,l])=>k+" "+l.short).join(", ")}]}`;
+After the student's answer to question 10 the test is OVER: do not ask anything else and do not give the level in "pt". Answer ONLY with JSON: {"done":true,"pt":"one short thank-you sentence in English, NO question","ru":"translation","fix_ru":"","level":"A2|A2+|B1|B1+|B2|B2+|C1","report_ru":"report IN RUSSIAN: 1) estimated CEFR level and why; 2) strengths; 3) typical mistakes with 3-5 concrete examples from the answers and corrections; 4) three priorities for the next month","lessons":[list of recommended lesson numbers from: ${Object.entries(LESSONS).map(([k,l])=>k+" "+l.short).join(", ")}]}`;
 let SYS=buildSYS(LESSON),diagMode=false;
 let gemModel=null,gemCands=[],chat=[];
 function haveAI(){return !!(key("k_openai")||key("k_gemini"))}
@@ -834,7 +834,8 @@ async function teacherTurn(userText){
   const bs=wait.querySelectorAll("button");bs[0].onclick=()=>say(o.pt).catch(()=>{});bs[1].onclick=()=>say(o.pt,{slow:true}).catch(()=>{});
   if(bs[2]){bs[2].onclick=()=>replyMic(bs[2]);bs[2].scrollIntoView({behavior:"smooth",block:"center"})}
   if(o.done){diagMode=false;const lv={level:o.level||"",report:o.report_ru||"",lessons:o.lessons||[],t:Date.now()};LS.set("en_level",lv);SYS=buildSYS(LESSON);
-   addBubble("tu",`<h2>Результат проверки: ${esc(lv.level)}</h2><div style="white-space:pre-wrap">${esc(lv.report)}</div>${lv.lessons.length?`<p><b>Рекомендуемые уроки:</b> ${lv.lessons.map(esc).join(", ")}</p>`:""}<p class="muted">Результат сохранён (Сегодня и Прогресс). Учитель теперь подстраивается под этот уровень.</p>`);
+   addBubble("tu",`<h2>Результат проверки: ${esc(lv.level)}</h2><div style="white-space:pre-wrap">${esc(lv.report)}</div>${lv.lessons.length?`<p><b>Рекомендуемые уроки:</b> ${lv.lessons.map(esc).join(", ")}</p>`:""}<p class="muted">Результат сохранён (Сегодня и Прогресс). Учитель теперь подстраивается под этот уровень. Тест окончен — на вопросы в нём отвечать не нужно.</p>${lv.lessons.length?`<button class="b" id="goRec">▶ Начать урок ${esc(String(lv.lessons[0]))}</button>`:""}`);
+   const g=$("goRec");if(g)g.onclick=()=>{const n=parseInt(lv.lessons[0]);if(LESSONS[n]){applyLesson(n);renderLessonBar();document.querySelector('#nav button[data-t="today"]')?.click();window.scrollTo(0,0)}};
    $("cMic").disabled=true;$("cSend").disabled=true}
   await say(o.pt).catch(e=>wait.insertAdjacentHTML("beforeend",`<div class="err">${esc(e.message)}</div>`));
  }catch(e){chat.pop();wait.innerHTML=`<div class="err">${esc(e.message||e)}</div><button class="b s">↻ Повторить</button>`;wait.querySelector("button").onclick=()=>{wait.remove();teacherTurn(userText)}}
