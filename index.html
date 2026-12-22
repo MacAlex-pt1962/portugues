@@ -41,12 +41,13 @@ table.g3{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}table
 table.g3 td.fm{font-size:13px;line-height:1.5;white-space:nowrap}table.g3 td.pl{color:var(--ink)}table.g3 td.done{background:#d8f3e3;color:#0c5a2e;font-weight:600}
 table.g3 td.cur{outline:3px solid var(--mid);outline-offset:-3px}
 @media (prefers-color-scheme:dark){table.g3 td.done{background:#1d4a32;color:#bff0d2}}
+.opt{display:block;width:100%;text-align:left;margin:6px 0}
 </style>
 </head>
 <body><main>
 <div id="lessonBar" style="display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 8px"></div>
 <h1 id="lTitle">Урок 1. Скелет языка</h1>
-<p class="muted" style="margin:0">Версия 4.2 · 09.12.2026</p>
+<p class="muted" style="margin:0">Версия 4.3 · 22.12.2026</p>
 <p class="muted" id="lDesc"></p>
 <nav id="nav">
 <button data-t="today">📅 Сегодня</button>
@@ -55,6 +56,7 @@ table.g3 td.cur{outline:3px solid var(--mid);outline-offset:-3px}
 <button data-t="phr">3. Фразы</button>
 <button data-t="drill">4. Тренажёр</button>
 <button data-t="chat">5. Разговор</button>
+<button data-t="exam">🎓 Экзамен</button>
 <button data-t="prog">Прогресс</button>
 <button data-t="set">⚙︎ Настройки</button>
 </nav>
@@ -132,6 +134,11 @@ table.g3 td.cur{outline:3px solid var(--mid);outline-offset:-3px}
 <div id="chatLog"></div>
 <div style="display:flex;gap:8px;margin-top:8px"><input id="cText" placeholder="Или напишите по-португальски…"><button class="b" id="cSend" style="margin:0" disabled>→</button></div>
 </div>
+</section>
+
+<section id="t-exam">
+<div class="card"><h2>🎓 Гражданство и экзамен CIPLE</h2><p class="muted">Подготовка к тесту на гражданство (5 тем закона: символы, история, политическое устройство, права и обязанности, культура) и к языковому экзамену CIPLE A2. Уроки по этим темам — 20–30.</p></div>
+<div id="exBox"></div>
 </section>
 
 <section id="t-prog">
@@ -777,6 +784,326 @@ const L13_19={
  focus:"FINAL REVIEW: a free, friendly conversation mixing all topics of the course (family, past life, home, health, transport, café, petrol station, documents, butcher's) and all tenses (presente, estar a, perfeito, imperfeito, future). Ask open questions, one at a time, and gently correct mistakes."}
 };
 Object.assign(L3_12,L13_19);
+const L20_30={
+20:{title:"Урок 20. Гражданство: символы и праздники",
+ desc:"Тема теста <b>«Национальные символы»</b>: флаг (<b>a bandeira</b>), гимн «<b>A Portuguesa</b>», герб, официальный язык · государственные праздники (<b>feriados</b>).",
+ tab1:"1. Символы",
+ intro:[W_("A bandeira nacional é verde e vermelha.","А бандэ́йра насьюнáл э вэрд и вырмэ́лья.","Национальный флаг — зелёно-красный."),
+  W_("No centro estão a esfera armilar e o escudo.","Ну сэ́нтру штáу(н) а шфэ́ра армилáр и у шкýду.","В центре — армиллярная сфера и щит."),
+  W_("O escudo tem sete castelos e cinco quinas.","У шкýду тай(н) сэт каштэ́луш и си́нку ки́наш.","На щите семь замков и пять малых щитов (кинаш)."),
+  W_("O hino nacional chama-se A Portuguesa.","У и́ну насьюнáл шáма-сы А Пуртугэ́за.","Национальный гимн называется «А Португеза»."),
+  W_("A música é de Alfredo Keil.","А мýзика э ды Алфрэ́ду Кэйл.","Музыку написал Алфреду Кейл."),
+  W_("A letra é de Henrique Lopes de Mendonça.","А лэ́тра э ды Энри́к Лóпыж ды Мэндóнса.","Слова написал Энрике Лопеш де Мендоса."),
+  W_("A língua oficial é o português.","А ли́нгуа уфисьáл э у пуртугéш.","Официальный язык — португальский."),
+  W_("A bandeira e o hino são símbolos nacionais.","А бандэ́йра и у и́ну сáу(н) си́мбулуш насьюнáйш.","Флаг и гимн — национальные символы.")],
+ qnTitle:"Праздники (feriados)",
+ qn:[W_("O 25 de Abril é o Dia da Liberdade.","У винт и си́нку ды Абри́л э у Ди́а да Либырдáд.","25 апреля — День свободы."),
+  W_("O 10 de Junho é o Dia de Portugal.","У деш ды Жýнью э у Ди́а ды Пуртугáл.","10 июня — День Португалии (а также Камоэнса и португальских общин)."),
+  W_("O 5 de Outubro é a Implantação da República.","У си́нку ды Отóбру э а Имплантасáу(н) да Рыпýблика.","5 октября — день провозглашения Республики."),
+  W_("O 1 de Dezembro é a Restauração da Independência.","У примэ́йру ды Дызэ́мбру э а Рыштаурасáу(н) да Индыпэндэ́нсья.","1 декабря — восстановление независимости."),
+  W_("O 1 de Maio é o Dia do Trabalhador.","У примэ́йру ды Мáю э у Ди́а ду Трабальядóр.","1 мая — День трудящихся."),
+  W_("O Natal é a 25 de Dezembro.","У Натáл э а винт и си́нку ды Дызэ́мбру.","Рождество — 25 декабря.")],
+ phr:[W_("A bandeira foi aprovada em 1911.","А бандэ́йра фой апрувáда ай(н) мил нувысэ́нтуш и онз.","Флаг утвердили в 1911 году."),
+  W_("O hino nasceu depois do Ultimato inglês de 1890.","У и́ну нашсэ́у дыпóйш ду Ултимáту инглéш ды мил óйтусэ́нтуш и нувэ́нта.","Гимн появился после британского ультиматума 1890 года."),
+  W_("O hino tornou-se oficial em 1911.","У и́ну турнó-сы уфисьáл ай(н) мил нувысэ́нтуш и онз.","Гимн стал официальным в 1911 году."),
+  W_("A esfera armilar lembra os Descobrimentos.","А шфэ́ра армилáр лэ́мбра уж Дышкубримэ́нтуш.","Армиллярная сфера напоминает о Великих открытиях."),
+  W_("Quando se toca o hino, as pessoas levantam-se.","Куáнду сы тóка у и́ну, аш пысóаш лывáнтау(н)-сы.","Когда звучит гимн, люди встают."),
+  W_("Em Portugal há treze feriados nacionais obrigatórios.","Ай(н) Пуртугáл а трэз фырьядуж насьюнáйж убригатóрьюш.","В Португалии 13 обязательных государственных праздников."),
+  W_("A Sexta-feira Santa e a Páscoa também são feriados.","А Сéшта-фэ́йра Сáнта и а Пáшкуа тамбáй(н) сáу(н) фырьáдуш.","Страстная пятница и Пасха — тоже праздники.")],
+ words:[W_("a bandeira","а бандэ́йра","флаг"),W_("o hino","у и́ну","гимн"),W_("o escudo","у шкýду","щит, герб"),W_("o castelo","у каштэ́лу","замок"),W_("a esfera armilar","а шфэ́ра армилáр","армиллярная сфера"),
+  W_("o símbolo","у си́мбулу","символ"),W_("o feriado","у фырьáду","праздник, выходной день"),W_("a liberdade","а либырдáд","свобода"),W_("a independência","а индыпэндэ́нсья","независимость"),W_("a língua oficial","а ли́нгуа уфисьáл","официальный язык"),W_("verde","вэрд","зелёный"),W_("vermelho","вырмэ́лью","красный")],
+ verbs:["ser","ter"],
+ gram:"<b>Конституция, статья 11</b>: национальные символы — <b>флаг</b> и <b>гимн «A Portuguesa»</b>; официальный язык — <b>португальский</b>.<br><b>Флаг</b>: зелёная часть у древка (2/5) и красная (3/5); в центре — <b>армиллярная сфера</b> (символ морских открытий) и <b>щит</b> с 7 замками и 5 синими щитками (<b>quinas</b>). Утверждён Учредительным собранием в июне 1911 года, после провозглашения Республики.<br><b>Гимн</b>: музыка <b>Алфреду Кейла</b>, слова <b>Энрике Лопеша де Мендосы</b>; написан в 1890 году как ответ на британский ультиматум; стал национальным гимном в 1911 году.<br><b>Обязательные праздники</b> (Трудовой кодекс, ст. 234): 1 января, Страстная пятница, Пасха, 25 апреля, 1 мая, Тело Христово (Corpo de Deus), 10 июня, 15 августа, 5 октября, 1 ноября, 1, 8 и 25 декабря.",
+ vocab:"national symbols: bandeira (verde e vermelha, esfera armilar, escudo, sete castelos, cinco quinas), hino nacional A Portuguesa (Alfredo Keil, Henrique Lopes de Mendonça, 1890, Ultimato, oficial em 1911), língua oficial português, símbolos nacionais; feriados: 25 de Abril Dia da Liberdade, 10 de Junho Dia de Portugal, 5 de Outubro Implantação da República, 1 de Dezembro Restauração da Independência, 1 de Maio, Natal, Páscoa, Sexta-feira Santa",
+ focus:"CITIZENSHIP TEST topic 'national symbols and holidays'. Ask simple quiz-style questions in European Portuguese about the flag (colours, armillary sphere, castles, quinas), the anthem (name, authors, 1890 Ultimatum, official 1911), the official language and national holidays (25 de Abril, 10 de Junho, 5 de Outubro, 1 de Dezembro). One question at a time; confirm or correct facts briefly."},
+
+21:{title:"Урок 21. Гражданство: история I — от основания до открытий",
+ desc:"Тема <b>«История»</b>: основание Португалии (1143), Альжубаррота (1385), Великие географические открытия (1415–1500).",
+ tab1:"1. Основание",
+ intro:[W_("D. Afonso Henriques foi o primeiro rei de Portugal.","Дон Афóнсу Энри́кыш фой у примэ́йру рэй ды Пуртугáл.","Афонсу Энрикеш был первым королём Португалии."),
+  W_("Em 1143, o Tratado de Zamora reconheceu Portugal.","Ай(н) мил сэ́нту и курэ́нта и трэш, у Тратáду ды Замóра рыкуньысэ́у Пуртугáл.","В 1143 году Саморский договор признал Португалию."),
+  W_("Em 1147, Lisboa foi conquistada aos mouros.","Ай(н) мил сэ́нту и курэ́нта и сэт, Лижбóа фой кункиштáда ауж мóруш.","В 1147 году Лиссабон отвоевали у мавров."),
+  W_("Em 1179, o Papa reconheceu o reino.","Ай(н) мил сэ́нту и сытэ́нта и нóв, у Пáпа рыкуньысэ́у у рэ́йну.","В 1179 году Папа Римский признал королевство."),
+  W_("Em 1385, Portugal venceu Castela em Aljubarrota.","Ай(н) мил трызэ́нтуш и óйтэ́нта и си́нку, Пуртугáл вэнсэ́у Каштэ́ла ай(н) Алжубарóта.","В 1385 году Португалия победила Кастилию при Альжубарроте."),
+  W_("Em 1415, os portugueses conquistaram Ceuta.","Ай(н) мил куатрусэ́нтуш и кинз, уж пуртугэ́зыш кункиштáрау(н) Сэ́ута.","В 1415 году португальцы завоевали Сеуту."),
+  W_("Em 1498, Vasco da Gama chegou à Índia por mar.","Ай(н) мил куатрусэ́нтуш и нувэ́нта и óйту, Вáшку да Гáма шыгó а И́ндья пур мар.","В 1498 году Васко да Гама добрался до Индии морем."),
+  W_("Em 1500, Pedro Álvares Cabral chegou ao Brasil.","Ай(н) мил и кинье́нтуш, Пэ́дру Áлварыш Кабрáл шыгó ау Брази́л.","В 1500 году Педру Алвареш Кабрал достиг Бразилии.")],
+ qnTitle:"Кто? Когда?",
+ qn:[W_("Quem foi o primeiro rei? — D. Afonso Henriques.","Кай(н) фой у примэ́йру рэй? — Дон Афóнсу Энри́кыш.","Кто был первым королём? — Афонсу Энрикеш."),
+  W_("Quando é que Portugal se tornou independente? — Em 1143.","Куáнду э кы Пуртугáл сы турнó индыпэндэ́нт? — Ай(н) мил сэ́нту и курэ́нта и трэш.","Когда Португалия стала независимой? — В 1143 году."),
+  W_("Quem chegou à Índia por mar? — Vasco da Gama.","Кай(н) шыгó а И́ндья пур мар? — Вáшку да Гáма.","Кто добрался до Индии морем? — Васко да Гама."),
+  W_("Quem chegou ao Brasil? — Pedro Álvares Cabral.","Кай(н) шыгó ау Брази́л? — Пэ́дру Áлварыш Кабрáл.","Кто достиг Бразилии? — Педру Алвареш Кабрал."),
+  W_("Que batalha foi em 1385? — Aljubarrota.","Кы батáлья фой ай(н) мил трызэ́нтуш и óйтэ́нта и си́нку? — Алжубарóта.","Какая битва была в 1385 году? — Альжубаррота."),
+  W_("Que tratado dividiu o mundo em 1494? — Tordesilhas.","Кы тратáду дивидиу у мýнду ай(н) мил куатрусэ́нтуш и нувэ́нта и куáтру? — Турдызи́льяш.","Какой договор разделил мир в 1494 году? — Тордесильясский.")],
+ phr:[W_("Guimarães é chamada o berço de Portugal.","Гимарáйнш э шамáда у бэ́рсу ды Пуртугáл.","Гимарайнш называют колыбелью Португалии."),
+  W_("Em 1297, o Tratado de Alcanizes fixou as fronteiras.","Ай(н) мил и дузэ́нтуш и нувэ́нта и сэт, у Тратáду ды Алкани́зыш фиксó аш фрунтэ́йраш.","В 1297 году договор Альканьисес закрепил границы."),
+  W_("A aliança com a Inglaterra é uma das mais antigas do mundo.","А алиáнса кон а Инглатэ́ра э ума даж майж антигаж ду мýнду.","Союз с Англией — один из самых древних в мире."),
+  W_("O Infante D. Henrique apoiou as viagens marítimas.","У Инфáнт Дон Энри́к апойó аш вьяжайнш мари́тимаш.","Инфант Энрике (Мореплаватель) поддерживал морские экспедиции."),
+  W_("Bartolomeu Dias passou o Cabo da Boa Esperança.","Бартулумэ́у Ди́аш пасó у Кáбу да Бóа Шпырáнса.","Бартоломеу Диаш обогнул мыс Доброй Надежды."),
+  W_("No século XV, os portugueses chegaram à Madeira e aos Açores.","Ну сэ́кулу кинз, уж пуртугэ́зыш шыгáрау(н) а Мадэ́йра и ауз Асóрыш.","В XV веке португальцы достигли Мадейры и Азорских островов."),
+  W_("Esta época chama-se os Descobrimentos.","Э́шта э́пука шáма-сы уж Дышкубримэ́нтуш.","Эта эпоха называется Великие открытия.")],
+ words:[W_("o rei","у рэй","король"),W_("a rainha","а раи́нья","королева"),W_("o reino","у рэ́йну","королевство"),W_("a batalha","а батáлья","битва"),W_("o tratado","у тратáду","договор"),
+  W_("conquistar","кункиштáр","завоевать"),W_("descobrir","дышкубри́р","открыть"),W_("a viagem","а вьяжай(н)","путешествие, плавание"),W_("o navegador","у навыгадóр","мореплаватель"),W_("o século","у сэ́кулу","век"),W_("a fronteira","а фрунтэ́йра","граница"),W_("independente","индыпэндэ́нт","независимый")],
+ verbs:["ser","ir","chegar"],
+ gram:"<b>Главные даты (часть 1)</b>:<br>1128 — битва при Сан-Мамеде, Афонсу Энрикеш берёт власть в графстве.<br><b>1143 — Саморский договор</b>: Кастилия-Леон признаёт Португалию; Афонсу Энрикеш — первый король.<br>1147 — Лиссабон отвоёван у мавров.<br>1179 — Папа признаёт королевство (булла Manifestis Probatum).<br>1249 — завоевание Алгарве; 1297 — договор Альканьисес, границы почти как сегодня.<br><b>1385 — битва при Альжубарроте</b>, король Жуан I, династия Авиш; 1386 — Виндзорский договор с Англией.<br>1415 — Сеута, начало Великих открытий; Инфант Энрике (Мореплаватель).<br>1488 — Бартоломеу Диаш, мыс Доброй Надежды; 1494 — Тордесильясский договор; <b>1498 — Васко да Гама в Индии</b>; <b>1500 — Кабрал в Бразилии</b>.<br>Язык: прошедшее время <b>foi</b> (был), <b>chegou</b> (прибыл), <b>conquistaram</b> (завоевали), <b>reconheceu</b> (признал).",
+ vocab:"history 1128-1500: D. Afonso Henriques, primeiro rei, Tratado de Zamora 1143, Lisboa conquistada aos mouros 1147, Papa reconheceu o reino 1179, Algarve, Tratado de Alcanizes 1297, Aljubarrota 1385, D. João I, aliança com a Inglaterra, Ceuta 1415, Infante D. Henrique, Bartolomeu Dias, Cabo da Boa Esperança, Tordesilhas 1494, Vasco da Gama Índia 1498, Pedro Álvares Cabral Brasil 1500, Descobrimentos, Guimarães berço, rei, reino, batalha, tratado, conquistar, descobrir, século",
+ focus:"CITIZENSHIP TEST topic 'history 1128-1500'. Ask simple quiz-style questions in European Portuguese with short answers: who was the first king, what happened in 1143, 1147, 1385 (Aljubarrota), 1415, 1498, 1500, what were the Descobrimentos. Practise past tense (foi, chegou, conquistaram). One question at a time."},
+
+22:{title:"Урок 22. Гражданство: история II — от 1580 до Нового государства",
+ desc:"Тема <b>«История»</b>: Иберийская уния и Реставрация 1640, землетрясение 1755, независимость Бразилии, Республика 1910, Новое государство (Estado Novo).",
+ tab1:"1. 1580–1910",
+ intro:[W_("Em 1578, o rei D. Sebastião desapareceu em Alcácer Quibir.","Ай(н) мил кинье́нтуш и сытэ́нта и óйту, у рэй Дон Сыбаштьáу(н) дызапарысэ́у ай(н) Алкáсыр Киби́р.","В 1578 году король Себаштиан пропал в битве при Алкасер-Кибире."),
+  W_("De 1580 a 1640, Portugal teve reis espanhóis.","Ды мил кинье́нтуш и óйтэ́нта а мил сэйсэ́нтуш и курэ́нта, Пуртугáл тэ́в рэйж шпаньóйш.","С 1580 по 1640 год Португалией правили испанские короли."),
+  W_("A 1 de dezembro de 1640, Portugal recuperou a independência.","А примэ́йру ды дызэ́мбру ды мил сэйсэ́нтуш и курэ́нта, Пуртугáл рыкупырó а индыпэндэ́нсья.","1 декабря 1640 года Португалия вернула независимость."),
+  W_("D. João IV foi o primeiro rei da dinastia de Bragança.","Дон Жуáу(н) Куáрту фой у примэ́йру рэй да динашти́а ды Брагáнса.","Жуан IV стал первым королём династии Браганса."),
+  W_("Em 1755, um grande terramoto destruiu Lisboa.","Ай(н) мил сэтысэ́нтуш и синкуэ́нта и си́нку, ун гранд тырамóту дыштруиу Лижбóа.","В 1755 году сильное землетрясение разрушило Лиссабон."),
+  W_("O Marquês de Pombal reconstruiu a Baixa.","У Маркéж ды Пумбáл рыкунштруиу а Бáйша.","Маркиз Помбал восстановил центр Лиссабона (Байшу)."),
+  W_("Em 1822, o Brasil tornou-se independente.","Ай(н) мил óйтусэ́нтуш и винт и дойш, у Брази́л турнó-сы индыпэндэ́нт.","В 1822 году Бразилия стала независимой."),
+  W_("A 5 de outubro de 1910, foi implantada a República.","А си́нку ды отóбру ды мил нувысэ́нтуш и деш, фой имплантáда а Рыпýблика.","5 октября 1910 года была провозглашена Республика.")],
+ qnTitle:"Что произошло?",
+ qn:[W_("O que aconteceu em 1640? — A Restauração da Independência.","У кы акунтысэ́у ай(н) мил сэйсэ́нтуш и курэ́нта? — А Рыштаурасáу(н) да Индыпэндэ́нсья.","Что произошло в 1640 году? — Восстановление независимости."),
+  W_("O que aconteceu em 1755? — O terramoto de Lisboa.","У кы акунтысэ́у ай(н) мил сэтысэ́нтуш и синкуэ́нта и си́нку? — У тырамóту ды Лижбóа.","Что произошло в 1755 году? — Лиссабонское землетрясение."),
+  W_("Quem reconstruiu Lisboa? — O Marquês de Pombal.","Кай(н) рыкунштруиу Лижбóа? — У Маркéж ды Пумбáл.","Кто восстановил Лиссабон? — Маркиз Помбал."),
+  W_("Onde começou a Revolução Liberal de 1820? — No Porto.","Óнд кумысó а Рывулусáу(н) Либырáл ды мил óйтусэ́нтуш и винт? — Ну Пóрту.","Где началась Либеральная революция 1820 года? — В Порту."),
+  W_("Quando foi implantada a República? — Em 1910.","Куáнду фой имплантáда а Рыпýблика? — Ай(н) мил нувысэ́нтуш и деш.","Когда провозгласили Республику? — В 1910 году."),
+  W_("O que foi o Estado Novo? — Uma ditadura.","У кы фой у Штáду Нóву? — Ума дитадýра.","Что такое Новое государство? — Диктатура.")],
+ phr:[W_("Em 1807, a família real foi para o Brasil.","Ай(н) мил óйтусэ́нтуш и сэт, а фами́лья рыáл фой пра у Брази́л.","В 1807 году королевская семья уехала в Бразилию."),
+  W_("Em 1908, o rei D. Carlos foi assassinado.","Ай(н) мил нувысэ́нтуш и óйту, у рэй Дон Кáрлуш фой асасинáду.","В 1908 году король Карлуш был убит."),
+  W_("Em 1926, um golpe militar acabou com a Primeira República.","Ай(н) мил нувысэ́нтуш и винт и сэйш, ун гóлп милитáр акабó кон а Примэ́йра Рыпýблика.","В 1926 году военный переворот покончил с Первой республикой."),
+  W_("Em 1933, começou o Estado Novo de Salazar.","Ай(н) мил нувысэ́нтуш и тринта и трэш, кумысó у Штáду Нóву ды Салазáр.","В 1933 году началось Новое государство Салазара."),
+  W_("Havia censura e polícia política.","Ави́а сэнсýра и пули́сья пули́тика.","Была цензура и политическая полиция."),
+  W_("A guerra colonial começou em 1961.","А гэ́ра кулуньáл кумысó ай(н) мил нувысэ́нтуш и сысэ́нта и ун.","Колониальная война началась в 1961 году."),
+  W_("Muitos portugueses emigraram para França.","Мýйтуш пуртугэ́зыш имигрáрау(н) пра Фрáнса.","Многие португальцы эмигрировали во Францию.")],
+ words:[W_("a dinastia","а динашти́а","династия"),W_("recuperar","рыкупырáр","вернуть"),W_("o terramoto","у тырамóту","землетрясение"),W_("reconstruir","рыкунштруи́р","восстановить, отстроить"),W_("a monarquia","а мунаркиа","монархия"),
+  W_("a república","а рыпýблика","республика"),W_("o golpe","у гóлп","переворот"),W_("a ditadura","а дитадýра","диктатура"),W_("a censura","а сэнсýра","цензура"),W_("emigrar","имигрáр","эмигрировать"),W_("a guerra","а гэ́ра","война"),W_("acontecer","акунтысэ́р","происходить")],
+ verbs:["ser","ter","viver"],
+ gram:"<b>Главные даты (часть 2)</b>:<br>1578 — гибель короля Себаштиана при Алкасер-Кибире; кризис наследования.<br><b>1580–1640 — Иберийская уния</b>: португальский трон у испанских королей.<br><b>1 декабря 1640 — Реставрация независимости</b>, король Жуан IV, династия Браганса (1668 — Испания признала независимость).<br><b>1 ноября 1755 — Лиссабонское землетрясение</b>; восстановление города — маркиз Помбал.<br>1807 — нашествие Наполеона, двор уезжает в Бразилию; 1820 — Либеральная революция в Порту; 1822 — независимость Бразилии.<br>1890 — британский ультиматум; 1908 — убийство короля Карлуша.<br><b>5 октября 1910 — провозглашение Республики.</b><br>28 мая 1926 — военный переворот; <b>1933 — Новое государство (Estado Novo)</b> Салазара: диктатура, цензура, политическая полиция; 1961 — начало колониальной войны.<br>Язык: <b>imperfeito</b> для описания (<b>havia</b> — было, существовало) и <b>perfeito</b> для событий (<b>começou</b> — началось).",
+ vocab:"history 1578-1961: D. Sebastião, Alcácer Quibir 1578, reis espanhóis 1580-1640, União Ibérica, 1 de dezembro de 1640 Restauração da Independência, D. João IV, dinastia de Bragança, terramoto de 1755, Marquês de Pombal, Baixa, família real no Brasil 1807, Revolução Liberal 1820 Porto, independência do Brasil 1822, rei D. Carlos assassinado 1908, República 5 de outubro de 1910, golpe militar 1926, Estado Novo 1933 Salazar, ditadura, censura, polícia política, guerra colonial 1961, emigração",
+ focus:"CITIZENSHIP TEST topic 'history 1578-1974 before the revolution'. Quiz-style questions in European Portuguese: Iberian Union 1580-1640, Restoration 1 December 1640 and João IV, 1755 earthquake and Pombal, 1820 liberal revolution, Brazil independence 1822, Republic 5 October 1910, Estado Novo (dictatorship, censorship). One question at a time."},
+
+23:{title:"Урок 23. Гражданство: 25 апреля и демократия",
+ desc:"Тема <b>«История»</b>: Революция гвоздик 1974, Конституция 1976, Евросоюз, НАТО, ООН, CPLP.",
+ tab1:"1. Революция",
+ intro:[W_("A 25 de Abril de 1974, houve uma revolução.","А винт и си́нку ды Абри́л ды мил нувысэ́нтуш и сытэ́нта и куáтру, óв ума рывулусáу(н).","25 апреля 1974 года произошла революция."),
+  W_("Chama-se a Revolução dos Cravos.","Шáма-сы а Рывулусáу(н) душ Крáвуш.","Её называют Революцией гвоздик."),
+  W_("Foi feita pelo Movimento das Forças Armadas.","Фой фэ́йта пэ́лу Мувимэ́нту даш Фóрсаш Армáдаш.","Её совершило Движение вооружённых сил (MFA)."),
+  W_("A canção Grândola, Vila Morena foi um sinal.","А кансáу(н) Грáндула, Ви́ла Мурэ́на фой ун синáл.","Песня «Грандола, смуглый город» была сигналом."),
+  W_("A revolução acabou com a ditadura.","А рывулусáу(н) акабó кон а дитадýра.","Революция покончила с диктатурой."),
+  W_("Em 1975, houve as primeiras eleições livres.","Ай(н) мил нувысэ́нтуш и сытэ́нта и си́нку, óв аш примэ́йраз илэйсóйнш ли́врыш.","В 1975 году прошли первые свободные выборы."),
+  W_("A Constituição foi aprovada a 2 de abril de 1976.","А Кунштитуисáу(н) фой апрувáда а дойж ды абри́л ды мил нувысэ́нтуш и сытэ́нта и сэйш.","Конституция была принята 2 апреля 1976 года."),
+  W_("A maioria das colónias tornou-se independente em 1975.","А майури́а даш кулóньяш турнó-сы индыпэндэ́нт ай(н) мил нувысэ́нтуш и сытэ́нта и си́нку.","Большинство колоний стали независимыми в 1975 году.")],
+ qnTitle:"Вопрос — ответ",
+ qn:[W_("O que se celebra a 25 de Abril? — A liberdade e a democracia.","У кы сы сылэ́бра а винт и си́нку ды Абри́л? — А либырдáд и а дымукраси́а.","Что празднуют 25 апреля? — Свободу и демократию."),
+  W_("Porque se chama Revolução dos Cravos? — Porque o povo deu cravos aos soldados.","Пуркы сы шáма Рывулусáу(н) душ Крáвуш? — Пуркы у пóву дэу крáвуш ауж солдáдуш.","Почему её называют Революцией гвоздик? — Потому что люди дарили солдатам гвоздики."),
+  W_("Quando entrou Portugal na CEE? — A 1 de janeiro de 1986.","Куáнду энтрó Пуртугáл на Сэ-э-э? — А примэ́йру ды жанэ́йру ды мил нувысэ́нтуш и óйтэ́нта и сэйш.","Когда Португалия вступила в ЕЭС? — 1 января 1986 года."),
+  W_("Quando chegaram as notas e moedas de euro? — Em 2002.","Куáнду шыгáрау(н) аш нóташ и муэ́даш ды э́уру? — Ай(н) дойж мил и дойш.","Когда появились банкноты и монеты евро? — В 2002 году."),
+  W_("Desde quando é Portugal membro da NATO? — Desde 1949.","Дэ́жд куáнду э Пуртугáл мэ́мбру да НАТО? — Дэ́жд мил нувысэ́нтуш и курэ́нта и нóв.","С какого года Португалия в НАТО? — С 1949, она страна-основатель."),
+  W_("Quando passou Macau para a China? — Em 1999.","Куáнду пасó Макáу пра а Ши́на? — Ай(н) мил нувысэ́нтуш и нувэ́нта и нóв.","Когда Макао перешло к Китаю? — В 1999 году.")],
+ phr:[W_("Portugal é uma democracia.","Пуртугáл э ума дымукраси́а.","Португалия — демократия."),
+  W_("Portugal é membro da União Europeia.","Пуртугáл э мэ́мбру да Униáу(н) Эурупэ́я.","Португалия — член Европейского союза."),
+  W_("Portugal é membro da ONU desde 1955.","Пуртугáл э мэ́мбру да Óну дэ́жд мил нувысэ́нтуш и синкуэ́нта и си́нку.","Португалия — член ООН с 1955 года."),
+  W_("A CPLP reúne os países de língua portuguesa.","А Сэ-пэ-эл-пэ рыýн уж паи́зыж ды ли́нгуа пуртугэ́за.","CPLP объединяет португалоязычные страны."),
+  W_("O 25 de Abril é feriado nacional.","У винт и си́нку ды Абри́л э фырьáду насьюнáл.","25 апреля — государственный праздник."),
+  W_("A Constituição entrou em vigor a 25 de abril de 1976.","А Кунштитуисáу(н) энтрó ай(н) вигóр а винт и си́нку ды абри́л ды мил нувысэ́нтуш и сытэ́нта и сэйш.","Конституция вступила в силу 25 апреля 1976 года.")],
+ words:[W_("a revolução","а рывулусáу(н)","революция"),W_("o cravo","у крáву","гвоздика"),W_("o soldado","у солдáду","солдат"),W_("a democracia","а дымукраси́а","демократия"),W_("as eleições","аз илэйсóйнш","выборы"),
+  W_("livre","ли́вр","свободный"),W_("a Constituição","а Кунштитуисáу(н)","Конституция"),W_("a União Europeia","а Униáу(н) Эурупэ́я","Европейский союз"),W_("a moeda","а муэ́да","монета, валюта"),W_("a colónia","а кулóнья","колония"),W_("celebrar","сылыбрáр","праздновать"),W_("o membro","у мэ́мбру","член (организации)")],
+ verbs:["ser","ter","fazer"],
+ gram:"<b>25 апреля 1974</b> — <b>Революция гвоздик</b>: Движение вооружённых сил (MFA) свергло режим Нового государства почти без крови; сигналом стала песня «Grândola, Vila Morena». Люди дарили солдатам гвоздики.<br>1975 — первые свободные выборы (в Учредительное собрание, 25 апреля 1975); независимость большинства колоний.<br><b>Конституция</b>: принята <b>2 апреля 1976</b>, вступила в силу <b>25 апреля 1976</b>.<br>Международное: <b>НАТО</b> — с 1949 (страна-основатель); <b>ООН</b> — с 1955; <b>ЕЭС/ЕС</b> — с <b>1 января 1986</b>; <b>евро</b>: наличные с 2002; Макао передано Китаю в 1999; <b>CPLP</b> — Содружество португалоязычных стран.<br>Язык: <b>houve</b> — было, произошло (от haver); <b>entrou em vigor</b> — вступила в силу.",
+ vocab:"25 de Abril de 1974, Revolução dos Cravos, Movimento das Forças Armadas MFA, Grândola Vila Morena, fim da ditadura, cravos aos soldados, eleições livres 1975, Constituição aprovada 2 de abril de 1976, em vigor 25 de abril de 1976, descolonização 1975, democracia, NATO 1949, ONU 1955, CEE 1 de janeiro de 1986, União Europeia, euro 2002, Macau 1999, CPLP, celebrar, liberdade",
+ focus:"CITIZENSHIP TEST topic '25 April 1974 and democracy'. Quiz-style questions in European Portuguese: what happened on 25 April 1974, why 'Revolução dos Cravos', MFA, Grândola Vila Morena, first free elections 1975, Constitution 1976, EEC 1986, euro 2002, NATO, UN, CPLP. Also ask what the student thinks freedom means. One question at a time."},
+
+24:{title:"Урок 24. Гражданство: политическое устройство",
+ desc:"Тема <b>«Политическое устройство государства»</b>: четыре органа суверенитета, Президент, Ассамблея, правительство, суды, автономные регионы, муниципалитеты.",
+ tab1:"1. Органы власти",
+ intro:[W_("Os órgãos de soberania são quatro.","Уж óргаунж ды субырани́а сáу(н) куáтру.","Органов суверенитета четыре."),
+  W_("O Presidente da República, a Assembleia da República, o Governo e os Tribunais.","У Прызидэ́нт да Рыпýблика, а Асэмблэ́я да Рыпýблика, у Гувэ́рну и уш Трибунáйш.","Президент Республики, Ассамблея Республики, правительство и суды."),
+  W_("O Presidente é eleito por cinco anos.","У Прызидэ́нт э илэ́йту пур си́нку áнуш.","Президента избирают на пять лет."),
+  W_("Não pode ter um terceiro mandato seguido.","Нáу(н) пóд тэр ун тырсэ́йру мандáту сыги́ду.","Он не может избираться на третий срок подряд."),
+  W_("Para ser Presidente, é preciso ter mais de 35 anos.","Пра сэр Прызидэ́нт, э прыси́зу тэр майж ды тринта и си́нку áнуш.","Чтобы стать Президентом, нужно быть старше 35 лет."),
+  W_("O Presidente é o Comandante Supremo das Forças Armadas.","У Прызидэ́нт э у Кумандáнт Супрэ́му даш Фóрсаз Армáдаш.","Президент — Верховный главнокомандующий вооружёнными силами."),
+  W_("A Assembleia da República tem 230 deputados.","А Асэмблэ́я да Рыпýблика тай(н) дузэ́нтуш и тринта дыпутáдуш.","В Ассамблее Республики 230 депутатов."),
+  W_("O Primeiro-Ministro é nomeado pelo Presidente.","У Примэ́йру-Мини́штру э нумьяду пэ́лу Прызидэ́нт.","Премьер-министра назначает Президент.")],
+ qnTitle:"Где? Сколько?",
+ qn:[W_("Onde trabalha o Presidente? — No Palácio de Belém.","Óнд трабáлья у Прызидэ́нт? — Ну Палáсью ды Бэлáй(н).","Где работает Президент? — Во дворце Белен."),
+  W_("Onde funciona a Assembleia? — No Palácio de São Bento.","Óнд фунсьóна а Асэмблэ́я? — Ну Палáсью ды Сáу(н) Бэ́нту.","Где заседает Ассамблея? — Во дворце Сан-Бенту."),
+  W_("Quem faz as leis? — Sobretudo a Assembleia da República.","Кай(н) фаж аж лэйш? — Субрытýду а Асэмблэ́я да Рыпýблика.","Кто принимает законы? — Прежде всего Ассамблея Республики."),
+  W_("Quantos juízes tem o Tribunal Constitucional? — Treze.","Куáнтуж жуи́зыш тай(н) у Трибунáл Кунштитусьюнáл? — Трэз.","Сколько судей в Конституционном суде? — Тринадцать."),
+  W_("Quais são as regiões autónomas? — Os Açores e a Madeira.","Куайш сáу(н) аж рыжьóйнш аутóнумаш? — Уз Асóрыш и а Мадэ́йра.","Какие регионы автономны? — Азорские острова и Мадейра."),
+  W_("Quantos municípios tem Portugal? — Trezentos e oito.","Куáнтуш мунисипьюш тай(н) Пуртугáл? — Трызэ́нтуш и óйту.","Сколько муниципалитетов в Португалии? — 308.")],
+ phr:[W_("Portugal é um Estado de direito democrático.","Пуртугáл э ун Штáду ды дырэ́йту дымукрáтику.","Португалия — демократическое правовое государство."),
+  W_("Portugal é um Estado unitário.","Пуртугáл э ун Штáду унитáрью.","Португалия — унитарное государство."),
+  W_("Os deputados são eleitos por quatro anos.","Уж дыпутáдуш сáу(н) илэ́йтуш пур куáтру áнуш.","Депутатов избирают на четыре года."),
+  W_("O Governo conduz a política geral do país.","У Гувэ́рну кундýж а пули́тика жырáл ду паи́ш.","Правительство ведёт общую политику страны."),
+  W_("Os tribunais administram a justiça em nome do povo.","Уш трибунáйз админиштрáу(н) а жушти́са ай(н) нóм ду пóву.","Суды вершат правосудие от имени народа."),
+  W_("As autarquias locais são as freguesias e os municípios.","Аз аутарки́аш лукáйш сáу(н) аш фрыгызи́аз и уж мунисипьюш.","Органы местного самоуправления — приходы (фрегезии) и муниципалитеты."),
+  W_("A câmara municipal governa o município.","А кáмара мунисипáл гувэ́рна у мунисипью.","Муниципальная палата управляет муниципалитетом."),
+  W_("A capital de Portugal é Lisboa.","А капитáл ды Пуртугáл э Лижбóа.","Столица Португалии — Лиссабон.")],
+ words:[W_("o órgão de soberania","у óргау(н) ды субырани́а","орган суверенитета"),W_("o Presidente","у Прызидэ́нт","президент"),W_("a Assembleia","а Асэмблэ́я","ассамблея, парламент"),W_("o deputado","у дыпутáду","депутат"),W_("o Governo","у Гувэ́рну","правительство"),
+  W_("o Primeiro-Ministro","у Примэ́йру-Мини́штру","премьер-министр"),W_("o tribunal","у трибунáл","суд"),W_("a lei","а лэй","закон"),W_("eleger","илыжэ́р","избирать"),W_("o mandato","у мандáту","срок полномочий"),W_("a câmara municipal","а кáмара мунисипáл","мэрия"),W_("a freguesia","а фрыгызи́а","приход (самая маленькая административная единица)")],
+ verbs:["ser","ter","poder"],
+ gram:"По Конституции (<b>ст. 110</b>) органы суверенитета: <b>Президент Республики</b>, <b>Ассамблея Республики</b>, <b>правительство</b>, <b>суды</b>.<br><b>Президент</b> (ст. 120–128): избирается прямым всеобщим тайным голосованием на <b>5 лет</b>; кандидат — португалец по происхождению старше <b>35 лет</b>; третий срок подряд запрещён; Верховный главнокомандующий; резиденция — дворец <b>Белен</b>.<br><b>Ассамблея Республики</b> (ст. 147–148, 171): представляет всех граждан; по Конституции от 180 до 230 депутатов, по избирательному закону — <b>230</b>; легислатура — <b>4 года</b>; дворец <b>Сан-Бенту</b>.<br><b>Правительство</b> (ст. 182, 187): ведёт общую политику; премьер-министра назначает Президент с учётом результатов выборов.<br><b>Суды</b> (ст. 202): вершат правосудие от имени народа; Конституционный суд — <b>13 судей</b> (ст. 222).<br>Государство <b>унитарное</b> (ст. 6), но <b>Азорские острова и Мадейра</b> — автономные регионы со своими правительствами. Местное самоуправление: <b>муниципалитеты (308)</b> и <b>приходы (freguesias)</b>.",
+ vocab:"political organisation: órgãos de soberania (Presidente da República, Assembleia da República, Governo, Tribunais), Presidente eleito por 5 anos, mais de 35 anos, sem terceiro mandato seguido, Comandante Supremo das Forças Armadas, Palácio de Belém, Assembleia 230 deputados, legislatura 4 anos, São Bento, Primeiro-Ministro nomeado pelo Presidente, Governo conduz a política geral, Tribunal Constitucional 13 juízes, Estado de direito democrático, Estado unitário, regiões autónomas Açores e Madeira, autarquias locais, municípios 308, freguesias, câmara municipal, eleger, mandato, lei",
+ focus:"CITIZENSHIP TEST topic 'political organisation of the State'. Quiz-style questions in European Portuguese: the four órgãos de soberania, President (5 years, over 35, no third consecutive term, Belém, Supreme Commander), Assembleia (230 deputies, 4 years, São Bento, makes laws), Government and Prime Minister, courts, autonomous regions, municipalities. One question at a time."},
+
+25:{title:"Урок 25. Гражданство: права и обязанности",
+ desc:"Тема <b>«Основные права и обязанности»</b> по Конституции: равенство, свобода слова и религии, право голоса, здравоохранение, образование, налоги, защита Родины.",
+ tab1:"1. Права",
+ intro:[W_("Todos os cidadãos são iguais perante a lei.","Тóдуз уж сидадáуз сáу(н) игуáйш пырáнт а лэй.","Все граждане равны перед законом."),
+  W_("Em Portugal não há pena de morte.","Ай(н) Пуртугáл нáу(н) а пэ́на ды мóрт.","В Португалии нет смертной казни."),
+  W_("Também não há prisão perpétua.","Тамбáй(н) нáу(н) а призáу(н) пырпэ́туа.","Пожизненного заключения тоже нет."),
+  W_("Todos têm direito à liberdade de expressão.","Тóдуш тайáй(н) дырэ́йту а либырдáд ды шпрысáу(н).","У всех есть право на свободу слова."),
+  W_("A liberdade de religião é inviolável.","А либырдáд ды рылижьáу(н) э инвьюлáвэл.","Свобода вероисповедания неприкосновенна."),
+  W_("Os cidadãos podem reunir-se e manifestar-se pacificamente.","Уж сидадáуш пóдай(н) рьюни́р-сы и манифыштáр-сы пасификамэ́нт.","Граждане могут собираться и проводить мирные демонстрации."),
+  W_("Votar é um direito e um dever cívico.","Вутáр э ун дырэ́йту и ун дывэ́р си́вику.","Голосовать — право и гражданский долг."),
+  W_("Podem votar os cidadãos maiores de dezoito anos.","Пóдай(н) вутáр уж сидадáуш майóрыж ды дызóйту áнуш.","Голосовать могут граждане старше 18 лет.")],
+ qnTitle:"Вопрос — ответ",
+ qn:[W_("Os estrangeiros têm direitos? — Sim, em geral os mesmos que os portugueses.","Уз штранжэ́йруш тайáй(н) дырэ́йтуш? — Сим, ай(н) жырáл уж мэ́жмуш кы уш пуртугэ́зыш.","Есть ли права у иностранцев? — Да, в целом те же, что у португальцев (с некоторыми исключениями)."),
+  W_("Qual é o serviço de saúde público? — O Serviço Nacional de Saúde.","Куал э у сырви́су ды саýд пýблику? — У Сырви́су Насьюнáл ды Саýд.","Какая государственная система здравоохранения? — Национальная служба здоровья (SNS)."),
+  W_("Todos têm direito ao ensino? — Sim.","Тóдуш тайáй(н) дырэ́йту ау эйнси́ну? — Сим.","У всех есть право на образование? — Да."),
+  W_("Pagar impostos é um dever? — Sim, os impostos são criados por lei.","Пагáр импóштуш э ун дывэ́р? — Сим, уз импóштуш сáу(н) криáдуш пур лэй.","Платить налоги — обязанность? — Да, налоги устанавливаются законом."),
+  W_("Qual é um dever de todos os portugueses? — Defender a Pátria.","Куал э ун дывэ́р ды тóдуз уш пуртугэ́зыш? — Дыфэндэ́р а Пáтрья.","Какая обязанность есть у всех португальцев? — Защищать Родину."),
+  W_("Qual é o número de emergência? — O 112.","Куал э у нýмыру ды имыржэ́нсья? — У сэ́нту и доз.","Какой номер экстренной помощи? — 112.")],
+ phr:[W_("Todos têm direito ao trabalho.","Тóдуш тайáй(н) дырэ́йту ау трабáлью.","У всех есть право на труд."),
+  W_("Todos têm direito à proteção da saúde.","Тóдуш тайáй(н) дырэ́йту а прутысáу(н) да саýд.","У всех есть право на охрану здоровья."),
+  W_("Homens e mulheres têm os mesmos direitos.","Óмайнш и мульéрыш тайáй(н) уж мэ́жмуж дырэ́йтуш.","У мужчин и женщин одинаковые права."),
+  W_("Ninguém pode ser discriminado pela religião ou pela raça.","Нингáй(н) пóд сэр дишкриминáду пэ́ла рылижьáу(н) оу пэ́ла рáса.","Никого нельзя дискриминировать по религии или расе."),
+  W_("A escolaridade é obrigatória até aos dezoito anos.","А шкуларидáд э убригатóрья атэ́ ауж дызóйту áнуш.","Обучение в школе обязательно до 18 лет."),
+  W_("É preciso respeitar a lei e os direitos dos outros.","Э прыси́зу рышпэйтáр а лэй и уж дырэ́йтуж душ óтруш.","Нужно уважать закон и права других.")],
+ words:[W_("o direito","у дырэ́йту","право"),W_("o dever","у дывэ́р","обязанность"),W_("o cidadão","у сидадáу(н)","гражданин"),W_("igual","игуáл","равный"),W_("votar","вутáр","голосовать"),
+  W_("o imposto","у импóшту","налог"),W_("a saúde","а саýд","здоровье"),W_("o ensino","у эйнси́ну","образование"),W_("a liberdade de expressão","а либырдáд ды шпрысáу(н)","свобода слова"),W_("a religião","а рылижьáу(н)","религия"),W_("a manifestação","а манифыштасáу(н)","демонстрация"),W_("o estrangeiro","у штранжэ́йру","иностранец")],
+ verbs:["ter","poder","pagar"],
+ gram:"<b>Конституция о правах</b>:<br>ст. 13 — все граждане равны перед законом, дискриминация запрещена;<br>ст. 15 — иностранцы, живущие в Португалии, в целом имеют те же права и обязанности, что и граждане (кроме, например, части политических прав);<br>ст. 24 — <b>смертной казни нет</b>; ст. 30 — <b>пожизненного заключения нет</b>;<br>ст. 37 — свобода слова; ст. 41 — свобода совести и религии; ст. 45 — право на мирные собрания и демонстрации;<br>ст. 49 — голосуют граждане <b>старше 18 лет</b>; голосование — <b>гражданский долг</b>;<br>ст. 58 — право на труд; ст. 64 — право на охрану здоровья через <b>SNS</b>; ст. 74 — право на образование;<br><b>Обязанности</b>: соблюдать закон, платить налоги, установленные законом (ст. 103); <b>защищать Родину</b> — право и обязанность всех португальцев (ст. 276); охранять здоровье (ст. 64).<br>Обязательное школьное образование — до 18 лет (по закону, не по Конституции).",
+ vocab:"fundamental rights and duties: igualdade perante a lei, não discriminação, estrangeiros com os mesmos direitos em geral, sem pena de morte, sem prisão perpétua, liberdade de expressão, liberdade de religião, reunião e manifestação, votar aos 18 anos, voto dever cívico, direito ao trabalho, saúde SNS, ensino, escolaridade obrigatória até aos 18, pagar impostos, defender a Pátria, respeitar a lei, 112, cidadão, direito, dever",
+ focus:"CITIZENSHIP TEST topic 'fundamental rights and duties' (Constitution). Quiz-style questions in European Portuguese: equality, no death penalty, no life imprisonment, freedom of expression and religion, right to demonstrate, voting at 18 as a civic duty, SNS, education, taxes, defending the country, rights of foreigners. Ask also simple opinion questions. One question at a time."},
+
+26:{title:"Урок 26. Гражданство: культура",
+ desc:"Тема <b>«Португальская культура»</b>: Камоэнс, Пессоа, Сарамагу, фаду, азулежу, объекты ЮНЕСКО, праздники и традиции, кухня.",
+ tab1:"1. Писатели и музыка",
+ intro:[W_("Luís de Camões escreveu Os Lusíadas.","Луи́ш ды Камóйнш шкрывэ́у Уж Лузи́адаш.","Луиш де Камоэнс написал «Лузиады»."),
+  W_("O 10 de Junho é o dia da morte de Camões.","У деш ды Жýнью э у ди́а да мóрт ды Камóйнш.","10 июня — день смерти Камоэнса."),
+  W_("Fernando Pessoa é um grande poeta português.","Фырнáнду Пысóа э ун гранд пуэ́та пуртугéш.","Фернанду Пессоа — великий португальский поэт."),
+  W_("José Saramago recebeu o Prémio Nobel em 1998.","Жузэ́ Сарамáгу рысыбэ́у у Прэ́мью Нóбэл ай(н) мил нувысэ́нтуш и нувэ́нта и óйту.","Жозе Сарамагу получил Нобелевскую премию в 1998 году."),
+  W_("O fado é Património Imaterial da Humanidade.","У фáду э Патримóнью Иматырьял да Уманидáд.","Фаду — нематериальное наследие человечества (ЮНЕСКО)."),
+  W_("Amália Rodrigues foi a rainha do fado.","Амáлья Рудри́гыш фой а раи́нья ду фáду.","Амалия Родригеш была королевой фаду."),
+  W_("O azulejo é muito típico de Portugal.","У азулэ́жу э мýйту ти́пику ды Пуртугáл.","Азулежу (расписная плитка) очень типична для Португалии."),
+  W_("O Mosteiro dos Jerónimos fica em Lisboa.","У Муштэ́йру душ Жырóнимуш фи́ка ай(н) Лижбóа.","Монастырь Жеронимуш находится в Лиссабоне.")],
+ qnTitle:"Вопрос — ответ",
+ qn:[W_("Quem escreveu Os Lusíadas? — Luís de Camões.","Кай(н) шкрывэ́у Уж Лузи́адаш? — Луи́ш ды Камóйнш.","Кто написал «Лузиады»? — Луиш де Камоэнс."),
+  W_("Que música é património da UNESCO? — O fado e o cante alentejano.","Кы мýзика э патримóнью да Унэ́шку? — У фáду и у кант алэнтыжáну.","Какая музыка — наследие ЮНЕСКО? — Фаду и алентежанское пение (канте)."),
+  W_("Qual é o doce mais famoso? — O pastel de nata.","Куал э у дос майж фамóзу? — У паштэ́л ды нáта.","Какой десерт самый известный? — Паштел де ната."),
+  W_("O que se come no Natal? — Bacalhau.","У кы сы кóм ну Натáл? — Бакалья́у.","Что едят на Рождество? — Треску (бакальяу)."),
+  W_("Quando são os Santos Populares? — Em junho.","Куáнду сáу(н) уш Сáнтуш Пупуларыш? — Ай(н) жýнью.","Когда Народные святые (праздники)? — В июне."),
+  W_("Qual é o santo popular de Lisboa? — Santo António.","Куал э у сáнту пупулáр ды Лижбóа? — Сáнту Антóнью.","Какой народный святой Лиссабона? — Святой Антоний.")],
+ phr:[W_("Mais de duzentos milhões de pessoas falam português.","Майж ды дузэ́нтуж мильóйнж ды пысóаш фáлау(н) пуртугéш.","На португальском говорят более 200 миллионов человек."),
+  W_("A Torre de Belém é património mundial.","А Тóрр ды Бэлáй(н) э патримóнью мундьял.","Башня Белен — объект Всемирного наследия."),
+  W_("O centro histórico do Porto também é património mundial.","У сэ́нтру иштóрику ду Пóрту тамбáй(н) э патримóнью мундьял.","Исторический центр Порту — тоже Всемирное наследие."),
+  W_("O vinho do Porto vem do vale do Douro.","У ви́нью ду Пóрту вай(н) ду вал ду Дóру.","Портвейн производят в долине Дору."),
+  W_("Em junho festeja-se o São João no Porto.","Ай(н) жýнью фыштэ́жа-сы у Сáу(н) Жуáу(н) ну Пóрту.","В июне в Порту празднуют Святого Иоанна."),
+  W_("A Universidade de Coimbra é uma das mais antigas da Europa.","А Унивырсидáд ды Куи́мбра э ума даж майз антигаж да Эурóпа.","Коимбрский университет — один из старейших в Европе.")],
+ words:[W_("o poeta","у пуэ́та","поэт"),W_("o escritor","у шкритóр","писатель"),W_("o livro","у ли́вру","книга"),W_("o fado","у фáду","фаду (песня)"),W_("o azulejo","у азулэ́жу","азулежу, расписная плитка"),
+  W_("o património","у патримóнью","наследие"),W_("o mosteiro","у муштэ́йру","монастырь"),W_("a festa","а фэ́шта","праздник, вечеринка"),W_("o santo","у сáнту","святой"),W_("o prato típico","у прáту ти́пику","традиционное блюдо"),W_("a tradição","а традисáу(н)","традиция"),W_("famoso","фамóзу","знаменитый")],
+ verbs:["ser","gostar","comer"],
+ gram:"<b>Культура — что обычно спрашивают</b>:<br><b>Камоэнс</b> — «Лузиады» (1572), национальный поэт; 10 июня — день его смерти и День Португалии.<br><b>Фернанду Пессоа</b> — поэт XX века (гетеронимы: Алберту Каэйру, Рикарду Рейш, Алвару де Кампуш).<br><b>Жозе Сарамагу</b> — Нобелевская премия по литературе <b>1998</b>.<br><b>Фаду</b> — нематериальное наследие ЮНЕСКО (2011); Амалия Родригеш. <b>Канте алентежану</b> — тоже наследие ЮНЕСКО (2014).<br>Объекты Всемирного наследия: монастырь Жеронимуш и башня Белен (Лиссабон), исторический центр Порту, долина Дору, Синтра, монастыри Баталья и Алкобаса, Коимбрский университет и др.<br>Традиции: <b>Народные святые</b> в июне (Святой Антоний — Лиссабон, 13 июня; Святой Иоанн — Порту, 24 июня); на Рождество — <b>бакальяу</b>; азулежу; паштел де ната.<br>Португальский язык — официальный в странах <b>CPLP</b>; на нём говорят более 200 млн человек.",
+ vocab:"culture: Luís de Camões, Os Lusíadas, 10 de Junho, Fernando Pessoa, José Saramago Prémio Nobel 1998, fado Património Imaterial da Humanidade, Amália Rodrigues, cante alentejano, azulejo, Mosteiro dos Jerónimos, Torre de Belém, centro histórico do Porto, vinho do Porto, Douro, Universidade de Coimbra, Santos Populares, Santo António, São João, bacalhau no Natal, pastel de nata, língua portuguesa no mundo, CPLP, poeta, escritor, livro, festa, tradição",
+ focus:"CITIZENSHIP TEST topic 'Portuguese culture'. Quiz-style questions in European Portuguese: Camões and Os Lusíadas, Pessoa, Saramago (Nobel 1998), fado and Amália, UNESCO heritage (Jerónimos, Torre de Belém, Porto, cante alentejano), Santos Populares, Christmas bacalhau, azulejos. Also ask what the student likes in Portuguese culture. One question at a time."},
+
+27:{title:"Урок 27. CIPLE: чтение — объявления и бланки",
+ desc:"Экзамен <b>CIPLE (A2)</b>, часть «Чтение»: объявления, вывески, бланки, инструкции к заданиям · тренировка — во вкладке <b>🎓 Экзамен → Чтение</b>.",
+ tab1:"1. Бланки",
+ intro:[W_("Nome completo","Нóм кумплэ́ту","Полное имя (имя и фамилия)"),W_("Data de nascimento","Дáта ды нашсимэ́нту","Дата рождения"),W_("Morada","Мурáда","Адрес"),
+  W_("Código postal","Кóдигу пуштáл","Почтовый индекс"),W_("Estado civil","Штáду сиви́л","Семейное положение"),W_("Nacionalidade","Насьюналидáд","Гражданство"),
+  W_("Assinatura","Асинатýра","Подпись"),W_("Preencha em letra maiúscula.","Приэ́нша ай(н) лэ́тра майýшкула.","Заполните печатными (заглавными) буквами.")],
+ qnTitle:"Объявления и вывески",
+ qn:[W_("Fechado para obras.","Фышáду пра óбраш.","Закрыто на ремонт."),W_("Proibido fumar.","Пруиби́ду фумáр.","Курить запрещено."),W_("Horário de funcionamento","Орáрью ды фунсьюнамэ́нту","Часы работы"),
+  W_("Encerra aos domingos e feriados.","Энсэ́ра ауж думи́нгуш и фырьáдуш.","Закрыто по воскресеньям и праздникам."),W_("Saldos","Сáлдуш","Распродажа"),W_("Proibido estacionar","Пруиби́ду штасьюнáр","Парковка запрещена"),
+  W_("Retire a sua senha.","Рыти́р а сýа сэ́нья.","Возьмите талон очереди."),W_("Aguarde a sua vez.","Агуáрд а сýа вэш.","Ждите своей очереди.")],
+ phr:[W_("Leia o texto e responda às perguntas.","Лэ́я у тэ́шту и рышпóнда аш пыргýнташ.","Прочитайте текст и ответьте на вопросы."),
+  W_("Assinale a opção correta.","Асинáл а опсáу(н) курэ́та.","Отметьте правильный вариант."),
+  W_("Verdadeiro ou falso?","Вырдадэ́йру оу фáлсу?","Верно или неверно?"),
+  W_("Escolha a resposta certa.","Шкóлья а рышпóшта сэ́рта.","Выберите правильный ответ."),
+  W_("Complete as frases.","Кумплэ́т аш фрáзыш.","Дополните предложения."),
+  W_("Faça corresponder as frases.","Фáса куррышпундэ́р аш фрáзыш.","Соотнесите предложения."),
+  W_("A farmácia de serviço está aberta toda a noite.","А фармáсья ды сырви́су шта абэ́рта тóда а нóйт.","Дежурная аптека открыта всю ночь."),
+  W_("O prazo termina no dia 30.","У прáзу тырми́на ну ди́а тринта.","Срок истекает 30-го числа.")],
+ words:[W_("o anúncio","у анýнсью","объявление"),W_("o formulário","у фурмулáрью","бланк, анкета"),W_("preencher","приэншэ́р","заполнять"),W_("assinar","асинáр","подписывать"),W_("o prazo","у прáзу","срок"),
+  W_("aberto","абэ́рту","открыто"),W_("fechado","фышáду","закрыто"),W_("proibido","пруиби́ду","запрещено"),W_("a senha","а сэ́нья","талон очереди"),W_("o desconto","у дышкóнту","скидка"),W_("grátis","грáтиш","бесплатно"),W_("a entrada","а энтрáда","вход; входной билет")],
+ verbs:["ter","fazer","pagar"],
+ gram:"<b>Экзамен CIPLE (уровень A2)</b> проводит CAPLE (Лиссабонский университет). Три части: <b>чтение + письмо</b> (по расписанию CAPLE — 75 минут), <b>аудирование</b> (30 минут), <b>устная часть</b> (15 минут). Для сдачи нужно не меньше <b>55%</b>.<br><b>Чтение</b>: короткие тексты из жизни — объявления, вывески, бланки, письма, рекламные листовки. Задания: выбрать вариант, «верно / неверно», соотнести.<br>Совет: сначала прочитайте <b>вопросы</b>, потом текст; ищите ключевые слова — даты, часы, цены, места.<br>Типичные формы: <b>Preencha</b> (заполните), <b>Assinale</b> (отметьте), <b>Leia</b> (прочитайте) — это повелительное наклонение в вежливой форме.",
+ vocab:"CIPLE reading: nome completo, data de nascimento, morada, código postal, estado civil (casado, solteiro, divorciado, viúvo), nacionalidade, assinatura, preencha em letra maiúscula, fechado para obras, proibido fumar, horário de funcionamento, encerra aos domingos e feriados, saldos, desconto, grátis, senha, aguarde a sua vez, farmácia de serviço, prazo, formulário, anúncio, leia, assinale, escolha, complete, verdadeiro ou falso",
+ focus:"CIPLE A2 READING practice. Give the student short authentic-style notices, signs and form fields (one at a time, 1-3 lines) in European Portuguese and ask what they mean or a simple comprehension question (when? where? how much? is it allowed?). Then move on to the next notice."},
+
+28:{title:"Урок 28. CIPLE: письмо — сообщения и письма",
+ desc:"Экзамен CIPLE, часть «Письмо»: записка другу, письмо арендодателю, в Centro de Saúde · формулы начала и конца · тренировка с проверкой — во вкладке <b>🎓 Экзамен → Письмо</b>.",
+ tab1:"1. Формулы",
+ intro:[W_("Olá Ana, tudo bem?","Олá А́на, тýду бай(н)?","Привет, Ана, как дела?"),W_("Exmos. Senhores,","Ишсылэнти́шимуш Сыньóрыш,","Уважаемые господа, (официально)"),
+  W_("Venho por este meio pedir uma informação.","Вэ́нью пур эшт мэ́ю пыди́р ума инфурмасáу(н).","Настоящим прошу предоставить информацию."),
+  W_("Gostaria de marcar uma consulta.","Гуштари́а ды маркáр ума кунсýлта.","Я хотел бы записаться на приём.",{ruF:"Я хотела бы записаться на приём."}),
+  W_("Escrevo para informar que…","Шкрэ́ву пра инфурмáр кы…","Пишу, чтобы сообщить, что…"),W_("Agradeço desde já.","Аградэ́су дэ́жд жа.","Заранее благодарю."),
+  W_("Com os melhores cumprimentos,","Кон уж мыльóрыш кумпримэ́нтуш,","С наилучшими пожеланиями, (официально)"),W_("Um abraço,","Ун абрáсу,","Обнимаю, (другу)")],
+ qnTitle:"Полезные фразы",
+ qn:[W_("Peço desculpa pelo atraso.","Пэ́су дышкýлпа пэ́лу атрáзу.","Прошу прощения за задержку."),W_("Não posso ir à consulta na segunda-feira.","Нáу(н) пóсу ир а кунсýлта на сыгýнда-фэ́йра.","Я не смогу прийти на приём в понедельник."),
+  W_("Podemos mudar para outro dia?","Пудэ́муш мудáр пра óтру ди́а?","Можем перенести на другой день?"),W_("Fico à espera da sua resposta.","Фи́ку а шпэ́ра да сýа рышпóшта.","Жду вашего ответа."),
+  W_("Estou disponível de manhã.","Штó дишпуни́вэл ды маня́(н).","Я свободен по утрам.",{ruF:"Я свободна по утрам."}),W_("Obrigado pela informação.","Обригáду пэ́ла инфурмасáу(н).","Спасибо за информацию.",{ptF:"Obrigada pela informação.",trF:"Обригáда пэ́ла инфурмасáу(н)."})],
+ phr:[W_("A torneira da cozinha está avariada.","А турнэ́йра да кузи́нья шта аварьяда.","Кран на кухне сломан."),W_("O aquecimento não funciona.","У акэсимэ́нту нáу(н) фунсьóна.","Отопление не работает."),
+  W_("Peço que mande alguém para a reparar.","Пэ́су кы мáнд алгáй(н) пра а рыпарáр.","Прошу прислать кого-нибудь починить."),W_("Escrevo para pedir uma receita.","Шкрэ́ву пра пыди́р ума рысэ́йта.","Пишу, чтобы попросить рецепт."),
+  W_("Convido-te para jantar no sábado.","Кунви́ду-ты пра жантáр ну сáбаду.","Приглашаю тебя на ужин в субботу."),W_("Vamos encontrar-nos às oito no café.","Вáмуш энкунтрáр-нуш аз óйту ну кафэ́.","Давай встретимся в восемь в кафе."),
+  W_("Não te esqueças de trazer a sobremesa.","Нáу(н) ты шкэ́саш ды тразэ́р а субрымэ́за.","Не забудь принести десерт."),W_("As férias estão a correr muito bem.","Аш фэ́рьяш штáу(н) а курэ́р мýйту бай(н).","Отпуск проходит очень хорошо.")],
+ words:[W_("a mensagem","а мэнсáжай(н)","сообщение"),W_("a carta","а кáрта","письмо"),W_("o senhorio","у сыньюри́у","арендодатель"),W_("a avaria","а авари́а","поломка"),W_("a consulta","а кунсýлта","приём у врача"),
+  W_("a resposta","а рышпóшта","ответ"),W_("convidar","кунвидáр","приглашать"),W_("agradecer","аградысэ́р","благодарить"),W_("pedir","пыди́р","просить"),W_("informar","инфурмáр","сообщать"),W_("disponível","дишпуни́вэл","свободный, доступный"),W_("o atraso","у атрáзу","задержка, опоздание")],
+ verbs:["ter","poder","querer"],
+ gram:"<b>Письмо на CIPLE</b>: обычно короткие тексты — сообщение, записка, письмо или e-mail (несколько десятков слов). Оценивают: выполнено ли задание (всё, что просили), понятность, грамматику, словарный запас.<br><b>Неофициально (другу)</b>: <i>Olá …, tudo bem?</i> … <i>Um abraço / Beijinhos,</i> + имя. Обращение на <b>tu</b>.<br><b>Официально</b>: <i>Exmos. Senhores,</i> / <i>Exmo. Senhor …,</i> → <i>Venho por este meio… / Escrevo para…</i> → <i>Agradeço desde já. Com os melhores cumprimentos,</i> + имя. Обращение на <b>o senhor / a senhora</b> или 3-е лицо (<b>pode…, mande…</b>).<br>Совет: перечитайте задание и отметьте каждый пункт, который нужно упомянуть (кому, зачем, когда, что просите).",
+ vocab:"CIPLE writing: olá, tudo bem, um abraço, beijinhos, Exmos. Senhores, venho por este meio, escrevo para informar, gostaria de, agradeço desde já, com os melhores cumprimentos, peço desculpa, não posso, podemos mudar, fico à espera da sua resposta, disponível, senhorio, avaria, torneira, aquecimento, receita, consulta, convidar, jantar, encontrar-nos, sobremesa, férias",
+ focus:"CIPLE A2 WRITING preparation through conversation: help the student plan short messages and letters (to a friend, the landlord, the health centre). Ask what they would write, correct their sentences and teach fixed formulas (Exmos. Senhores, Venho por este meio, Com os melhores cumprimentos, Um abraço)."},
+
+29:{title:"Урок 29. CIPLE: аудирование",
+ desc:"Экзамен CIPLE, часть «Аудирование»: объявления на вокзале, автоответчик, прогноз погоды, время и цены на слух · диалоги — во вкладке <b>🎓 Экзамен → Аудирование</b>.",
+ tab1:"1. Объявления",
+ intro:[W_("Atenção, senhores passageiros.","Атэнсáу(н), сыньóрыш пасажэ́йруш.","Внимание, уважаемые пассажиры."),W_("O comboio com destino a Lisboa parte da linha dois.","У кумбóйу кон дышти́ну а Лижбóа парт да ли́нья дойш.","Поезд до Лиссабона отправляется с пути номер два."),
+  W_("Próxima estação: Oriente.","Прóсима штасáу(н): Орьэ́нт.","Следующая станция — Ориенте."),W_("Está a ligar para o Centro de Saúde.","Шта а лигáр пра у Сэ́нтру ды Саýд.","Вы позвонили в Центр здоровья."),
+  W_("Prima a tecla um.","При́ма а тэ́кла ун.","Нажмите клавишу 1."),W_("Deixe a sua mensagem após o sinal.","Дэйш а сýа мэнсáжай(н) апóз у синáл.","Оставьте сообщение после сигнала."),
+  W_("A consulta foi adiada.","А кунсýлта фой адьяда.","Приём перенесли на более поздний срок."),W_("Amanhã vai chover no norte.","Амынья́(н) вай шувэ́р ну нóрт.","Завтра на севере будет дождь.")],
+ qnTitle:"Время, цены, места",
+ qn:[W_("São duas e meia.","Сáу(н) дýаз и мэ́я.","Половина третьего."),W_("Às quinze e trinta.","Аш кинз и тринта.","В 15:30."),W_("Custa doze euros e cinquenta.","Кýшта доз э́уруз и синкуэ́нта.","Стоит 12 евро 50 центов."),
+  W_("É no terceiro andar.","Э ну тырсэ́йру андáр.","Это на третьем этаже."),W_("Fica a duzentos metros.","Фи́ка а дузэ́нтуж мэ́труш.","Это в двухстах метрах."),W_("O voo está atrasado meia hora.","У вóу шта атразáду мэ́я óра.","Рейс задерживается на полчаса.")],
+ phr:[W_("Pode repetir mais devagar?","Пóд рыпыти́р майж дывагáр?","Можете повторить медленнее?"),W_("Não percebi o número.","Нáу(н) пырсыби́ у нýмыру.","Я не расслышал номер.",{ruF:"Я не расслышала номер."}),
+  W_("A que horas abre?","А кы óраз áбр?","Во сколько открывается?"),W_("Onde fica a paragem?","Óнд фи́ка а парáжай(н)?","Где остановка?"),
+  W_("Desculpe, pode falar mais alto?","Дышкýлп, пóд фалáр майз áлту?","Извините, можете говорить громче?"),W_("Quanto custa o bilhete de ida e volta?","Куáнту кýшта у бильéт ды и́да и вóлта?","Сколько стоит билет туда и обратно?")],
+ words:[W_("o comboio","у кумбóйу","поезд"),W_("a estação","а штасáу(н)","станция, вокзал"),W_("a linha","а ли́нья","путь, линия"),W_("o destino","у дышти́ну","пункт назначения"),W_("a partida","а парти́да","отправление"),
+  W_("a chegada","а шыгáда","прибытие"),W_("atrasado","атразáду","опаздывающий, задержанный"),W_("adiar","адьяр","переносить на потом"),W_("a tecla","а тэ́кла","клавиша"),W_("o tempo","у тэ́мпу","погода; время"),W_("chover","шувэ́р","идти (о дожде)"),W_("o andar","у андáр","этаж")],
+ verbs:["ir","sair","chegar"],
+ gram:"<b>Аудирование на CIPLE</b> (около 30 минут): короткие записи — объявления, разговоры, сообщения на автоответчике, прогноз погоды. Каждую запись обычно дают прослушать <b>дважды</b>.<br>Перед прослушиванием прочитайте вопросы и подумайте, что нужно услышать: <b>время, день, цену, место, номер</b>.<br>Время: <b>às quinze e trinta</b> (официально, 24 часа) = <b>às três e meia</b> (в разговоре). <b>Meia</b> — «половина» и «шесть» в номерах телефонов.<br>Европейское произношение «глотает» безударные гласные: <b>telefone</b> звучит как «тылыфóн», <b>pequeno</b> — «пыкэ́ну». Слушайте ударные слоги.",
+ vocab:"CIPLE listening: atenção senhores passageiros, comboio, destino, parte da linha, próxima estação, partida, chegada, atrasado, voo, está a ligar para, prima a tecla, deixe a sua mensagem após o sinal, consulta adiada, previsão do tempo, chover, sol, horas (às quinze e trinta, duas e meia), preços (doze euros e cinquenta), andar, metros, paragem, bilhete de ida e volta, pode repetir, mais devagar",
+ focus:"CIPLE A2 LISTENING practice through conversation: speak in natural European Portuguese at a slightly slower pace, giving short announcements or messages (train station, voicemail, weather, shop, health centre) with times, prices, days and places, then ask one comprehension question. If the student doesn't understand, repeat more slowly."},
+
+30:{title:"Урок 30. CIPLE: устная часть",
+ desc:"Экзамен CIPLE, часть «Устная часть» (около 15 минут, обычно двое кандидатов и экзаменатор): рассказ о себе, описание картинки, ролевая игра · ИИ-экзаменатор — во вкладке <b>🎓 Экзамен → Устная часть</b>.",
+ tab1:"1. О себе",
+ intro:[W_("Sou ucraniano e vivo em Portugal.","Со укрыньяну и ви́ву ай(н) Пуртугáл.","Я украинец, живу в Португалии.",{ptF:"Sou ucraniana e vivo em Portugal.",trF:"Со укрыньяна и ви́ву ай(н) Пуртугáл.",ruF:"Я украинка, живу в Португалии."}),
+  W_("Sou casado.","Со казáду.","Я женат.",{ptF:"Sou casada.",trF:"Со казáда.",ruF:"Я замужем."}),
+  W_("Moro numa vila perto do mar.","Мóру нума ви́ла пэ́рту ду мар.","Я живу в небольшом городе у моря."),
+  W_("Nos tempos livres, gosto de passear.","Нуж тэ́мпуж ли́врыш, гóшту ды пасьяр.","В свободное время я люблю гулять."),
+  W_("Estou a aprender português há um ano.","Штó а апрэндэ́р пуртугéш а ун áну.","Я учу португальский год."),
+  W_("Na fotografia vejo uma família no parque.","На футуграфи́а вэ́жу ума фами́лья ну парк.","На фотографии я вижу семью в парке."),
+  W_("À esquerda há uma árvore, à direita há um banco.","А шкэ́рда а ума áрвур, а дирэ́йта а ун бáнку.","Слева дерево, справа скамейка."),
+  W_("Acho que estão contentes.","Áшу кы штáу(н) кунтэ́нтыш.","Мне кажется, они довольны.")],
+ qnTitle:"Ролевая игра",
+ qn:[W_("Queria marcar uma consulta, se faz favor.","Кыри́а маркáр ума кунсýлта, сы фаж фавóр.","Я хотел бы записаться на приём, пожалуйста.",{ruF:"Я хотела бы записаться на приём, пожалуйста."}),
+  W_("Quanto custa o bilhete?","Куáнту кýшта у бильéт?","Сколько стоит билет?"),W_("Pode ajudar-me?","Пóд ажудáр-мы?","Можете мне помочь?"),
+  W_("Concordo consigo.","Кункóрду кунси́гу.","Я с Вами согласен.",{ruF:"Я с Вами согласна."}),W_("Não concordo, porque é caro.","Нáу(н) кункóрду, пуркы э кáру.","Не согласен, потому что это дорого.",{ruF:"Не согласна, потому что это дорого."}),
+  W_("Prefiro ir de comboio.","Прыфи́ру ир ды кумбóйу.","Я предпочитаю ехать поездом.")],
+ phr:[W_("Primeiro… depois… no fim…","Примэ́йру… дыпóйш… ну фим…","Сначала… потом… в конце…"),W_("Desculpe, pode repetir a pergunta?","Дышкýлп, пóд рыпыти́р а пыргýнта?","Извините, можете повторить вопрос?"),
+  W_("Não sei a palavra em português.","Нáу(н) сэй а палáвра ай(н) пуртугéш.","Я не знаю это слово по-португальски."),W_("Quer dizer…","Кэр дизэ́р…","То есть… (поясняю)"),
+  W_("Por exemplo…","Пур изэ́мплу…","Например…"),W_("Então, combinamos assim.","Энтáу(н), кумбинáмуз аси́м.","Итак, договорились."),
+  W_("Na minha opinião, é uma boa ideia.","На ми́нья упиньáу(н), э ума бóа идэ́я.","По-моему, это хорошая идея."),W_("Gosto de viver aqui porque as pessoas são simpáticas.","Гóшту ды вивэ́р аки́ пуркы аш пысóаш сáу(н) симпáтикаш.","Мне нравится жить здесь, потому что люди приветливые.")],
+ words:[W_("apresentar-se","апрызэнтáр-сы","представиться"),W_("a fotografia","а футуграфи́а","фотография"),W_("à esquerda","а шкэ́рда","слева"),W_("à direita","а дирэ́йта","справа"),W_("ao lado de","ау лáду ды","рядом с"),
+  W_("em frente de","ай(н) фрэнт ды","напротив"),W_("concordar","кункурдáр","соглашаться"),W_("preferir","прыфыри́р","предпочитать"),W_("combinar","кумбинáр","договариваться"),W_("contente","кунтэ́нт","довольный"),W_("passear","пасьяр","гулять"),W_("a vila","а ви́ла","небольшой город")],
+ verbs:["ser","estar","gostar"],
+ gram:"<b>Устная часть CIPLE</b> (около 15 минут): обычно два кандидата и экзаменатор.<br>1) <b>Рассказ о себе</b>: имя, откуда вы, где живёте, семья, работа или занятия, увлечения, почему учите португальский.<br>2) <b>Описание картинки или ситуации</b>: <i>Na fotografia vejo… À esquerda / à direita / ao lado… Acho que…</i><br>3) <b>Ролевая игра / разговор</b>: записаться к врачу, купить билет, договориться о встрече, выразить согласие или несогласие (<i>concordo / não concordo, porque…</i>).<br>Советы: говорите полными предложениями, связывайте их (<i>primeiro, depois, porque, mas</i>). Если не поняли — переспросите (<i>pode repetir?</i>), это нормально. Если не знаете слово — объясните другими словами (<i>quer dizer…</i>).",
+ vocab:"CIPLE speaking: apresentar-se, sou ucraniano/ucraniana, vivo em Portugal, sou casado/casada, moro numa vila, tempos livres, gosto de passear, estou a aprender português, na fotografia vejo, à esquerda, à direita, ao lado de, em frente de, acho que, queria marcar uma consulta, quanto custa, pode ajudar-me, concordo, não concordo porque, prefiro, primeiro, depois, no fim, pode repetir a pergunta, não sei a palavra, quer dizer, por exemplo, combinamos assim, na minha opinião",
+ focus:"CIPLE A2 SPEAKING practice like the oral exam: 1) ask personal questions (name, origin, where he lives, family, free time, why learning Portuguese); 2) describe an imagined photo you describe in one sentence and ask what he sees; 3) role-play (booking an appointment, buying a train ticket, arranging to meet). Speak simply, one question at a time, correct gently."}
+};
+Object.assign(L3_12,L20_30);
+
 
 /* ===================== ПОЛ УЧЕНИКА ===================== */
 let FEMALE=false;try{FEMALE=localStorage.getItem("pl_gender")==="f"}catch(e){}
@@ -1377,6 +1704,396 @@ function applyLesson(n){
  renderLessonBar();if($("t-today").classList.contains("on"))renderToday();
  setTimeout(setNavH,0);
 }
+/* ===================== ЭКЗАМЕН: ДАННЫЕ ===================== */
+const CIV_T={sim:"Символы и праздники",his:"История",pol:"Политическое устройство",dir:"Права и обязанности",cul:"Культура"};
+const Q_=(t,q,tr,ru,o,or,e)=>({t,q,tr,ru,o,or,e});
+/* правильный ответ всегда первый в исходных данных; при показе варианты перемешиваются */
+const CIV=[
+Q_("sim","De que cores é a bandeira nacional?","Ды кы кóрыз э а бандэ́йра насьюнáл?","Какого цвета национальный флаг?",["Verde e vermelha","Azul e branca","Vermelha e amarela","Verde e amarela"],["зелёный и красный","синий и белый","красный и жёлтый","зелёный и жёлтый"],"Флаг зелёно-красный: зелёный у древка (2/5), красный (3/5)."),
+Q_("sim","Como se chama o hino nacional?","Кóму сы шáма у и́ну насьюнáл?","Как называется национальный гимн?",["A Portuguesa","Grândola, Vila Morena","Hino da Carta","Lusitânia"],["«А Португеза»","«Грандола» (песня революции 1974)","«Гимн Хартии» (гимн монархии)","«Лузитания»"],"Гимн — «A Portuguesa» (Конституция, ст. 11). «Grândola» — сигнал революции 1974 года, не гимн."),
+Q_("sim","Quem compôs a música do hino nacional?","Кай(н) кумпóж а мýзика ду и́ну насьюнáл?","Кто написал музыку гимна?",["Alfredo Keil","Luís de Camões","Fernando Pessoa","Amália Rodrigues"],["Алфреду Кейл","Луиш де Камоэнс","Фернанду Пессоа","Амалия Родригеш"],"Музыка — Алфреду Кейл, слова — Энрике Лопеш де Мендоса."),
+Q_("sim","Quem escreveu a letra do hino?","Кай(н) шкрывэ́у а лэ́тра ду и́ну?","Кто написал слова гимна?",["Henrique Lopes de Mendonça","José Saramago","Alfredo Keil","Marquês de Pombal"],["Энрике Лопеш де Мендоса","Жозе Сарамагу","Алфреду Кейл","маркиз Помбал"],"Слова — Энрике Лопеш де Мендоса."),
+Q_("sim","O hino nasceu como reação a que acontecimento?","У и́ну нашсэ́у кóму рыасáу(н) а кы акунтысимэ́нту?","В ответ на какое событие появился гимн?",["Ao Ultimato inglês de 1890","Ao terramoto de 1755","À revolução de 1974","À entrada na CEE"],["британский ультиматум 1890 г.","землетрясение 1755 г.","революция 1974 г.","вступление в ЕЭС"],"Гимн написан в 1890 году после британского ультиматума."),
+Q_("sim","Em que ano a bandeira e o hino se tornaram oficiais?","Ай(н) кы áну а бандэ́йра и у и́ну сы турнáрау(н) уфисьяйш?","В каком году флаг и гимн стали официальными?",["1911","1143","1974","1986"],["1911","1143","1974","1986"],"После провозглашения Республики (1910) Учредительное собрание утвердило их в 1911 году."),
+Q_("sim","O que está no centro da bandeira?","У кы шта ну сэ́нтру да бандэ́йра?","Что в центре флага?",["A esfera armilar e o escudo","Uma estrela","Uma coroa","Uma caravela"],["армиллярная сфера и щит","звезда","корона","каравелла"],"В центре — армиллярная сфера (символ морских открытий) и щит."),
+Q_("sim","Quantos castelos tem o escudo da bandeira?","Куáнтуш каштэ́луш тай(н) у шкýду да бандэ́йра?","Сколько замков на щите флага?",["Sete","Cinco","Três","Dez"],["семь","пять","три","десять"],"7 замков; ещё на щите 5 синих щитков (quinas)."),
+Q_("sim","Qual é a língua oficial de Portugal?","Куал э а ли́нгуа уфисьáл ды Пуртугáл?","Какой официальный язык Португалии?",["O português","O espanhol","O inglês","O galego"],["португальский","испанский","английский","галисийский"],"Конституция, ст. 11: официальный язык — португальский."),
+Q_("sim","Qual é o Dia de Portugal?","Куал э у Ди́а ды Пуртугáл?","Какой день — День Португалии?",["10 de Junho","25 de Abril","5 de Outubro","1 de Dezembro"],["10 июня","25 апреля","5 октября","1 декабря"],"10 июня — День Португалии, Камоэнса и португальских общин."),
+Q_("sim","O que se celebra a 5 de Outubro?","У кы сы сылэ́бра а си́нку ды Отóбру?","Что празднуют 5 октября?",["A Implantação da República","A Revolução dos Cravos","A Restauração da Independência","O Dia do Trabalhador"],["провозглашение Республики","Революцию гвоздик","восстановление независимости","День трудящихся"],"5 октября 1910 года провозглашена Республика."),
+Q_("sim","O que se celebra a 1 de Dezembro?","У кы сы сылэ́бра а примэ́йру ды Дызэ́мбру?","Что празднуют 1 декабря?",["A Restauração da Independência","A Implantação da República","O Dia de Portugal","O Natal"],["восстановление независимости","провозглашение Республики","День Португалии","Рождество"],"1 декабря 1640 года Португалия вернула независимость."),
+Q_("sim","Como se chama o feriado de 25 de Abril?","Кóму сы шáма у фырьáду ды винт и си́нку ды Абри́л?","Как называется праздник 25 апреля?",["Dia da Liberdade","Dia de Portugal","Dia da República","Dia do Trabalhador"],["День свободы","День Португалии","День Республики","День трудящихся"],"25 апреля — День свободы."),
+Q_("sim","Qual destes dias NÃO é feriado nacional obrigatório?","Куал дэ́штыж ди́аш нáу(н) э фырьáду насьюнáл убригатóрью?","Какой из этих дней НЕ обязательный государственный праздник?",["24 de Junho","1 de Maio","15 de Agosto","8 de Dezembro"],["24 июня","1 мая","15 августа","8 декабря"],"24 июня (Святой Иоанн) — муниципальный праздник Порту и других городов, а не общегосударственный."),
+Q_("sim","Que lei fundamental define os símbolos nacionais?","Кы лэй фундамэнтáл дыфи́н уж си́мбулуж насьюнáйш?","Какой основной закон определяет национальные символы?",["A Constituição","O Código do Trabalho","O Código Civil","A Lei da Nacionalidade"],["Конституция","Трудовой кодекс","Гражданский кодекс","Закон о гражданстве"],"Статья 11 Конституции."),
+
+Q_("his","Quem foi o primeiro rei de Portugal?","Кай(н) фой у примэ́йру рэй ды Пуртугáл?","Кто был первым королём Португалии?",["D. Afonso Henriques","D. João I","D. Sebastião","D. Carlos"],["Афонсу Энрикеш","Жуан I","Себаштиан","Карлуш"],"Афонсу Энрикеш — первый король; Саморский договор 1143 года."),
+Q_("his","Em que ano foi assinado o Tratado de Zamora?","Ай(н) кы áну фой асинáду у Тратáду ды Замóра?","В каком году подписан Саморский договор?",["1143","1385","1640","1910"],["1143","1385","1640","1910"],"1143 — Кастилия-Леон признаёт Португалию."),
+Q_("his","Que cidade é chamada o berço de Portugal?","Кы сидáд э шамáда у бэ́рсу ды Пуртугáл?","Какой город называют колыбелью Португалии?",["Guimarães","Lisboa","Porto","Coimbra"],["Гимарайнш","Лиссабон","Порту","Коимбра"],"Гимарайнш — «колыбель нации»."),
+Q_("his","Em que batalha Portugal venceu Castela em 1385?","Ай(н) кы батáлья Пуртугáл вэнсэ́у Каштэ́ла ай(н) мил трызэ́нтуш и óйтэ́нта и си́нку?","В какой битве Португалия победила Кастилию в 1385 году?",["Aljubarrota","Alcácer Quibir","São Mamede","Ourique"],["Альжубаррота","Алкасер-Кибир","Сан-Мамеде","Оурике"],"14 августа 1385 — Альжубаррота; король Жуан I."),
+Q_("his","Quem chegou à Índia por mar em 1498?","Кай(н) шыгó а И́ндья пур мар ай(н) мил куатрусэ́нтуш и нувэ́нта и óйту?","Кто добрался до Индии морем в 1498 году?",["Vasco da Gama","Pedro Álvares Cabral","Bartolomeu Dias","Fernão de Magalhães"],["Васко да Гама","Педру Алвареш Кабрал","Бартоломеу Диаш","Фернан де Магальяйнш"],"Васко да Гама, 1498."),
+Q_("his","Quem chegou ao Brasil em 1500?","Кай(н) шыгó ау Брази́л ай(н) мил и кинье́нтуш?","Кто достиг Бразилии в 1500 году?",["Pedro Álvares Cabral","Vasco da Gama","Infante D. Henrique","Bartolomeu Dias"],["Педру Алвареш Кабрал","Васко да Гама","Инфант Энрике","Бартоломеу Диаш"],"Педру Алвареш Кабрал, 1500."),
+Q_("his","Entre 1580 e 1640, Portugal…","Энтр мил кинье́нтуш и óйтэ́нта и мил сэйсэ́нтуш и курэ́нта, Пуртугáл…","С 1580 по 1640 год Португалия…",["teve reis espanhóis","era uma república","era uma colónia inglesa","tinha uma ditadura"],["имела испанских королей","была республикой","была английской колонией","была диктатурой"],"Иберийская уния: короли Испании правили и Португалией."),
+Q_("his","O que aconteceu a 1 de dezembro de 1640?","У кы акунтысэ́у а примэ́йру ды дызэ́мбру ды мил сэйсэ́нтуш и курэ́нта?","Что произошло 1 декабря 1640 года?",["A Restauração da Independência","O terramoto de Lisboa","A Implantação da República","A Revolução dos Cravos"],["восстановление независимости","Лиссабонское землетрясение","провозглашение Республики","Революция гвоздик"],"Реставрация: королём стал Жуан IV, династия Браганса."),
+Q_("his","Que cidade foi destruída por um terramoto em 1755?","Кы сидáд фой дыштруи́да пур ун тырамóту ай(н) мил сэтысэ́нтуш и синкуэ́нта и си́нку?","Какой город разрушило землетрясение 1755 года?",["Lisboa","Porto","Faro","Coimbra"],["Лиссабон","Порту","Фару","Коимбра"],"1 ноября 1755 — Лиссабонское землетрясение."),
+Q_("his","Quem reconstruiu Lisboa depois do terramoto?","Кай(н) рыкунштруиу Лижбóа дыпóйж ду тырамóту?","Кто восстановил Лиссабон после землетрясения?",["O Marquês de Pombal","D. Afonso Henriques","Salazar","Vasco da Gama"],["маркиз Помбал","Афонсу Энрикеш","Салазар","Васко да Гама"],"Маркиз Помбал — восстановление Байши."),
+Q_("his","Em que ano o Brasil se tornou independente?","Ай(н) кы áну у Брази́л сы турнó индыпэндэ́нт?","В каком году Бразилия стала независимой?",["1822","1500","1910","1975"],["1822","1500","1910","1975"],"7 сентября 1822 года."),
+Q_("his","Quando foi implantada a República?","Куáнду фой имплантáда а Рыпýблика?","Когда провозгласили Республику?",["5 de outubro de 1910","25 de abril de 1974","1 de dezembro de 1640","2 de abril de 1976"],["5 октября 1910","25 апреля 1974","1 декабря 1640","2 апреля 1976"],"5 октября 1910 года."),
+Q_("his","Como se chamava o regime de Salazar?","Кóму сы шамáва у рыжи́м ды Салазáр?","Как назывался режим Салазара?",["Estado Novo","Primeira República","Monarquia Constitucional","União Ibérica"],["Новое государство","Первая республика","конституционная монархия","Иберийская уния"],"Estado Novo (1933–1974) — диктатура."),
+Q_("his","Quando aconteceu a Revolução dos Cravos?","Куáнду акунтысэ́у а Рывулусáу(н) душ Крáвуш?","Когда произошла Революция гвоздик?",["25 de abril de 1974","5 de outubro de 1910","1 de maio de 1974","25 de abril de 1976"],["25 апреля 1974","5 октября 1910","1 мая 1974","25 апреля 1976"],"25 апреля 1974 года."),
+Q_("his","Quem fez a revolução de 25 de Abril?","Кай(н) фэш а рывулусáу(н) ды винт и си́нку ды Абри́л?","Кто совершил революцию 25 апреля?",["O Movimento das Forças Armadas","O rei","A Igreja","A União Europeia"],["Движение вооружённых сил (MFA)","король","Церковь","Европейский союз"],"Движение вооружённых сил — MFA."),
+Q_("his","Quando foi aprovada a Constituição atual?","Куáнду фой апрувáда а Кунштитуисáу(н) атуáл?","Когда принята действующая Конституция?",["2 de abril de 1976","25 de abril de 1974","5 de outubro de 1910","1 de janeiro de 1986"],["2 апреля 1976","25 апреля 1974","5 октября 1910","1 января 1986"],"Принята 2 апреля 1976, вступила в силу 25 апреля 1976."),
+Q_("his","Em que ano entrou Portugal na CEE?","Ай(н) кы áну энтрó Пуртугáл на Сэ-э-э?","В каком году Португалия вступила в ЕЭС?",["1986","1974","1999","2002"],["1986","1974","1999","2002"],"1 января 1986 года."),
+Q_("his","Desde quando Portugal é membro da NATO?","Дэ́жд куáнду Пуртугáл э мэ́мбру да НАТО?","С какого года Португалия в НАТО?",["Desde 1949, como fundador","Desde 1974","Desde 1986","Desde 2002"],["с 1949, как страна-основатель","с 1974","с 1986","с 2002"],"Португалия — одна из стран-основателей НАТО (1949)."),
+Q_("his","Que território passou para a China em 1999?","Кы тыритóрью пасó пра а Ши́на ай(н) мил нувысэ́нтуш и нувэ́нта и нóв?","Какая территория перешла к Китаю в 1999 году?",["Macau","Goa","Timor","Angola"],["Макао","Гоа","Тимор","Ангола"],"Макао — 20 декабря 1999 года."),
+Q_("his","Que tratado de 1494 dividiu o mundo entre Portugal e Espanha?","Кы тратáду ды мил куатрусэ́нтуш и нувэ́нта и куáтру дивидиу у мýнду энтр Пуртугáл и Шпáнья?","Какой договор 1494 года разделил мир между Португалией и Испанией?",["Tordesilhas","Zamora","Windsor","Alcanizes"],["Тордесильясский","Саморский","Виндзорский","Альканьисес"],"Тордесильясский договор, 1494."),
+
+Q_("pol","Quantos são os órgãos de soberania?","Куáнтуш сáу(н) уз óргаунж ды субырани́а?","Сколько органов суверенитета?",["Quatro","Dois","Três","Cinco"],["четыре","два","три","пять"],"Ст. 110: Президент, Ассамблея, правительство, суды."),
+Q_("pol","Qual destes NÃO é um órgão de soberania?","Куал дэ́штыш нáу(н) э ун óргау(н) ды субырани́а?","Что из этого НЕ орган суверенитета?",["A câmara municipal","O Governo","Os Tribunais","A Assembleia da República"],["муниципальная палата","правительство","суды","Ассамблея Республики"],"Муниципалитет — орган местного самоуправления."),
+Q_("pol","Por quantos anos é eleito o Presidente da República?","Пур куáнтуз áнуз э илэ́йту у Прызидэ́нт да Рыпýблика?","На сколько лет избирается Президент?",["Cinco","Quatro","Seis","Sete"],["пять","четыре","шесть","семь"],"Ст. 128: 5 лет."),
+Q_("pol","Qual é a idade mínima para ser Presidente?","Куал э а идáд ми́нима пра сэр Прызидэ́нт?","Какой минимальный возраст Президента?",["Mais de 35 anos","18 anos","25 anos","Mais de 50 anos"],["старше 35 лет","18 лет","25 лет","старше 50 лет"],"Ст. 122: португалец по происхождению старше 35 лет."),
+Q_("pol","Como é eleito o Presidente da República?","Кóму э илэ́йту у Прызидэ́нт да Рыпýблика?","Как избирают Президента?",["Por sufrágio universal e direto","Pela Assembleia da República","Pelo Governo","Pelos juízes"],["всеобщим прямым голосованием","Ассамблеей Республики","правительством","судьями"],"Ст. 121: прямые всеобщие тайные выборы."),
+Q_("pol","Quem é o Comandante Supremo das Forças Armadas?","Кай(н) э у Кумандáнт Супрэ́му даш Фóрсаз Армáдаш?","Кто Верховный главнокомандующий?",["O Presidente da República","O Primeiro-Ministro","O Ministro da Defesa","O Presidente da Assembleia"],["Президент Республики","премьер-министр","министр обороны","председатель Ассамблеи"],"Ст. 120."),
+Q_("pol","Onde trabalha o Presidente da República?","Óнд трабáлья у Прызидэ́нт да Рыпýблика?","Где работает Президент?",["No Palácio de Belém","No Palácio de São Bento","Na Torre de Belém","No Porto"],["во дворце Белен","во дворце Сан-Бенту","в башне Белен","в Порту"],"Дворец Белен — резиденция Президента; Сан-Бенту — парламент."),
+Q_("pol","Quantos deputados tem a Assembleia da República?","Куáнтуж дыпутáдуш тай(н) а Асэмблэ́я да Рыпýблика?","Сколько депутатов в Ассамблее?",["230","100","308","500"],["230","100","308","500"],"По избирательному закону 230 (Конституция допускает 180–230)."),
+Q_("pol","Por quantos anos são eleitos os deputados?","Пур куáнтуз áнуш сáу(н) илэ́йтуж уж дыпутáдуш?","На сколько лет избирают депутатов?",["Quatro","Cinco","Dois","Seis"],["четыре","пять","два","шесть"],"Легислатура — 4 года (ст. 171)."),
+Q_("pol","Quem nomeia o Primeiro-Ministro?","Кай(н) нумэ́я у Примэ́йру-Мини́штру?","Кто назначает премьер-министра?",["O Presidente da República","A Assembleia da República","Os cidadãos diretamente","O Tribunal Constitucional"],["Президент","Ассамблея","граждане напрямую","Конституционный суд"],"Ст. 187: Президент — с учётом результатов выборов."),
+Q_("pol","Quem conduz a política geral do país?","Кай(н) кундýж а пули́тика жырáл ду паи́ш?","Кто ведёт общую политику страны?",["O Governo","Os Tribunais","As câmaras municipais","As freguesias"],["правительство","суды","муниципалитеты","приходы"],"Ст. 182."),
+Q_("pol","Quais são as regiões autónomas?","Куайш сáу(н) аж рыжьóйнз аутóнумаш?","Какие регионы автономны?",["Açores e Madeira","Algarve e Alentejo","Minho e Douro","Lisboa e Porto"],["Азоры и Мадейра","Алгарве и Алентежу","Миньу и Дору","Лиссабон и Порту"],"Ст. 225."),
+Q_("pol","Quantos juízes tem o Tribunal Constitucional?","Куáнтуж жуи́зыш тай(н) у Трибунáл Кунштитусьюнáл?","Сколько судей в Конституционном суде?",["13","5","9","230"],["13","5","9","230"],"Ст. 222: 13 судей."),
+Q_("pol","Quais são as autarquias locais no continente?","Куайш сáу(н) аз аутарки́аш лукáйш ну кунтинэ́нт?","Какие органы местного самоуправления на материке?",["Freguesias e municípios","Estados e condados","Cantões","Províncias e colónias"],["приходы и муниципалитеты","штаты и графства","кантоны","провинции и колонии"],"Ст. 236 (а также административные регионы, которые пока не созданы)."),
+Q_("pol","Portugal é um Estado…","Пуртугáл э ун Штáду…","Португалия — государство…",["unitário","federal","monárquico","confederado"],["унитарное","федеративное","монархическое","конфедеративное"],"Ст. 6: унитарное государство с автономными островными регионами."),
+Q_("pol","Qual é a capital de Portugal?","Куал э а капитáл ды Пуртугáл?","Какая столица Португалии?",["Lisboa","Porto","Coimbra","Braga"],["Лиссабон","Порту","Коимбра","Брага"],"Лиссабон."),
+
+Q_("dir","Todos os cidadãos são…","Тóдуз уж сидадáуш сáу(н)…","Все граждане…",["iguais perante a lei","iguais só se forem ricos","diferentes conforme a religião","iguais só depois dos 21 anos"],["равны перед законом","равны, только если богаты","различаются по религии","равны только после 21 года"],"Ст. 13."),
+Q_("dir","Existe pena de morte em Portugal?","Изи́шт пэ́на ды мóрт ай(н) Пуртугáл?","Есть ли в Португалии смертная казнь?",["Não, em caso algum","Sim, para crimes graves","Só em tempo de guerra","Só para estrangeiros"],["нет, ни в каком случае","да, за тяжкие преступления","только в военное время","только для иностранцев"],"Ст. 24: «Em caso algum haverá pena de morte»."),
+Q_("dir","Existe prisão perpétua em Portugal?","Изи́шт призáу(н) пырпэ́туа ай(н) Пуртугáл?","Есть ли пожизненное заключение?",["Não","Sim","Só para crimes de guerra","Só para terrorismo"],["нет","да","только за военные преступления","только за терроризм"],"Ст. 30."),
+Q_("dir","Com que idade se pode votar?","Кон кы идáд сы пóд вутáр?","С какого возраста можно голосовать?",["18 anos","16 anos","21 anos","25 anos"],["18","16","21","25"],"Ст. 49."),
+Q_("dir","Segundo a Constituição, votar é…","Сыгýнду а Кунштитуисáу(н), вутáр э…","По Конституции голосование — это…",["um direito e um dever cívico","proibido aos idosos","só para homens","obrigatório com multa"],["право и гражданский долг","запрещено пожилым","только для мужчин","обязательно, со штрафом"],"Ст. 49: гражданский долг, но штрафа за неучастие нет."),
+Q_("dir","A liberdade de religião é…","А либырдáд ды рылижьáу(н) э…","Свобода религии…",["inviolável","proibida","só para católicos","decidida pelo Governo"],["неприкосновенна","запрещена","только для католиков","решается правительством"],"Ст. 41."),
+Q_("dir","Os cidadãos podem manifestar-se…","Уж сидадáуш пóдай(н) манифыштáр-сы…","Граждане могут проводить демонстрации…",["pacificamente e sem armas","só com armas","só no dia 25 de Abril","nunca"],["мирно и без оружия","только с оружием","только 25 апреля","никогда"],"Ст. 45."),
+Q_("dir","Como se chama o serviço público de saúde?","Кóму сы шáма у сырви́су пýблику ды саýд?","Как называется государственная служба здравоохранения?",["Serviço Nacional de Saúde (SNS)","Segurança Social","Cruz Vermelha","Proteção Civil"],["Национальная служба здоровья (SNS)","Социальное страхование","Красный Крест","Гражданская защита"],"Ст. 64: SNS — всеобщая национальная служба здоровья."),
+Q_("dir","Os estrangeiros que vivem em Portugal…","Уз штранжэ́йруш кы ви́вай(н) ай(н) Пуртугáл…","Иностранцы, живущие в Португалии…",["têm, em geral, os mesmos direitos e deveres","não têm direitos","não podem trabalhar","não pagam impostos"],["в целом имеют те же права и обязанности","не имеют прав","не могут работать","не платят налоги"],"Ст. 15 (с исключениями, например часть политических прав)."),
+Q_("dir","Defender a Pátria é…","Дыфэндэ́р а Пáтрья э…","Защищать Родину — это…",["um direito e um dever de todos os portugueses","só um dever dos militares","proibido","só para homens"],["право и обязанность всех португальцев","обязанность только военных","запрещено","только для мужчин"],"Ст. 276."),
+Q_("dir","Os impostos…","Уз импóштуш…","Налоги…",["são criados por lei","são escolhidos por cada cidadão","são pagos só pelos estrangeiros","não existem"],["устанавливаются законом","выбирает каждый гражданин","платят только иностранцы","не существуют"],"Ст. 103."),
+Q_("dir","Até que idade a escolaridade é obrigatória?","Атэ́ кы идáд а шкуларидáд э убригатóрья?","До какого возраста обязательно школьное образование?",["Até aos 18 anos","Até aos 12 anos","Até aos 16 anos","Até aos 21 anos"],["до 18 лет","до 12 лет","до 16 лет","до 21 года"],"По закону об обязательном образовании — до 18 лет."),
+Q_("dir","Qual é o número europeu de emergência?","Куал э у нýмыру эурупэ́у ды имыржэ́нсья?","Какой европейский номер экстренной помощи?",["112","911","115","100"],["112","911","115","100"],"112 — по всей Европе."),
+Q_("dir","A liberdade de expressão permite…","А либырдáд ды шпрысáу(н) пырми́т…","Свобода слова позволяет…",["exprimir e divulgar livremente o pensamento","insultar e ameaçar as pessoas","só elogiar o Governo","nada"],["свободно выражать и распространять мысли","оскорблять и угрожать людям","только хвалить правительство","ничего"],"Ст. 37; оскорбления и угрозы наказуемы по закону."),
+
+Q_("cul","Quem escreveu Os Lusíadas?","Кай(н) шкрывэ́у Уж Лузи́адаш?","Кто написал «Лузиады»?",["Luís de Camões","Fernando Pessoa","José Saramago","Eça de Queirós"],["Луиш де Камоэнс","Фернанду Пессоа","Жозе Сарамагу","Эса де Кейрош"],"Камоэнс, 1572."),
+Q_("cul","Que escritor português recebeu o Prémio Nobel da Literatura?","Кы шкритóр пуртугéш рысыбэ́у у Прэ́мью Нóбэл да Литыратýра?","Какой португальский писатель получил Нобелевскую премию по литературе?",["José Saramago","Luís de Camões","Fernando Pessoa","Eça de Queirós"],["Жозе Сарамагу","Луиш де Камоэнс","Фернанду Пессоа","Эса де Кейрош"],"Сарамагу, 1998."),
+Q_("cul","Em que ano Saramago recebeu o Prémio Nobel?","Ай(н) кы áну Сарамáгу рысыбэ́у у Прэ́мью Нóбэл?","В каком году Сарамагу получил Нобелевскую премию?",["1998","1974","2002","1986"],["1998","1974","2002","1986"],"1998."),
+Q_("cul","Que música portuguesa é Património Imaterial da Humanidade?","Кы мýзика пуртугэ́за э Патримóнью Иматырьял да Уманидáд?","Какая португальская музыка — нематериальное наследие человечества?",["O fado","O tango","O flamenco","O samba"],["фаду","танго","фламенко","самба"],"Фаду (ЮНЕСКО, 2011); также канте алентежану (2014)."),
+Q_("cul","Quem foi chamada a rainha do fado?","Кай(н) фой шамáда а раи́нья ду фáду?","Кого называли королевой фаду?",["Amália Rodrigues","D. Maria II","Rainha Santa Isabel","Florbela Espanca"],["Амалия Родригеш","королева Мария II","Святая королева Изабел","Флорбела Эшпанка (поэтесса)"],"Амалия Родригеш."),
+Q_("cul","O que são os azulejos?","У кы сáу(н) уз азулэ́жуш?","Что такое азулежу?",["Ladrilhos de cerâmica pintados","Doces de ovos","Barcos de pesca","Danças populares"],["расписные керамические плитки","сладости из яиц","рыбацкие лодки","народные танцы"],"Азулежу — расписная плитка."),
+Q_("cul","Onde fica o Mosteiro dos Jerónimos?","Óнд фи́ка у Муштэ́йру душ Жырóнимуш?","Где находится монастырь Жеронимуш?",["Em Lisboa","No Porto","Em Évora","Em Faro"],["в Лиссабоне","в Порту","в Эворе","в Фару"],"В Лиссабоне (район Белен), наследие ЮНЕСКО."),
+Q_("cul","Qual é o prato tradicional da noite de Natal?","Куал э у прáту традисьюнáл да нóйт ды Натáл?","Какое традиционное блюдо рождественского вечера?",["Bacalhau","Sardinhas","Francesinha","Cozido"],["треска (бакальяу)","сардины","франсезинья","косиду"],"Бакальяу (треска) — главное блюдо Сочельника (Consoada)."),
+Q_("cul","Em que mês são os Santos Populares?","Ай(н) кы меш сáу(н) уш Сáнтуш Пупуларыш?","В каком месяце Народные святые?",["Junho","Dezembro","Abril","Outubro"],["июнь","декабрь","апрель","октябрь"],"Июнь: Святой Антоний (13), Святой Иоанн (24), Святой Пётр (29)."),
+Q_("cul","Qual é o santo popular de Lisboa?","Куал э у сáнту пупулáр ды Лижбóа?","Какой народный святой Лиссабона?",["Santo António","São João","São Martinho","São Bento"],["Святой Антоний","Святой Иоанн","Святой Мартин","Святой Бенедикт"],"Святой Антоний — 13 июня."),
+Q_("cul","Que cidade é famosa pela festa de São João?","Кы сидáд э фамóза пэ́ла фэ́шта ды Сáу(н) Жуáу(н)?","Какой город знаменит праздником Святого Иоанна?",["Porto","Lisboa","Faro","Funchal"],["Порту","Лиссабон","Фару","Фуншал"],"Порту (а также Брага) — ночь с 23 на 24 июня."),
+Q_("cul","Fernando Pessoa é conhecido pelos seus…","Фырнáнду Пысóа э куньысиду пэ́луш сэ́уш…","Фернанду Пессоа известен своими…",["heterónimos","quadros","filmes","fados"],["гетеронимами (вымышленными авторами)","картинами","фильмами","фаду"],"Алберту Каэйру, Рикарду Рейш, Алвару де Кампуш."),
+Q_("cul","Onde se produz o vinho do Porto?","Óнд сы прудýж у ви́нью ду Пóрту?","Где производят портвейн?",["No vale do Douro","No Algarve","Nos Açores","No Alentejo"],["в долине Дору","в Алгарве","на Азорах","в Алентежу"],"Долина Дору — наследие ЮНЕСКО."),
+Q_("cul","Que universidade é uma das mais antigas da Europa?","Кы унивырсидáд э ума даж майз антигаж да Эурóпа?","Какой университет — один из старейших в Европе?",["Coimbra","Aveiro","Minho","Algarve"],["Коимбрский","Авейру","Миньу","Алгарве"],"Основан в 1290 году."),
+Q_("cul","O que é a CPLP?","У кы э а Сэ-пэ-эл-пэ?","Что такое CPLP?",["A Comunidade dos Países de Língua Portuguesa","Um partido político","Um clube de futebol","Um banco"],["Содружество португалоязычных стран","политическая партия","футбольный клуб","банк"],"9 стран: Ангола, Бразилия, Кабо-Верде, Гвинея-Бисау, Экваториальная Гвинея, Мозамбик, Португалия, Сан-Томе и Принсипи, Восточный Тимор."),
+Q_("cul","Que doce português é famoso em todo o mundo?","Кы дос пуртугéж э фамóзу ай(н) тóду у мýнду?","Какой португальский десерт знаменит на весь мир?",["O pastel de nata","O tiramisu","O croissant","O churro"],["паштел де ната","тирамису","круассан","чуррос"],"Паштел де ната (в Белене — «паштейш де Белен»).")
+];
+
+/* ЧТЕНИЕ (учебные тексты, имена и цены условные) */
+const RX=(title,pt,ru,qs)=>({title,pt,ru,qs});
+const RQ=(q,ru,o,or)=>({q,ru,o,or});
+const READ=[
+RX("Aluga-se apartamento","ALUGA-SE APARTAMENTO T2\nRua das Flores, 15, 2.º andar.\nDois quartos, sala, cozinha equipada e uma casa de banho. Varanda com vista para o rio.\nRenda: 750 euros por mês. Água e luz não incluídas.\nPerto da estação de comboios e do supermercado.\nNão se aceitam animais.\nVisitas aos sábados, das 10h às 13h.\nContacto: Sr. Mendes, por telefone ou email.",
+ "СДАЁТСЯ КВАРТИРА T2 (две спальни)\nУлица Флореш, 15, 3-й этаж (2.º andar).\nДве спальни, гостиная, оборудованная кухня и одна ванная. Балкон с видом на реку.\nАренда: 750 евро в месяц. Вода и свет не включены.\nРядом вокзал и супермаркет.\nС животными нельзя.\nПросмотры по субботам с 10 до 13.\nКонтакт: г-н Мендеш, по телефону или e-mail.",
+ [RQ("Quantos quartos tem o apartamento?","Сколько спален в квартире?",["Dois","Um","Três"],["две","одна","три"]),
+  RQ("A renda inclui a água e a luz?","Входят ли вода и свет в аренду?",["Não","Sim","Só a água"],["нет","да","только вода"]),
+  RQ("Quando se pode visitar o apartamento?","Когда можно посмотреть квартиру?",["Aos sábados de manhã","Todos os dias","Aos domingos à tarde"],["по субботам утром","каждый день","по воскресеньям днём"]),
+  RQ("Pode-se ter um cão no apartamento?","Можно ли держать собаку?",["Não","Sim","Só um cão pequeno"],["нет","да","только маленькую"]),
+  RQ("O apartamento fica perto de…","Квартира находится рядом с…",["uma estação de comboios","uma escola","um hospital"],["вокзалом","школой","больницей"])]),
+RX("Convite para jantar","Olá Pedro,\nTudo bem? No próximo sábado, dia 14, faço anos e vou fazer um jantar em minha casa. Começa às oito da noite. Vêm também a Rita e o João.\nPodes trazer uma sobremesa? Eu faço o bacalhau com natas.\nA minha nova morada é Rua do Sol, 23. Se vieres de autocarro, sai na paragem do mercado.\nResponde até quinta-feira, por favor.\nBeijinhos,\nSofia",
+ "Привет, Педру!\nКак дела? В следующую субботу, 14-го, у меня день рождения, и я устраиваю ужин у себя дома. Начало в восемь вечера. Придут также Рита и Жуан.\nМожешь принести десерт? Я готовлю треску со сливками.\nМой новый адрес: улица Сол, 23. Если поедешь на автобусе, выходи на остановке у рынка.\nОтветь до четверга, пожалуйста.\nЦелую,\nСофия",
+ [RQ("Porque é que a Sofia faz um jantar?","Почему София устраивает ужин?",["É o aniversário dela","Mudou de casa","Vai casar"],["у неё день рождения","она переехала","она выходит замуж"]),
+  RQ("A que horas começa o jantar?","Во сколько начинается ужин?",["Às 20h","Às 18h","Às 22h"],["в 20:00","в 18:00","в 22:00"]),
+  RQ("O que deve o Pedro levar?","Что должен принести Педру?",["Uma sobremesa","Bacalhau","Bebidas"],["десерт","треску","напитки"]),
+  RQ("Até quando deve o Pedro responder?","До какого дня Педру должен ответить?",["Até quinta-feira","Até sábado","Até ao dia 14"],["до четверга","до субботы","до 14-го"]),
+  RQ("Onde deve sair do autocarro?","Где выходить из автобуса?",["Na paragem do mercado","Na estação","Em frente à casa"],["на остановке у рынка","у вокзала","напротив дома"])]),
+RX("Aviso do Centro de Saúde","CENTRO DE SAÚDE — INFORMAÇÃO AOS UTENTES\nHorário: de segunda a sexta-feira, das 8h00 às 20h00. Ao sábado, das 9h00 às 13h00, só para situações urgentes.\nPara marcar consulta: telefone para o Centro de Saúde, use o SNS 24 ou venha à receção.\nTraga sempre o seu documento de identificação e o número de utente.\nRenovação de receitas: peça com cinco dias úteis de antecedência.\nVacina da gripe: a partir de outubro, sem marcação, às terças e quintas de manhã.",
+ "ЦЕНТР ЗДОРОВЬЯ — ИНФОРМАЦИЯ ДЛЯ ПАЦИЕНТОВ\nЧасы работы: с понедельника по пятницу с 8:00 до 20:00. В субботу с 9:00 до 13:00 — только срочные случаи.\nЗапись на приём: позвоните в Центр здоровья, используйте SNS 24 или приходите в регистратуру.\nВсегда приносите документ, удостоверяющий личность, и номер пациента (número de utente).\nПродление рецептов: просите за пять рабочих дней.\nПрививка от гриппа: с октября, без записи, по вторникам и четвергам утром.",
+ [RQ("O Centro de Saúde está aberto ao domingo?","Открыт ли Центр здоровья в воскресенье?",["Não","Sim, de manhã","Só para vacinas"],["нет","да, утром","только для прививок"]),
+  RQ("Ao sábado, o Centro de Saúde…","В субботу Центр здоровья…",["só atende casos urgentes","está fechado todo o dia","faz só vacinas"],["принимает только срочные случаи","закрыт весь день","делает только прививки"]),
+  RQ("O que é preciso levar?","Что нужно принести?",["Um documento de identificação e o número de utente","Só dinheiro","Uma fotografia"],["документ и номер пациента","только деньги","фотографию"]),
+  RQ("Quando deve pedir a renovação de uma receita?","Когда нужно просить продление рецепта?",["Cinco dias úteis antes","No mesmo dia","Um mês antes"],["за пять рабочих дней","в тот же день","за месяц"]),
+  RQ("Para a vacina da gripe é preciso marcar?","Нужна ли запись на прививку от гриппа?",["Não","Sim","Só pela internet"],["нет","да","только через интернет"])]),
+RX("Museu municipal","MUSEU MUNICIPAL\nAberto de terça-feira a domingo, das 10h00 às 18h00. Encerra à segunda-feira e nos dias 1 de janeiro, 1 de maio e 25 de dezembro.\nBilhete normal: 8 euros. Maiores de 65 anos e estudantes: 4 euros. Crianças até 12 anos: grátis.\nNo primeiro domingo de cada mês, a entrada é gratuita para residentes em Portugal.\nVisitas guiadas em português e inglês: marcação por email.\nÉ proibido tirar fotografias com flash.",
+ "МУНИЦИПАЛЬНЫЙ МУЗЕЙ\nОткрыт со вторника по воскресенье с 10:00 до 18:00. Закрыт по понедельникам, а также 1 января, 1 мая и 25 декабря.\nОбычный билет: 8 евро. Старше 65 лет и студенты: 4 евро. Дети до 12 лет: бесплатно.\nВ первое воскресенье каждого месяца вход бесплатный для жителей Португалии.\nЭкскурсии на португальском и английском: запись по e-mail.\nФотографировать со вспышкой запрещено.",
+ [RQ("Em que dia o museu está fechado?","В какой день музей закрыт?",["À segunda-feira","Ao domingo","Ao sábado"],["в понедельник","в воскресенье","в субботу"]),
+  RQ("Quanto paga uma pessoa de 70 anos?","Сколько платит человек 70 лет?",["4 euros","8 euros","Nada"],["4 евро","8 евро","ничего"]),
+  RQ("Quando é que os residentes não pagam?","Когда жители не платят?",["No primeiro domingo do mês","Às segundas-feiras","No Natal"],["в первое воскресенье месяца","по понедельникам","на Рождество"]),
+  RQ("Como se marca uma visita guiada?","Как записаться на экскурсию?",["Por email","Por telefone","Na bilheteira"],["по e-mail","по телефону","в кассе"]),
+  RQ("O que é proibido?","Что запрещено?",["Tirar fotografias com flash","Falar inglês","Entrar com crianças"],["фотографировать со вспышкой","говорить по-английски","входить с детьми"])])
+];
+
+/* АУДИРОВАНИЕ: R — женский голос (Raquel), D — мужской (Duarte). Учебные диалоги, цены условные */
+const LX=(title,lines,qs)=>({title,lines,qs});
+const LISTEN=[
+LX("Marcar uma consulta",[["R","Centro de Saúde, bom dia. Em que posso ajudar?","Центр здоровья, добрый день. Чем могу помочь?"],["D","Bom dia. Queria marcar uma consulta com a médica de família.","Добрый день. Я хотел бы записаться к семейному врачу."],["R","Tem vaga na quinta-feira, às dez e meia. Pode ser?","Есть место в четверг в половине одиннадцатого. Подойдёт?"],["D","Quinta não posso. Tem na sexta?","В четверг не могу. А в пятницу есть?"],["R","Na sexta-feira só às três da tarde.","В пятницу только в три часа дня."],["D","Está bem, sexta às três.","Хорошо, в пятницу в три."],["R","Muito bem. Traga o cartão de cidadão e chegue dez minutos antes.","Отлично. Возьмите документ и приходите на десять минут раньше."]],
+ [RQ("Com quem é a consulta?","К кому запись?",["Com a médica de família","Com o dentista","Com o enfermeiro"],["к семейному врачу","к стоматологу","к медбрату"]),
+  RQ("Quando é a consulta?","Когда приём?",["Sexta-feira às 15h","Quinta-feira às 10h30","Sexta-feira às 10h"],["в пятницу в 15:00","в четверг в 10:30","в пятницу в 10:00"]),
+  RQ("O que deve fazer o senhor?","Что должен сделать мужчина?",["Chegar dez minutos antes","Telefonar outra vez","Pagar dez euros"],["прийти на 10 минут раньше","позвонить ещё раз","заплатить 10 евро"])]),
+LX("Na bilheteira",[["D","Boa tarde. Um bilhete para o Porto, por favor.","Добрый день. Один билет до Порту, пожалуйста."],["R","Só ida ou ida e volta?","Только туда или туда и обратно?"],["D","Ida e volta. Volto no domingo.","Туда и обратно. Вернусь в воскресенье."],["R","No Intercidades são cinquenta e dois euros.","На поезде Intercidades — пятьдесят два евро."],["D","Está bem. De que linha parte?","Хорошо. С какого пути он отправляется?"],["R","Parte às catorze e dez, da linha três.","Отправляется в 14:10 с третьего пути."]],
+ [RQ("Para onde vai o senhor?","Куда едет мужчина?",["Para o Porto","Para Lisboa","Para Faro"],["в Порту","в Лиссабон","в Фару"]),
+  RQ("Quanto custa o bilhete?","Сколько стоит билет?",["52 euros","25 euros","65 euros"],["52 евро","25 евро","65 евро"]),
+  RQ("A que horas parte o comboio?","Во сколько отправляется поезд?",["Às 14h10","Às 10h14","Às 13h10"],["в 14:10","в 10:14","в 13:10"])]),
+LX("Mensagem de voz",[["R","Olá, é a Marta. Desculpa, mas amanhã não posso ir ao cinema às sete. Tenho uma reunião até tarde. Podemos ir no sábado à tarde? Há uma sessão às quatro e meia. Liga-me ou manda mensagem. Beijinhos!","Привет, это Марта. Извини, но завтра я не смогу пойти в кино в семь. У меня совещание до позднего вечера. Можем пойти в субботу днём? Есть сеанс в половине пятого. Позвони или напиши. Целую!"]],
+ [RQ("Porque é que a Marta não pode ir amanhã?","Почему Марта не может пойти завтра?",["Tem uma reunião","Está doente","Vai viajar"],["у неё совещание","она болеет","она уезжает"]),
+  RQ("Que dia propõe a Marta?","Какой день предлагает Марта?",["Sábado","Domingo","Sexta-feira"],["субботу","воскресенье","пятницу"]),
+  RQ("A que horas é a sessão?","Во сколько сеанс?",["Às 16h30","Às 19h00","Às 14h30"],["в 16:30","в 19:00","в 14:30"])]),
+LX("Previsão do tempo",[["D","Previsão do tempo para amanhã. No norte e no centro, céu muito nublado, com chuva a partir da tarde. Vento forte no litoral. No sul, sol durante todo o dia. Em Lisboa, temperaturas entre doze e dezoito graus. No Porto, entre nove e catorze. Em Faro, até vinte graus.","Прогноз погоды на завтра. На севере и в центре сильная облачность, со второй половины дня дождь. Сильный ветер на побережье. На юге весь день солнечно. В Лиссабоне от 12 до 18 градусов. В Порту от 9 до 14. В Фару до 20 градусов."]],
+ [RQ("Como vai estar o tempo no norte?","Какая погода будет на севере?",["Chuva à tarde","Sol todo o dia","Neve"],["дождь во второй половине дня","солнце весь день","снег"]),
+  RQ("Onde vai estar sol todo o dia?","Где будет солнечно весь день?",["No sul","No norte","No centro"],["на юге","на севере","в центре"]),
+  RQ("Qual é a temperatura máxima em Lisboa?","Какая максимальная температура в Лиссабоне?",["18 graus","14 graus","20 graus"],["18 градусов","14 градусов","20 градусов"])]),
+LX("No supermercado",[["R","Caros clientes, hoje as laranjas do Algarve estão em promoção: um quilo por um euro e vinte. Na padaria, compre dois pães e leve três. Lembramos que hoje o supermercado fecha às vinte e uma horas. Obrigado pela preferência.","Уважаемые покупатели, сегодня апельсины из Алгарве по акции: килограмм за один евро двадцать. В пекарне: купите два хлеба — получите три. Напоминаем, что сегодня супермаркет закрывается в 21:00. Спасибо, что выбираете нас."]],
+ [RQ("Que fruta está em promoção?","Какой фрукт по акции?",["Laranjas","Maçãs","Bananas"],["апельсины","яблоки","бананы"]),
+  RQ("Quanto custa o quilo?","Сколько стоит килограмм?",["1,20 €","2,10 €","1,00 €"],["1,20 €","2,10 €","1,00 €"]),
+  RQ("A que horas fecha o supermercado?","Во сколько закрывается супермаркет?",["Às 21h","Às 20h","Às 22h"],["в 21:00","в 20:00","в 22:00"])])
+];
+
+/* ПИСЬМО (объём — ориентир для тренировки) */
+const WRITE=[
+ {pt:"Escreva uma mensagem a um amigo. Convide-o para almoçar no domingo e diga onde e a que horas.",ru:"Напишите сообщение другу: пригласите его на обед в воскресенье, скажите где и во сколько.",min:30,max:40},
+ {pt:"Escreva um email ao seu senhorio. A máquina de lavar roupa avariou. Explique o problema, diga desde quando e peça uma reparação. Diga quando está em casa.",ru:"Напишите письмо арендодателю: сломалась стиральная машина. Объясните проблему, с какого дня, попросите ремонт и скажите, когда вы дома.",min:60,max:80},
+ {pt:"Escreva um email ao Centro de Saúde. Não pode ir à consulta marcada. Peça desculpa, explique porquê e peça outra data.",ru:"Напишите письмо в Центр здоровья: вы не можете прийти на назначенный приём. Извинитесь, объясните причину и попросите другую дату.",min:60,max:80},
+ {pt:"Está de férias. Escreva um postal a um amigo: onde está, com quem, o que fez e o que vai fazer.",ru:"Вы в отпуске. Напишите другу открытку: где вы, с кем, что делали и что собираетесь делать.",min:50,max:70}
+];
+
+/* ===================== ЭКЗАМЕН: ЛОГИКА ===================== */
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pct=(a,b)=>b?Math.round(a*100/b):0;
+function exStat(k,v){const s=LS.get("pl_exam",{});const e=s[k]||{best:0,n:0};e.n++;e.last=v;e.best=Math.max(e.best,v);e.t=Date.now();s[k]=e;LS.set("pl_exam",s)}
+function band(p){return p>=85?"Muito Bom (85–100%)":p>=70?"Bom (70–84%)":p>=55?"Suficiente (55–69%) — сдано":"ниже 55% — пока не сдано"}
+
+/* один вызов ИИ: OpenAI, при сбое — Gemini (история: [{role:"user"|"model",text}]) */
+async function exAI(sys,hist,status){
+ let oaErr=null;
+ if(key("k_openai")){
+  try{
+   const m=await oaPick();
+   for(let a=0;a<3;a++){
+    const body={model:m,messages:[{role:"system",content:sys},...hist.map(h=>({role:h.role==="model"?"assistant":"user",content:h.text}))],response_format:{type:"json_object"}};
+    if(!oaNoReason&&/^gpt-(5|6)/.test(m))body.reasoning_effort="low";
+    const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),45000);let r;
+    try{r=await fetch("https://api.openai.com/v1/chat/completions",{method:"POST",signal:ctl.signal,headers:{"Authorization":"Bearer "+key("k_openai"),"Content-Type":"application/json"},body:JSON.stringify(body)})}
+    catch(e){clearTimeout(tm);status&&status("OpenAI не отвечает, пробую ещё раз…");continue}
+    clearTimeout(tm);
+    if(r.status===400&&body.reasoning_effort){const t=await r.text();if(/reasoning/i.test(t)){oaNoReason=true;a--;continue}throw new Error("OpenAI 400: "+t.slice(0,200))}
+    if(r.status===401)throw new Error("OpenAI: ключ неверный.");
+    if(r.status===429){const t=await r.text();if(/insufficient_quota|billing/i.test(t))throw new Error("OpenAI: на счёте закончились деньги.");await sleep(3000);continue}
+    if(r.status>=500){await sleep(2000);continue}
+    if(!r.ok)throw new Error("OpenAI "+r.status+": "+(await r.text()).slice(0,200));
+    const j=await r.json();const txt=((j.choices||[])[0]||{}).message?.content||"";
+    if(j.usage){const u=LS.get("pl_oacost",{});if(u.m!==month()){u.m=month();u.usd=0;u.n=0}u.usd+=oaCost(m,j.usage);u.n++;LS.set("pl_oacost",u);showUsage()}
+    try{return JSON.parse(txt)}catch(e){return {pt:txt}}
+   }
+   throw new Error("OpenAI сейчас недоступен.");
+  }catch(e){oaErr=e;if(!key("k_gemini"))throw e;status&&status("OpenAI недоступен, пробую Gemini…")}
+ }
+ if(!key("k_gemini"))throw new Error("Нет ключа учителя: ⚙︎ Настройки.");
+ await pickModel();
+ for(const m of [gemModel,...gemCands.filter(x=>x!==gemModel)].slice(0,4)){
+  const gc={responseMimeType:"application/json",temperature:0.5};const tc=thinkCfg(m);if(tc)gc.thinkingConfig=tc;
+  let r;try{r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent`,{method:"POST",headers:{"x-goog-api-key":key("k_gemini"),"Content-Type":"application/json"},body:JSON.stringify({systemInstruction:{parts:[{text:sys}]},contents:hist.map(h=>({role:h.role==="model"?"model":"user",parts:[{text:h.text}]})),generationConfig:gc})})}catch(e){continue}
+  if(!r.ok)continue;
+  const j=await r.json();const txt=(((j.candidates||[])[0]||{}).content||{}).parts?.filter(p=>!p.thought).map(p=>p.text||"").join("")||"";
+  try{return JSON.parse(txt.replace(/^```(json)?|```$/g,"").trim())}catch(e){return {pt:txt}}
+ }
+ throw new Error((oaErr?oaErr.message+" ":"")+"Gemini недоступен.");
+}
+
+/* ---------- главная страница экзамена ---------- */
+function exHome(){
+ const s=LS.get("pl_exam",{});
+ const row=(k,name)=>{const e=s[k];return `<tr><td>${name}</td><td>${e?e.last+"%":"—"}</td><td>${e?e.best+"%":"—"}</td><td>${e?e.n:0}</td></tr>`};
+ $("exBox").innerHTML=`<div class="card"><h2>Тест на гражданство</h2>
+ <p class="muted">5 тем закона о гражданстве. Вопросы на португальском, с транскрипцией; перевод — по кнопке. Официальный формат теста (число вопросов, проходной балл) ещё не опубликован: ориентир программы — <b>75%</b> и выше.</p>
+ ${Object.entries(CIV_T).map(([k,n])=>`<button class="b s" data-civ="${k}">${n} (${CIV.filter(q=>q.t===k).length})</button>`).join("")}
+ <br><button class="b" data-civ="all">🏁 Итоговый тест: 25 вопросов по всем темам</button></div>
+ <div class="card"><h2>Экзамен по языку CIPLE (A2)</h2>
+ <p class="muted">Чтение + письмо (75 мин), аудирование (30 мин), устная часть (15 мин). Сдано — от 55%.</p>
+ <button class="b s" id="exRead">📖 Чтение (${READ.length} текста)</button><button class="b s" id="exListen">🎧 Аудирование (${LISTEN.length} записей)</button><button class="b s" id="exWrite">✍️ Письмо (${WRITE.length} задания)</button><button class="b s" id="exOral">🗣 Устная часть с ИИ-экзаменатором</button>
+ <br><button class="b" id="exMock">🏁 Пробный экзамен CIPLE</button></div>
+ <div class="card"><h2>Готовность</h2><table class="m"><tr><th>Раздел</th><th>Последний</th><th>Лучший</th><th>Попыток</th></tr>
+ ${Object.entries(CIV_T).map(([k,n])=>row("civ_"+k,"Гражданство: "+n)).join("")}${row("civ_all","🏁 Итоговый тест на гражданство")}
+ ${row("read","CIPLE: чтение")}${row("listen","CIPLE: аудирование")}${row("write","CIPLE: письмо")}${row("oral","CIPLE: устная часть")}${row("mock","🏁 Пробный CIPLE")}</table>
+ <p class="muted">Карточки по темам гражданства и CIPLE — в уроках 20–30 (откройте урок, и его карточки попадут в «Сегодня»).</p></div>`;
+ $("exBox").querySelectorAll("[data-civ]").forEach(b=>b.onclick=()=>civStart(b.dataset.civ));
+ $("exRead").onclick=()=>readStart();$("exListen").onclick=()=>listenStart();$("exWrite").onclick=()=>writeStart();$("exOral").onclick=()=>oralStart();$("exMock").onclick=()=>mockStart();
+}
+const backBtn=`<button class="b s" id="exBack">← К экзамену</button>`;
+function bindBack(){const b=$("exBack");if(b)b.onclick=()=>{stopAudio();exHome()}}
+
+/* ---------- тест на гражданство ---------- */
+let CQ=[],cI=0,cOk=0,cKey="",cWrong=[];
+function civStart(t){cKey=t;CQ=shuffle(t==="all"?CIV:CIV.filter(q=>q.t===t)).slice(0,t==="all"?25:15);cI=0;cOk=0;cWrong=[];civShow()}
+function civShow(){
+ if(cI>=CQ.length){const p=pct(cOk,CQ.length);exStat("civ_"+cKey,p);
+  $("exBox").innerHTML=`<div class="card"><h2>Результат: ${cOk} из ${CQ.length} (${p}%)</h2><p>${p>=75?"✅ Хороший уровень. Повторяйте раз в несколько дней, чтобы не забыть.":"Нужно ещё повторить: откройте уроки 20–26 и пройдите тест ещё раз."}</p>
+  ${cWrong.length?`<h2>Ошибки</h2>`+cWrong.map(q=>`<div class="card"><div class="pt">${esc(q.q)}</div><div class="ru">${esc(q.ru)}</div><div>✓ <b>${esc(q.o[0])}</b> — ${esc(q.or[0])}</div><div class="muted">${esc(q.e)}</div></div>`).join(""):""}
+  ${backBtn}<button class="b" id="cAgain">Ещё раз</button></div>`;bindBack();$("cAgain").onclick=()=>civStart(cKey);return}
+ const q=CQ[cI],order=shuffle(q.o.map((_,i)=>i));
+ $("exBox").innerHTML=`<div class="card"><div class="muted">${CIV_T[q.t]} · вопрос ${cI+1} из ${CQ.length} · верно: ${cOk}</div>
+ <div class="pt" style="margin-top:6px">${esc(q.q)}</div><div class="tr">${esc(q.tr)}</div><div class="ru" id="cRu" style="display:none">${esc(q.ru)}</div>
+ <button class="b s" id="cPlay">▶</button><button class="b s" id="cTr">Перевод</button>
+ <div id="cOpts" style="margin-top:8px">${order.map(i=>`<button class="b s opt" data-i="${i}">${esc(q.o[i])}<span class="oru" style="display:none"> — ${esc(q.or[i])}</span></button>`).join("")}</div>
+ <div id="cRes" class="res"></div>${backBtn}</div>`;
+ bindBack();
+ $("cPlay").onclick=()=>say(q.q).catch(e=>$("cRes").innerHTML=`<div class="err">${esc(e.message)}</div>`);
+ $("cTr").onclick=()=>{$("cRu").style.display="";document.querySelectorAll(".oru").forEach(x=>x.style.display="")};
+ $("cOpts").querySelectorAll("button").forEach(b=>b.onclick=()=>{
+  const ok=+b.dataset.i===0;if(ok)cOk++;else cWrong.push(q);
+  $("cOpts").querySelectorAll("button").forEach(x=>{x.disabled=true;if(+x.dataset.i===0)x.style.outline="3px solid var(--ok)"});
+  if(!ok)b.style.outline="3px solid var(--bad)";
+  document.querySelectorAll(".oru").forEach(x=>x.style.display="");$("cRu").style.display="";
+  $("cRes").innerHTML=`<div>${ok?`<b style="color:var(--ok)">✓ Верно!</b>`:`<b style="color:var(--bad)">✗ Неверно.</b> Правильно: <b>${esc(q.o[0])}</b>`}</div><div class="muted">${esc(q.e)}</div>
+   <button class="b s" id="cSay">▶ Ответ вслух</button><button class="b" id="cNext">Дальше →</button>`;
+  $("cSay").onclick=()=>say(q.o[0]).catch(()=>{});$("cNext").onclick=()=>{cI++;civShow()};
+ });
+}
+
+/* ---------- чтение ---------- */
+function readSet(texts,onDone,timer){
+ let ans={};
+ $("exBox").innerHTML=(timer?`<div class="card sticky"><b>⏱ <span id="mTimer"></span></b> · Часть 1: чтение и письмо</div>`:"")+texts.map((t,ti)=>`<div class="card"><h2>${esc(t.title)}</h2>
+ <div class="pt" style="font-size:17px;white-space:pre-wrap;font-weight:500">${esc(t.pt)}</div>
+ <button class="b s" data-play="${ti}">▶ Прочитать вслух</button><button class="b s" data-trr="${ti}">Перевод</button>
+ <div class="ru" id="rTr${ti}" style="display:none;white-space:pre-wrap;margin-top:6px">${esc(t.ru)}</div>
+ ${t.qs.map((q,qi)=>{const order=shuffle(q.o.map((_,i)=>i));return `<div style="margin-top:12px"><b>${qi+1}. ${esc(q.q)}</b> <span class="muted qru" style="display:none">— ${esc(q.ru)}</span><br>${order.map(i=>`<label style="display:block;color:var(--ink);font-size:16px"><input type="radio" style="width:auto" name="r${ti}_${qi}" value="${i}"> ${esc(q.o[i])} <span class="muted qru" style="display:none">(${esc(q.or[i])})</span></label>`).join("")}</div>`}).join("")}</div>`).join("")+
+ `<div class="card"><button class="b" id="rDone">Проверить ответы</button>${timer?"":backBtn}<div id="rRes" class="res"></div></div>`;
+ bindBack();
+ $("exBox").querySelectorAll("[data-play]").forEach(b=>b.onclick=()=>say(texts[+b.dataset.play].pt.replace(/\n/g,". ")).catch(()=>{}));
+ $("exBox").querySelectorAll("[data-trr]").forEach(b=>b.onclick=()=>{$("rTr"+b.dataset.trr).style.display="";$("exBox").querySelectorAll(".qru").forEach(x=>x.style.display="")});
+ $("rDone").onclick=()=>{let ok=0,n=0;
+  texts.forEach((t,ti)=>t.qs.forEach((q,qi)=>{n++;const s=$("exBox").querySelector(`input[name="r${ti}_${qi}"]:checked`);
+   const right=s&&s.value==="0";if(right)ok++;
+   $("exBox").querySelectorAll(`input[name="r${ti}_${qi}"]`).forEach(inp=>{const l=inp.parentElement;if(inp.value==="0")l.style.color="var(--ok)";else if(inp.checked)l.style.color="var(--bad)";inp.disabled=true})}));
+  $("exBox").querySelectorAll(".qru").forEach(x=>x.style.display="");texts.forEach((t,ti)=>$("rTr"+ti).style.display="");
+  $("rDone").disabled=true;onDone(ok,n)};
+}
+function readStart(){readSet(shuffle(READ).slice(0,2),(ok,n)=>{const p=pct(ok,n);exStat("read",p);$("rRes").innerHTML=`<h2>${ok} из ${n} (${p}%)</h2><p>${band(p)}</p><button class="b" id="rAgain">Другие тексты</button>`;$("rAgain").onclick=readStart})}
+
+/* ---------- аудирование ---------- */
+const VOICE={R:"pt-PT-RaquelNeural",D:"pt-PT-DuarteNeural"};
+async function playDialog(d){for(const [v,pt] of d.lines){await say(pt,{voice:VOICE[v]})}}
+function listenSet(dlgs,onDone,limit){
+ const plays=dlgs.map(()=>0);
+ $("exBox").innerHTML=dlgs.map((d,di)=>`<div class="card"><h2>🎧 ${esc(d.title)}</h2>
+ <p class="muted">Сначала прочитайте вопросы, потом слушайте. На экзамене запись дают прослушать два раза${limit?" — здесь тоже не больше двух":""}.</p>
+ <button class="b" data-pl="${di}">▶ Слушать</button><span class="muted" id="lpc${di}"></span>
+ ${d.qs.map((q,qi)=>{const order=shuffle(q.o.map((_,i)=>i));return `<div style="margin-top:12px"><b>${qi+1}. ${esc(q.q)}</b> <span class="muted qru" style="display:none">— ${esc(q.ru)}</span><br>${order.map(i=>`<label style="display:block;color:var(--ink);font-size:16px"><input type="radio" style="width:auto" name="l${di}_${qi}" value="${i}"> ${esc(q.o[i])} <span class="muted qru" style="display:none">(${esc(q.or[i])})</span></label>`).join("")}</div>`}).join("")}
+ <div id="lTx${di}" style="display:none;margin-top:10px">${d.lines.map(l=>`<div><b>${l[0]==="R"?"Ж":"М"}:</b> ${esc(l[1])}<br><span class="muted">${esc(l[2])}</span></div>`).join("")}</div></div>`).join("")+
+ `<div class="card"><button class="b" id="lDone">Проверить ответы</button>${limit?"":backBtn}<div id="lRes" class="res"></div></div>`;
+ bindBack();
+ $("exBox").querySelectorAll("[data-pl]").forEach(b=>b.onclick=async()=>{const di=+b.dataset.pl;if(limit&&plays[di]>=2)return;plays[di]++;$("lpc"+di).textContent=` прослушано: ${plays[di]}`;
+  b.disabled=true;try{await playDialog(dlgs[di])}catch(e){$("lpc"+di).textContent=" "+e.message}b.disabled=limit&&plays[di]>=2});
+ $("lDone").onclick=()=>{let ok=0,n=0;
+  dlgs.forEach((d,di)=>{d.qs.forEach((q,qi)=>{n++;const s=$("exBox").querySelector(`input[name="l${di}_${qi}"]:checked`);if(s&&s.value==="0")ok++;
+   $("exBox").querySelectorAll(`input[name="l${di}_${qi}"]`).forEach(inp=>{const l=inp.parentElement;if(inp.value==="0")l.style.color="var(--ok)";else if(inp.checked)l.style.color="var(--bad)";inp.disabled=true})});$("lTx"+di).style.display=""});
+  $("exBox").querySelectorAll(".qru").forEach(x=>x.style.display="");$("lDone").disabled=true;onDone(ok,n)};
+}
+function listenStart(){listenSet(shuffle(LISTEN).slice(0,2),(ok,n)=>{const p=pct(ok,n);exStat("listen",p);$("lRes").innerHTML=`<h2>${ok} из ${n} (${p}%)</h2><p>${band(p)}</p><p class="muted">Ниже каждого диалога теперь виден текст с переводом.</p><button class="b" id="lAgain">Другие записи</button>`;$("lAgain").onclick=listenStart},false)}
+
+/* ---------- письмо ---------- */
+const wcount=s=>(s.trim().match(/[A-Za-zÀ-ÿ0-9'’-]+/g)||[]).length;
+const WRITE_SYS=w=>`You are a CIPLE (A2, European Portuguese) writing examiner. The candidate is ${FEMALE?"a woman":"a man"}, a Russian speaker from Ukraine living in Portugal. Task (Portuguese): "${w.pt}" Recommended length: ${w.min}-${w.max} words.
+Evaluate like the CIPLE writing component: task fulfilment (all points covered), coherence, grammar, vocabulary, spelling and register (European Portuguese norm, not Brazilian). Be fair for level A2.
+Answer ONLY JSON: {"score":0-100,"comment_ru":"3-5 sentences IN RUSSIAN: what is good, what is missing, main problems","errors":[{"wrong":"fragment","right":"correction","why_ru":"short explanation in Russian"}],"corrected":"full corrected text in European Portuguese","model":"a short model answer in European Portuguese for this task"}`;
+function writeHtml(o){return `<h2>Оценка: ${esc(o.score)}%</h2><p>${band(+o.score||0)}</p><div>${esc(o.comment_ru||"")}</div>
+ ${(o.errors||[]).map(e=>`<div style="border-left:3px solid var(--warn);padding:4px 10px;margin:6px 0"><s>${esc(e.wrong)}</s> → <b>${esc(e.right)}</b><br><span class="muted">${esc(e.why_ru)}</span></div>`).join("")}
+ ${o.corrected?`<h2>Исправленный текст</h2><div class="card pt" style="font-size:17px;font-weight:500;white-space:pre-wrap">${esc(o.corrected)}</div>`:""}
+ ${o.model?`<h2>Образец ответа</h2><div class="card pt" style="font-size:17px;font-weight:500;white-space:pre-wrap">${esc(o.model)}</div><button class="b s" id="wModel">▶ Прослушать образец</button>`:""}`}
+function writeBox(w,id){return `<div class="card"><h2>✍️ Письмо</h2><div class="pt" style="font-size:18px">${esc(w.pt)}</div><div class="ru">${esc(w.ru)}</div><p class="muted">Объём: ${w.min}–${w.max} слов (ориентир).</p>
+ <textarea id="${id}" style="min-height:200px;font-size:17px" placeholder="Escreva aqui…"></textarea><p class="muted" id="${id}C">Слов: 0</p></div>`}
+async function writeCheck(w,text,out){
+ out.innerHTML=`<span class="muted">Экзаменатор проверяет…</span>`;
+ const o=await exAI(WRITE_SYS(w),[{role:"user",text}],m=>out.innerHTML=`<span class="muted">Экзаменатор проверяет… (${esc(m)})</span>`);
+ out.innerHTML=writeHtml(o);if($("wModel"))$("wModel").onclick=()=>say(o.model).catch(()=>{});
+ return +o.score||0;
+}
+function writeStart(i){
+ const idx=i==null?Math.floor(Math.random()*WRITE.length):i,w=WRITE[idx];
+ $("exBox").innerHTML=`<div class="card"><label>Задание</label><select id="wSel">${WRITE.map((x,k)=>`<option value="${k}" ${k===idx?"selected":""}>${k+1}. ${esc(x.ru.slice(0,60))}…</option>`).join("")}</select></div>`+writeBox(w,"wTx")+`<div class="card"><button class="b" id="wGo">Проверить</button>${backBtn}<div id="wOut" class="res"></div></div>`;
+ bindBack();
+ $("wSel").onchange=()=>writeStart(+$("wSel").value);
+ $("wTx").oninput=()=>{$("wTxC").textContent="Слов: "+wcount($("wTx").value)};
+ $("wGo").onclick=async()=>{const t=$("wTx").value.trim();if(wcount(t)<10){$("wOut").innerHTML=`<div class="err">Напишите хотя бы 10 слов.</div>`;return}
+  $("wGo").disabled=true;try{exStat("write",await writeCheck(w,t,$("wOut")))}catch(e){$("wOut").innerHTML=`<div class="err">${esc(e.message||e)}</div>`}finally{$("wGo").disabled=false}};
+}
+
+/* ---------- устная часть (ИИ-экзаменатор) ---------- */
+const ORAL_SYS=()=>`You are an examiner for the ORAL part of the CIPLE exam (Portuguese A2, European Portuguese, Lisbon norm). The candidate is ${FEMALE?"a woman":"a man"} from Ukraine living in Portugal, a Russian speaker. Use "o senhor/a senhora" or "você" politely, never Brazilian forms.
+Run the exam in 3 parts, about 8-10 turns in total, ONE question or prompt per turn, simple A2 language:
+Part 1 (3-4 turns): personal questions (name, where from, where he lives, family, work or daily life, free time, why learning Portuguese).
+Part 2 (2-3 turns): describe in one sentence an imagined photo (e.g. "Imagine uma fotografia: uma família a fazer um piquenique no parque") and ask what he sees and what he thinks.
+Part 3 (2-3 turns): a role-play (booking an appointment at the Centro de Saúde, buying a train ticket or arranging to meet a friend); you play the other person.
+Do not correct during the exam ("fix_ru" is ""). The candidate's text comes from speech recognition: ignore punctuation.
+For each turn answer ONLY JSON: {"pt":"your words in European Portuguese","translit":"approximate Russian Cyrillic transcription of pt (European pronunciation, reduced vowels, final s = ш)","ru":"Russian translation","fix_ru":"","part":1|2|3}
+After the candidate's last answer of part 3, answer ONLY JSON: {"done":true,"pt":"short thank-you","translit":"…","ru":"…","fix_ru":"","score":0-100,"report_ru":"report IN RUSSIAN: estimated result for CIPLE oral (passed if >=55), strengths, 3-5 concrete mistakes from his answers with corrections, what to practise"}`;
+let oralHist=[];
+function oralUI(inMock,onDone){
+ $("exBox").innerHTML=`<div class="card"><h2>🗣 Устная часть CIPLE</h2><p class="muted">ИИ-экзаменатор задаёт вопросы по-португальски (рассказ о себе, описание картинки, ролевая игра), около 10 реплик. Нажмите 🎤, отвечайте полными предложениями, затем «Стоп». В конце — оценка и разбор ошибок.</p>
+ <div id="oLog"></div><div style="display:flex;gap:8px;margin-top:8px"><input id="oText" placeholder="Или напишите ответ…"><button class="b" id="oSend" style="margin:0">→</button></div>${inMock?"":backBtn}</div>`;
+ bindBack();oralHist=[];
+ const log=(cls,html)=>{const d=document.createElement("div");d.className="bubble "+cls;d.innerHTML=html;$("oLog").appendChild(d);try{d.scrollIntoView({behavior:"smooth",block:"end"})}catch(e){}return d};
+ async function turn(userText){
+  oralHist.push({role:"user",text:userText});
+  const w=log("tu",`<span class="muted">Экзаменатор…</span>`);
+  try{const o=await exAI(ORAL_SYS(),oralHist,m=>w.innerHTML=`<span class="muted">Экзаменатор… (${esc(m)})</span>`);
+   oralHist.push({role:"model",text:JSON.stringify(o)});
+   w.innerHTML=`${o.part?`<div class="muted">Часть ${esc(o.part)}</div>`:""}<div class="pt">${esc(o.pt||"")}</div><div class="tr">${esc(o.translit||"")}</div><div class="ru">${esc(o.ru||"")}</div><button class="b s">▶</button><button class="b s">🐢</button>${o.done?"":`<button class="b mic">🎤 Ответить</button>`}`;
+   $("oLog").querySelectorAll("button.mic").forEach(x=>{if(!w.contains(x))x.remove()});
+   const bs=w.querySelectorAll("button");bs[0].onclick=()=>say(o.pt).catch(()=>{});bs[1].onclick=()=>say(o.pt,{slow:true}).catch(()=>{});
+   if(bs[2])bs[2].onclick=()=>micFlow(bs[2],"🎤 Ответить",async wav=>{const t=await recognize(wav);if(!t){log("me",`<span class="muted">(не расслышал — попробуйте ещё раз)</span>`);return}bs[2].remove();log("me",esc(t));await turn(t)}).catch(e=>log("tu",`<div class="err">${esc(e.message||e)}</div>`));
+   if(o.done){const sc=+o.score||0;exStat("oral",sc);log("tu",`<h2>Устная часть: ${sc}%</h2><p>${band(sc)}</p><div style="white-space:pre-wrap">${esc(o.report_ru||"")}</div>`);$("oSend").disabled=true;onDone&&onDone(sc)}
+   await say(o.pt).catch(()=>{});
+  }catch(e){oralHist.pop();w.innerHTML=`<div class="err">${esc(e.message||e)}</div><button class="b s">↻ Повторить</button>`;w.querySelector("button").onclick=()=>{w.remove();turn(userText)}}
+ }
+ $("oSend").onclick=()=>{const t=$("oText").value.trim();if(!t)return;$("oText").value="";log("me",esc(t));turn(t)};
+ $("oText").addEventListener("keydown",e=>{if(e.key==="Enter")$("oSend").click()});
+ turn("(Comece o exame oral: cumprimente o candidato e faça a primeira pergunta da parte 1.)");
+}
+function oralStart(){oralUI(false,null)}
+
+/* ---------- пробный экзамен CIPLE ---------- */
+let mock=null,mockTimer=null;
+function mockStart(){
+ if(!confirm("Пробный экзамен CIPLE: часть 1 — чтение и письмо (75 минут), часть 2 — аудирование, часть 3 — устная часть с ИИ. Займёт около 2 часов; части можно проходить с перерывом. Начать?"))return;
+ mock={t0:Date.now(),texts:shuffle(READ).slice(0,2),w:WRITE[1+Math.floor(Math.random()*(WRITE.length-1))],dl:shuffle(LISTEN).slice(0,2),r:null,wr:null,l:null,o:null};
+ mockPart1();
+}
+function mockTick(){const left=Math.max(0,75*60000-(Date.now()-mock.t0));const el=$("mTimer");if(!el){clearInterval(mockTimer);return}
+ el.textContent=`осталось ${Math.floor(left/60000)} мин ${String(Math.floor(left/1000)%60).padStart(2,"0")} с`;if(!left){clearInterval(mockTimer);el.textContent="время вышло — проверьте ответы";}}
+function mockPart1(){
+ readSet(mock.texts,(ok,n)=>{mock.r=pct(ok,n);$("rRes").innerHTML=`<p>Чтение: <b>${ok} из ${n} (${mock.r}%)</b>. Теперь письмо проверяет экзаменатор…</p>`;
+  const t=$("mW").value.trim();clearInterval(mockTimer);
+  if(wcount(t)<10){mock.wr=0;$("rRes").insertAdjacentHTML("beforeend",`<p class="err">Письмо не написано — 0%.</p><button class="b" id="m2">Часть 2: аудирование →</button>`);$("m2").onclick=mockPart2;return}
+  const out=document.createElement("div");$("rRes").appendChild(out);
+  writeCheck(mock.w,t,out).then(sc=>{mock.wr=sc}).catch(e=>{out.innerHTML=`<div class="err">${esc(e.message)}</div>`;mock.wr=null})
+   .finally(()=>{$("rRes").insertAdjacentHTML("beforeend",`<button class="b" id="m2">Часть 2: аудирование →</button>`);$("m2").onclick=mockPart2});
+ },true);
+ $("rDone").insertAdjacentHTML("beforebegin",writeBox(mock.w,"mW").replace('class="card"','style="margin-bottom:12px"'));
+ $("mW").oninput=()=>{$("mWC").textContent="Слов: "+wcount($("mW").value)};
+ $("rDone").textContent="Сдать часть 1";
+ mockTimer=setInterval(mockTick,1000);mockTick();
+}
+function mockPart2(){listenSet(mock.dl,(ok,n)=>{mock.l=pct(ok,n);$("lRes").innerHTML=`<p>Аудирование: <b>${ok} из ${n} (${mock.l}%)</b></p><button class="b" id="m3">Часть 3: устная часть →</button>`;$("m3").onclick=mockPart3},true)}
+function mockPart3(){oralUI(true,sc=>{mock.o=sc;$("oLog").insertAdjacentHTML("beforeend",`<button class="b" id="m4">Итог пробного экзамена →</button>`);$("m4").onclick=mockResult})}
+function mockResult(){
+ const rw=mock.wr==null?mock.r:Math.round((mock.r+mock.wr)/2);
+ const parts=[[rw,45],[mock.l,30],[mock.o,25]].filter(x=>x[0]!=null);
+ const tot=Math.round(parts.reduce((a,x)=>a+x[0]*x[1],0)/parts.reduce((a,x)=>a+x[1],0));
+ exStat("mock",tot);
+ $("exBox").innerHTML=`<div class="card"><h2>Пробный CIPLE: ${tot}%</h2><p><b>${band(tot)}</b></p>
+ <table class="m"><tr><td>Чтение</td><td>${mock.r}%</td></tr><tr><td>Письмо</td><td>${mock.wr==null?"не оценено":mock.wr+"%"}</td></tr><tr><td>Чтение + письмо (вес 45%)</td><td>${rw}%</td></tr><tr><td>Аудирование (вес 30%)</td><td>${mock.l}%</td></tr><tr><td>Устная часть (вес 25%)</td><td>${mock.o==null?"не пройдена":mock.o+"%"}</td></tr></table>
+ <p class="muted">Веса частей (45/30/25) взяты из открытых источников и могут отличаться от действующих правил CAPLE. Письмо и устную часть оценивает ИИ — это ориентир, а не официальная оценка.</p>${backBtn}</div>`;bindBack();
+}
+document.querySelector('#nav button[data-t="exam"]').addEventListener("click",exHome);
+
 /* ===================== НАВИГАЦИЯ И СТАРТ ===================== */
 document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>{
  document.querySelectorAll("#nav button").forEach(x=>x.classList.toggle("on",x===b));

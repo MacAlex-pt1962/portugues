@@ -1,0 +1,1091 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Английский: путь к B2</title>
+<style>
+:root{--bg:#f5f6f8;--card:#fff;--ink:#1d1d1f;--muted:#6b6b70;--line:#e0e2e7;--acc:#1f4fa3;--acc2:#e8eef9;--warn:#a4441c;--ok:#1a8a4a;--mid:#b7860b;--bad:#c0392b}
+@media (prefers-color-scheme:dark){:root{--bg:#141416;--card:#1e1f22;--ink:#f2f2f2;--muted:#a0a0a6;--line:#33353a;--acc:#6f9cf0;--acc2:#1d2a44;--warn:#ff8a5c;--ok:#4cd383;--mid:#e9b93a;--bad:#ff6b5b}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 -apple-system,system-ui,sans-serif}
+main{max-width:920px;margin:0 auto;padding:16px}
+h1{font-size:26px;margin:6px 0 2px}h2{font-size:20px;margin:0 0 10px}
+.muted{color:var(--muted);font-size:15px}.err{color:var(--warn);font-size:14px;white-space:pre-wrap}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0;position:sticky;top:0;background:var(--bg);padding:6px 0;z-index:5}
+nav button{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:7px 14px;font-size:15px;cursor:pointer}
+nav button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+section{display:none}section.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+.en{font-size:21px;font-weight:600}.ru{font-size:16px}.tr{color:var(--muted);font-size:15px}
+button.b{background:var(--acc);color:#fff;border:0;border-radius:9px;padding:9px 14px;font-size:16px;cursor:pointer;margin:8px 6px 0 0}
+button.s{background:transparent;color:var(--acc);border:1px solid var(--acc)}
+button.mic{background:#c0392b}button.mic.rec{background:#7a1d14;animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.6}}
+button:disabled{opacity:.5;cursor:default}
+input,select,textarea{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-size:16px;font-family:inherit}
+textarea{min-height:220px;line-height:1.5}
+label{display:block;font-size:14px;color:var(--muted);margin-top:8px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:640px){.row{grid-template-columns:1fr}}
+.res{margin-top:8px}.w{display:inline-block;padding:1px 5px;border-radius:5px;margin:2px;font-size:18px}
+.w.g{background:#d8f3e3;color:#0c5a2e}.w.y{background:#fbefc5;color:#6b4e00}.w.r{background:#f9d6d2;color:#7a1d14}.w.o{text-decoration:line-through;opacity:.6}.w.i{background:#e7dcf7;color:#4a2a7a}
+@media (prefers-color-scheme:dark){.w.g{background:#1d4a32;color:#bff0d2}.w.y{background:#4a3d12;color:#f6e3a3}.w.r{background:#4d1f1b;color:#ffd0ca}.w.i{background:#3a2a55;color:#e2d4ff}}
+.score{font-weight:700}
+table.m{width:100%;border-collapse:collapse;font-size:16px}table.m td,table.m th{border-bottom:1px solid var(--line);padding:7px;text-align:left;vertical-align:top}
+table.m td.c{cursor:pointer}table.m td.c:hover{background:var(--acc2)}
+.big{font-size:24px;font-weight:600;margin:6px 0}
+.bubble{border-radius:12px;padding:10px 12px;margin:8px 0;max-width:92%}
+.me{background:var(--acc2);margin-left:auto}.tu{background:var(--card);border:1px solid var(--line)}
+.legend{font-size:13px}
+#lessonBar button{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:14px;cursor:pointer}#lessonBar button.on{background:var(--ink);color:var(--bg)}
+.sticky{position:sticky;top:var(--navh,56px);z-index:4;box-shadow:0 4px 12px rgba(0,0,0,.08)}
+table.g3{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}table.g3 td,table.g3 th{border:1px solid var(--line);padding:4px 6px;vertical-align:top;text-align:left}
+table.g3 td.fm{font-size:13px;line-height:1.45}table.g3 td.done{background:#d8f3e3;color:#0c5a2e;font-weight:600}
+table.g3 td.cur{outline:3px solid var(--mid);outline-offset:-3px}
+@media (prefers-color-scheme:dark){table.g3 td.done{background:#1d4a32;color:#bff0d2}}
+.wfix{border-left:3px solid var(--warn);padding:4px 10px;margin:6px 0}
+.pill{display:inline-block;border:1px solid var(--line);border-radius:12px;padding:1px 8px;font-size:13px;margin-right:4px}
+</style>
+</head>
+<body><main>
+<div id="lessonBar" style="display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 8px"></div>
+<h1 id="lTitle">Урок 1</h1>
+<p class="muted" style="margin:0">Английский (американский) · путь к B2 · Версия 1.0 · 22.12.2026</p>
+<p class="muted" id="lDesc"></p>
+<nav id="nav">
+<button data-t="today">📅 Сегодня</button>
+<button data-t="intro" class="on">1. Примеры</button>
+<button data-t="rule">2. Правило</button>
+<button data-t="phr">3. Фразы</button>
+<button data-t="drill">4. Тренажёр</button>
+<button data-t="chat">5. Разговор</button>
+<button data-t="write">6. Письмо</button>
+<button data-t="prog">Прогресс</button>
+<button data-t="set">⚙︎ Настройки</button>
+</nav>
+
+<section id="t-today">
+<div class="card"><h2>Сегодня</h2><div id="levelBox"></div><div id="todayBox"></div></div>
+<div class="card" id="revCard" style="display:none">
+<div class="muted" id="rvKind"></div>
+<div class="big" id="rvFront"></div>
+<div id="rvNew"></div>
+<div id="rvActions">
+<button class="b mic" id="rvMic">🎤 Сказать по-английски</button>
+<button class="b s" id="rvShow">Не помню — показать ответ</button>
+</div>
+<div class="res" id="rvRes"></div>
+<div id="rvGrades"></div>
+<p class="muted" id="rvLeft"></p>
+</div>
+<div class="card"><p class="muted legend"><b>Как это работает.</b> Как в Anki: карточку, которую вы вспомнили, приложение покажет снова через всё больший срок (1 день, 3, 7, 3 недели…), а ту, что не вспомнили, — через 1–10 минут и завтра снова. <b>Днём</b> (30–45 мин): повторение карточек плюс до 10 новых, потом урок, разговор или письмо. <b>Вечером</b> (5 мин): быстрый прогон всего, что было сегодня.</p></div>
+</section>
+
+<section id="t-intro">
+<p class="muted">▶ — послушать, 🐢 — медленно, 🎤 — сказать фразу (нажмите «Стоп», когда закончите). Цвета слов: <span class="w g">хорошо</span><span class="w y">так себе</span><span class="w r">повторить</span><span class="w o">пропущено</span><span class="w i">лишнее</span></p>
+<div id="introList"></div>
+</section>
+
+<section id="t-rule">
+<div class="card"><h2>Правило</h2><div id="gramBox"></div></div>
+<div class="card" id="tableCard"><h2>Таблица времён</h2>
+<label>Глагол</label><select id="verbSel"></select>
+<div id="matrix" style="margin-top:10px"></div></div>
+<div class="card"><h2>Сравните</h2><div id="qnList"></div></div>
+</section>
+
+<section id="t-phr">
+<p class="muted">Фразы на тему урока. Слушайте и повторяйте.</p>
+<div id="phrList"></div>
+<div class="card"><h2>Слова и выражения</h2><div id="wordList"></div></div>
+</section>
+
+<section id="t-drill">
+<div class="card sticky" id="gridCard">
+<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><b>Глагол:</b>
+<select id="dVerbSel" style="width:auto"></select>
+<button class="b s" id="gClear" style="margin:0;padding:5px 10px;font-size:14px">Очистить таблицу</button></div>
+<div id="grid"></div>
+</div>
+<div class="card">
+<h2 id="dTitle">Тренажёр</h2>
+<p class="muted" id="dHelp"></p>
+<div class="big" id="dPrompt">Нажмите «Новое задание»</div>
+<button class="b s" id="dNew">Новое задание</button>
+<button class="b mic" id="dMic" disabled>🎤 Сказать</button>
+<button class="b s" id="dShow" disabled>Показать ответ</button>
+<div class="res" id="dRes"></div>
+<p class="muted" id="dStat"></p>
+</div>
+</section>
+
+<section id="t-chat">
+<div class="card">
+<h2>Разговор с учителем</h2>
+<p class="muted">Учитель говорит по-английски на теме урока, переводит на русский и поправляет ошибки. Нажмите 🎤, говорите, затем «Стоп». Старайтесь отвечать <b>длинно</b>: 2–4 предложения. Можно и написать ответ.</p>
+<button class="b" id="cStart">Начать разговор</button>
+<button class="b s" id="cDiag">🧭 Проверка уровня</button>
+<button class="b mic" id="cMic" disabled>🎤 Ответить</button>
+<button class="b s" id="cReset">Начать заново</button>
+<div id="chatLog"></div>
+<div style="display:flex;gap:8px;margin-top:8px"><input id="cText" placeholder="Или напишите по-английски…"><button class="b" id="cSend" style="margin:0" disabled>→</button></div>
+</div>
+</section>
+
+<section id="t-write">
+<div class="card">
+<h2>Письмо</h2>
+<label>Задание</label><select id="wTask"></select>
+<p id="wTaskText" class="ru"></p>
+<textarea id="wText" placeholder="Пишите здесь по-английски…"></textarea>
+<p class="muted" id="wCount">Слов: 0</p>
+<button class="b" id="wCheck">Проверить у учителя</button>
+<button class="b s" id="wClear">Очистить</button>
+<div id="wRes" class="res"></div>
+</div>
+<div class="card"><h2>Мои письма</h2><div id="wHist"></div></div>
+</section>
+
+<section id="t-prog">
+<div class="card"><h2>Ваш прогресс</h2><div id="progBox"></div>
+<button class="b s" id="pClear">Сбросить баллы</button></div>
+</section>
+
+<section id="t-set">
+<div class="card">
+<h2>Ключи</h2>
+<p class="muted">Те же ключи, что и в португальской программе: если они уже были введены в этом браузере, они подставятся сами. Хранятся только в этом браузере.</p>
+<div class="row">
+<div><label>Microsoft Azure Speech key</label><input id="k_azure" type="password" autocomplete="off"></div>
+<div><label>Регион Azure</label><input id="r_azure" value="northeurope"></div>
+<div><label>OpenAI API key (основной учитель)</label><input id="k_openai" type="password" autocomplete="off"></div>
+<div><label>Модель OpenAI (пусто = автоматически)</label><input id="m_openai" placeholder="авто"></div>
+<div><label>Google Gemini API key (запасной учитель)</label><input id="k_gemini" type="password" autocomplete="off"></div>
+<div><label>Модель Gemini (пусто = автоматически)</label><input id="m_gemini" placeholder="авто"></div>
+</div>
+<button class="b" id="sSave">Сохранить</button>
+<button class="b s" id="sTest">Проверить соединение</button>
+<div id="sRes" class="res"></div>
+</div>
+<div class="card"><h2>Распознавание речи</h2>
+<select id="sttMode"><option value="azure">Azure — с оценкой произношения и интонации (5 часов в месяц бесплатно)</option><option value="browser">Бесплатное в браузере — без оценки произношения</option></select>
+<p class="muted">Если бесплатный лимит Azure закончится, программа сама переключится на бесплатное распознавание в браузере до конца сессии. Денег при этом не списывается. Бесплатное распознавание браузера отправляет звук на серверы Google (Chrome) или Apple (Safari).</p></div>
+<div class="card"><h2>Резервная копия прогресса</h2>
+<p class="muted">Сохраняет карточки, баллы, письма и уровень в файл. <b>Ключи в файл не попадают.</b> Прогресс английского хранится отдельно от португальского.</p>
+<button class="b" id="bkSave">💾 Сохранить прогресс в файл</button>
+<button class="b s" id="bkLoad">📂 Загрузить прогресс из файла</button>
+<input type="file" id="bkFile" accept=".json,application/json" style="display:none">
+<div id="bkRes" class="res"></div></div>
+<div class="card"><h2>Кто учится</h2><select id="gender"><option value="m">Мужчина (переводы: «я работал»)</option><option value="f">Женщина (переводы: «я работала»)</option></select><p class="muted">После смены страница перезагрузится.</p></div>
+<div class="card"><h2>Голос и скорость</h2>
+<label>Голос</label><select id="voice"><option value="en-US-JennyNeural">Jenny (женский)</option><option value="en-US-GuyNeural">Guy (мужской)</option><option value="en-US-AriaNeural">Aria (женский)</option><option value="en-US-DavisNeural">Davis (мужской)</option></select>
+<label>Скорость</label><select id="rate"><option value="-10%">Немного медленнее (рекомендуется)</option><option value="0%">Обычная</option><option value="-25%">Медленно</option></select></div>
+<div class="card"><h2>Расход бесплатных лимитов (этот месяц, этот браузер, вместе с португальским)</h2><div id="usage"></div></div>
+</section>
+</main>
+<script>
+/* ===================== ДАННЫЕ: ГЛАГОЛЫ ДЛЯ ТАБЛИЦ ===================== */
+const SUBJ=["I","you","he","she","we","they"];
+const SUBJ_RU=["я","ты","он","она","мы","они"];
+const RU_PI=[0,1,2,2,3,4];
+const V=(base,s,past,pp,ing,obj,ru,pf)=>({en:{base,s,past,pp,ing},obj,ru,pf});
+const VERBS={
+ work:V("work","works","worked","worked","working",["at home","дома"],{pres:["работаю","работаешь","работает","работаем","работают"],past:["работал","работала","работали"],inf:"работать",tr:"работать"}),
+ learn:V("learn","learns","learned","learned","learning",["English","английский"],{pres:["учу","учишь","учит","учим","учат"],past:["учил","учила","учили"],inf:"учить",tr:"учить"}),
+ cook:V("cook","cooks","cooked","cooked","cooking",["dinner","ужин"],{pres:["готовлю","готовишь","готовит","готовим","готовят"],past:["готовил","готовила","готовили"],inf:"готовить",tr:"готовить"},{past:["приготовил","приготовила","приготовили"],fut:["приготовлю","приготовишь","приготовит","приготовим","приготовят"],inf:"приготовить"}),
+ watch:V("watch","watches","watched","watched","watching",["the news","новости"],{pres:["смотрю","смотришь","смотрит","смотрим","смотрят"],past:["смотрел","смотрела","смотрели"],inf:"смотреть",tr:"смотреть"}),
+ speak:V("speak","speaks","spoke","spoken","speaking",["Portuguese","по-португальски"],{pres:["говорю","говоришь","говорит","говорим","говорят"],past:["говорил","говорила","говорили"],inf:"говорить",tr:"говорить"}),
+ go:V("go","goes","went","gone","going",["to the market","на рынок"],{pres:["хожу","ходишь","ходит","ходим","ходят"],past:["ходил","ходила","ходили"],inf:"ходить",tr:"ходить"}),
+ wait:V("wait","waits","waited","waited","waiting",["for the bus","автобус"],{pres:["жду","ждёшь","ждёт","ждём","ждут"],past:["ждал","ждала","ждали"],inf:"ждать",tr:"ждать"}),
+ talk:V("talk","talks","talked","talked","talking",["to the neighbors","с соседями"],{pres:["разговариваю","разговариваешь","разговаривает","разговариваем","разговаривают"],past:["разговаривал","разговаривала","разговаривали"],inf:"разговаривать",tr:"разговаривать"}),
+ drive:V("drive","drives","drove","driven","driving",["to Porto","в Порту"],{pres:["еду","едешь","едет","едем","едут"],past:["ехал","ехала","ехали"],inf:"ехать",tr:"ехать (на машине)"}),
+ write:V("write","writes","wrote","written","writing",["the report","отчёт"],{pres:["пишу","пишешь","пишет","пишем","пишут"],past:["писал","писала","писали"],inf:"писать",tr:"писать / написать"},{past:["написал","написала","написали"],fut:["напишу","напишешь","напишет","напишем","напишут"],inf:"написать"}),
+ fix:V("fix","fixes","fixed","fixed","fixing",["the car","машину"],{pres:["чиню","чинишь","чинит","чиним","чинят"],past:["чинил","чинила","чинили"],inf:"чинить",tr:"чинить / починить"},{past:["починил","починила","починили"],fut:["починю","починишь","починит","починим","починят"],inf:"починить"}),
+ clean:V("clean","cleans","cleaned","cleaned","cleaning",["the apartment","квартиру"],{pres:["убираю","убираешь","убирает","убираем","убирают"],past:["убирал","убирала","убирали"],inf:"убирать",tr:"убирать / убрать"},{past:["убрал","убрала","убрали"],fut:["уберу","уберёшь","уберёт","уберём","уберут"],inf:"убрать"}),
+ read:V("read","reads","read","read","reading",["the book","книгу"],{pres:["читаю","читаешь","читает","читаем","читают"],past:["читал","читала","читали"],inf:"читать",tr:"читать / прочитать"},{past:["прочитал","прочитала","прочитали"],fut:["прочитаю","прочитаешь","прочитает","прочитаем","прочитают"],inf:"прочитать"}),
+ paint:V("paint","paints","painted","painted","painting",["the kitchen","кухню"],{pres:["крашу","красишь","красит","красим","красят"],past:["красил","красила","красили"],inf:"красить",tr:"красить / покрасить"},{past:["покрасил","покрасила","покрасили"],fut:["покрашу","покрасишь","покрасит","покрасим","покрасят"],inf:"покрасить"}),
+ pack:V("pack","packs","packed","packed","packing",["the suitcase","чемодан"],{pres:["собираю","собираешь","собирает","собираем","собирают"],past:["собирал","собирала","собирали"],inf:"собирать",tr:"собирать / собрать (вещи)"},{past:["собрал","собрала","собрали"],fut:["соберу","соберёшь","соберёт","соберём","соберут"],inf:"собрать"}),
+ call:V("call","calls","called","called","calling",["the bank","в банк"],{pres:["звоню","звонишь","звонит","звоним","звонят"],past:["звонил","звонила","звонили"],inf:"звонить",tr:"звонить / позвонить"},{past:["позвонил","позвонила","позвонили"],fut:["позвоню","позвонишь","позвонит","позвоним","позвонят"],inf:"позвонить"}),
+ fly:V("fly","flies","flew","flown","flying",["to Kyiv","в Киев"],{pres:["лечу","летишь","летит","летим","летят"],past:["летел","летела","летели"],inf:"лететь",tr:"лететь / полететь"},{past:["полетел","полетела","полетели"],fut:["полечу","полетишь","полетит","полетим","полетят"],inf:"полететь"}),
+ meet:V("meet","meets","met","met","meeting",["friends","с друзьями"],{pres:["встречаюсь","встречаешься","встречается","встречаемся","встречаются"],past:["встречался","встречалась","встречались"],inf:"встречаться",tr:"встречаться / встретиться"},{past:["встретился","встретилась","встретились"],fut:["встречусь","встретишься","встретится","встретимся","встретятся"],inf:"встретиться"}),
+ see:V("see","sees","saw","seen","seeing",["the doctor","к врачу"],{pres:["иду","идёшь","идёт","идём","идут"],past:["шёл","шла","шли"],inf:"идти",tr:"идти / пойти (к врачу)"},{past:["сходил","сходила","сходили"],fut:["пойду","пойдёшь","пойдёт","пойдём","пойдут"],inf:"пойти"})
+};
+/* времена: англ. название, подсказка по-русски, маркеры EN/RU, формулы */
+const TI={
+ PS:{name:"Present Simple",hint:"обычно, регулярно",en:"every day",ru:"каждый день",f:"+ V / V-s (he, she) · − don't / doesn't V · ? Do / Does … V"},
+ PaS:{name:"Past Simple",hint:"завершено в прошлом",en:"yesterday",ru:"вчера",f:"+ V-ed / 2-я форма · − didn't V · ? Did … V"},
+ FS:{name:"Future Simple",hint:"будущее: will",en:"tomorrow",ru:"завтра",f:"+ will V · − won't V · ? Will … V"},
+ PC:{name:"Present Continuous",hint:"прямо сейчас",en:"now",ru:"сейчас",f:"+ am / is / are V-ing · − 'm not / isn't / aren't V-ing · ? Am / Is / Are … V-ing"},
+ PaC:{name:"Past Continuous",hint:"процесс в прошлом",en:"when the phone rang",ru:", когда зазвонил телефон",f:"+ was / were V-ing · − wasn't / weren't V-ing · ? Was / Were … V-ing"},
+ FC:{name:"Future Continuous",hint:"процесс в будущем",en:"at this time tomorrow",ru:"завтра в это время",f:"+ will be V-ing · − won't be V-ing · ? Will … be V-ing"},
+ PP:{name:"Present Perfect",hint:"уже / ещё не",en:"",ru:"",f:"+ have / has already V3 · − haven't / hasn't V3 yet · ? Have / Has … V3 yet"},
+ PPC:{name:"Present Perfect Continuous",hint:"длится до сих пор",en:"for two hours",ru:"уже два часа",f:"+ have / has been V-ing · − haven't / hasn't been V-ing · ? Have / Has … been V-ing"},
+ PaP:{name:"Past Perfect",hint:"раньше другого прошлого",en:"before the guests arrived",ru:"до того, как пришли гости",f:"+ had V3 · − hadn't V3 · ? Had … V3"},
+ FG:{name:"be going to",hint:"план, намерение",en:"tomorrow",ru:"завтра",f:"+ am / is / are going to V · − 'm not / isn't / aren't going to V · ? Am / Is / Are … going to V"},
+ PCF:{name:"Present Continuous (о будущем)",hint:"договорённость",en:"tomorrow at ten",ru:"завтра в десять (уже договорились)",f:"+ am / is / are V-ing + время · − isn't / aren't V-ing · ? Are … V-ing"}
+};
+/* ===================== УРОКИ ===================== */
+const E=(en,ru,o)=>Object.assign({en,ru},o||{});
+const F=ruF=>({ruF});
+const LESSONS={
+1:{title:"Урок 1. Простые времена: повторение",short:"Simple",
+ desc:"Present Simple, Past Simple, Future Simple (will) · рассказ о себе и о жизни в Португалии.",
+ gram:`<b>Present Simple</b> — то, что бывает обычно, регулярно, факты: <i>I live in Portugal. She works from home.</i> У he / she к глаголу добавляется <b>-s</b>. Вопрос и отрицание — с <b>do / does</b>: <i>Do you speak English? He doesn't drink coffee.</i><br>
+<b>Past Simple</b> — завершённое действие в прошлом, часто с yesterday, last year, ago: <i>We moved here three years ago.</i> Правильные глаголы + <b>-ed</b>, неправильные — 2-я форма (go → went). Вопрос и отрицание — <b>did</b> + 1-я форма: <i>Did you sleep well? I didn't see him.</i><br>
+<b>Future Simple</b> — <b>will</b> + глагол: решение в момент речи, обещание, прогноз: <i>I'll call you back.</i> Отрицание — <b>won't</b>.`,
+ tenses:["PS","PaS","FS"],verbs:["work","learn","cook","watch","speak","go"],
+ focus:"Present Simple, Past Simple and Future Simple (will); questions and negatives with do/does/did/will. Topic: talking about yourself, your past and your life in Portugal.",
+ intro:[E("I live in Portugal.","Я живу в Португалии."),E("I moved here three years ago.","Я переехал сюда три года назад.",F("Я переехала сюда три года назад.")),E("My wife works from home.","Моя жена работает из дома.",{enF:"My husband works from home.",ruF:"Мой муж работает из дома."}),E("We usually go shopping on Saturdays.","Обычно мы ходим за покупками по субботам."),E("Did you sleep well?","Вы хорошо спали?"),E("I'll call you back in five minutes.","Я перезвоню вам через пять минут."),E("It won't rain tomorrow.","Завтра не будет дождя.")],
+ qn:[E("Do you speak English?","Вы говорите по-английски?"),E("Does she work on Sundays?","Она работает по воскресеньям?"),E("I don't drink coffee in the evening.","Я не пью кофе вечером."),E("Where did you buy this?","Где вы это купили?"),E("We didn't go out last night.","Вчера вечером мы никуда не ходили."),E("Will you help me?","Вы мне поможете?")],
+ phr:[E("I'm from Ukraine, but I live in Portugal now.","Я из Украины, но сейчас живу в Португалии."),E("I was born in Ukraine.","Я родился в Украине.",F("Я родилась в Украине.")),E("My English is not very good yet, but I'm working on it.","Мой английский пока не очень хороший, но я над ним работаю."),E("We moved to Portugal because we liked the climate.","Мы переехали в Португалию, потому что нам понравился климат."),E("In my free time I like walking and reading.","В свободное время я люблю гулять и читать."),E("Last summer we traveled to Spain.","Прошлым летом мы ездили в Испанию."),E("Could you speak more slowly, please?","Не могли бы вы говорить помедленнее?"),E("Sorry, I didn't catch that.","Извините, я не расслышал.",F("Извините, я не расслышала."))],
+ words:[E("move abroad","переехать за границу"),E("get used to","привыкать к"),E("residence permit","вид на жительство"),E("neighborhood","район (где живёшь)"),E("rent","аренда; снимать жильё"),E("bill","счёт (за услуги)"),E("apply for","подавать заявление на"),E("on weekends","по выходным"),E("a few days ago","несколько дней назад"),E("as soon as possible","как можно скорее")],
+ writing:[{ru:"Напишите о себе: откуда вы, где живёте, чем занимаетесь, что любите делать. Используйте Present Simple и Past Simple.",min:80,max:120},{ru:"Напишите короткое письмо другу: что вы делали на прошлых выходных и что планируете на следующих (will).",min:60,max:100}]},
+2:{title:"Урок 2. Continuous: процесс",short:"Continuous",
+ desc:"Present, Past и Future Continuous · что происходит сейчас, что вы делали, когда… · дом и ремонт.",
+ gram:`<b>Present Continuous</b> (am / is / are + <b>-ing</b>) — действие идёт прямо сейчас или временно, в этот период: <i>I'm waiting for a delivery. I'm learning English this year.</i><br>
+<b>Past Continuous</b> (was / were + -ing) — процесс в определённый момент прошлого, часто фон для другого действия: <i>I was driving when you called.</i><br>
+<b>Future Continuous</b> (will be + -ing) — в определённый момент будущего действие будет идти: <i>This time tomorrow I'll be flying to Kyiv.</i><br>
+⚠️ Глаголы состояния обычно <b>без -ing</b>: know, like, want, need, believe, understand, own. Не «I'm knowing», а <i>I know.</i>`,
+ tenses:["PC","PaC","FC"],verbs:["work","cook","watch","wait","talk","drive"],
+ focus:"Present Continuous, Past Continuous (often with when/while + Past Simple), Future Continuous; state verbs are not used in -ing. Topic: what is happening now, home, renovation, background of past events.",
+ intro:[E("What are you doing right now?","Что вы сейчас делаете?"),E("I'm learning English this year.","В этом году я учу английский."),E("She's talking on the phone at the moment.","Она сейчас разговаривает по телефону."),E("I was driving when you called.","Я был за рулём, когда вы позвонили.",F("Я была за рулём, когда вы позвонили.")),E("While we were having dinner, the lights went out.","Пока мы ужинали, погас свет."),E("This time tomorrow I'll be flying to Kyiv.","Завтра в это время я буду лететь в Киев.")],
+ qn:[E("I know the answer.","Я знаю ответ. (know — глагол состояния, без -ing)"),E("I'm thinking about moving.","Я подумываю о переезде."),E("I think it's a good idea.","Я думаю, это хорошая идея."),E("It's raining again.","Опять идёт дождь."),E("Were you sleeping when I called?","Вы спали, когда я позвонил?",F("Вы спали, когда я позвонила?")),E("Will you be using the car tomorrow?","Вам завтра будет нужна машина? (вежливый вопрос о планах)")],
+ phr:[E("We're renovating the kitchen at the moment.","Сейчас мы делаем ремонт на кухне."),E("The neighbors are making a lot of noise.","Соседи очень шумят."),E("Prices are going up every month.","Цены растут каждый месяц."),E("I'm waiting for a delivery.","Я жду доставку."),E("Sorry, I was in the shower when you called.","Извините, я был в душе, когда вы звонили.",F("Извините, я была в душе, когда вы звонили.")),E("What were you doing at eight last night?","Что вы делали вчера в восемь вечера?"),E("Don't call me at six, I'll be driving.","Не звоните мне в шесть, я буду за рулём."),E("Is anyone sitting here?","Здесь кто-нибудь сидит?")],
+ words:[E("at the moment","в данный момент"),E("these days","в последнее время"),E("renovate","делать ремонт"),E("delivery","доставка"),E("noise","шум"),E("go up","расти (о ценах)"),E("while","пока, в то время как"),E("suddenly","вдруг"),E("be on the phone","разговаривать по телефону"),E("look for","искать")],
+ writing:[{ru:"Опишите, что происходит у вас дома и в городе в эти дни (Present Continuous).",min:80,max:120},{ru:"Опишите случай из прошлого: что вы делали, когда что-то произошло (Past Continuous + Past Simple).",min:80,max:120}]},
+3:{title:"Урок 3. Present Perfect или Past Simple",short:"Perfect",
+ desc:"Present Perfect, Past Simple, Present Perfect Continuous · опыт, путешествия, документы.",
+ gram:`<b>Present Perfect</b> (have / has + 3-я форма) — связь прошлого с настоящим:<br>• опыт в жизни: <i>I have never been to London. Have you ever eaten octopus?</i><br>• результат сейчас: <i>I have already submitted the documents. We haven't decided yet.</i> (already, yet, just)<br>• период ещё не закончился: <i>She has lived here since 2020.</i><br>
+<b>Past Simple</b> — если названо время в прошлом: <i>I lost my keys yesterday.</i> Нельзя: <s>I have seen him yesterday</s>.<br>
+<b>Present Perfect Continuous</b> (have / has been + -ing) — действие началось раньше и идёт до сих пор, важна длительность: <i>I have been waiting for an hour.</i><br>
+<b>for</b> — сколько времени (for two years), <b>since</b> — с какого момента (since 2020). По-русски тут часто настоящее время: «Я живу здесь с 2020 года».`,
+ tenses:["PP","PaS","PPC"],verbs:["write","fix","clean","read","paint","pack"],
+ focus:"Present Perfect (experience: ever/never; result: already/yet/just; unfinished period: for/since) versus Past Simple with a finished time; Present Perfect Continuous for duration. Topic: life experience, travel, documents.",
+ intro:[E("I have never been to London.","Я никогда не был в Лондоне.",F("Я никогда не была в Лондоне.")),E("Have you ever eaten octopus?","Вы когда-нибудь ели осьминога?"),E("We have just arrived.","Мы только что приехали."),E("She has lived here since 2020.","Она живёт здесь с 2020 года."),E("I have been waiting for an hour.","Я жду уже час."),E("I lost my keys yesterday.","Вчера я потерял ключи.",F("Вчера я потеряла ключи."))],
+ qn:[E("Have you seen my glasses?","Вы не видели мои очки?"),E("I saw him last week.","Я видел его на прошлой неделе.",F("Я видела его на прошлой неделе.")),E("How long have you lived in Portugal?","Как долго вы живёте в Португалии?"),E("When did you move to Portugal?","Когда вы переехали в Португалию?"),E("We haven't decided yet.","Мы ещё не решили."),E("It has been raining since morning.","Дождь идёт с утра.")],
+ phr:[E("I have already submitted all the documents.","Я уже подал все документы.",F("Я уже подала все документы.")),E("My residence permit has expired.","У меня истёк срок вида на жительство."),E("We have been to Spain several times.","Мы были в Испании несколько раз."),E("I have never seen such a beautiful sunset.","Я никогда не видел такого красивого заката.",F("Я никогда не видела такого красивого заката.")),E("How long have you been learning English?","Как долго вы учите английский?"),E("I have been learning it for about a year.","Я учу его около года."),E("Has the package arrived yet?","Посылка уже пришла?"),E("They have just called from the bank.","Только что звонили из банка.")],
+ words:[E("ever","когда-нибудь (в вопросе)"),E("never","никогда"),E("already","уже"),E("yet","ещё (в отрицании), уже (в вопросе)"),E("just","только что"),E("since","с (какого-то момента)"),E("for","в течение (столько времени)"),E("submit the documents","подать документы"),E("expire","истекать (о сроке)"),E("experience","опыт")],
+ writing:[{ru:"Напишите о самом интересном месте, где вы были: Present Perfect для опыта, Past Simple для деталей (когда, что делали).",min:100,max:140},{ru:"Напишите ответ коллеге: что вы уже сделали по задаче, а что ещё нет (already, yet, just).",min:80,max:120}]},
+4:{title:"Урок 4. Будущее: will, going to, планы",short:"Future",
+ desc:"will, be going to, Present Continuous для договорённостей · записи, встречи, планы.",
+ gram:`<b>will</b> — решение в момент речи, обещание, предложение помощи, прогноз-мнение: <i>I'll help you. I think prices will go down.</i><br>
+<b>be going to</b> — план или намерение, решённое заранее: <i>We're going to sell the car.</i> Также прогноз по видимым признакам: <i>Look at those clouds, it's going to rain.</i><br>
+<b>Present Continuous</b> — договорённость с конкретным временем: <i>I'm seeing the dentist on Thursday.</i><br>
+<b>Present Simple</b> — расписание: <i>The train leaves at seven.</i><br>
+⚠️ После <b>when, if, as soon as, before, after</b> о будущем — Present Simple, не will: <i>I'll call you when I get home.</i>`,
+ tenses:["FS","FG","PCF"],verbs:["call","fly","meet","see"],
+ focus:"Future forms: will (decisions, promises, predictions), be going to (plans, evidence), Present Continuous for arrangements, Present Simple after when/if/as soon as. Topic: appointments, plans, rescheduling.",
+ intro:[E("I'll help you with the bags.","Я помогу вам с сумками."),E("We're going to sell the car.","Мы собираемся продать машину."),E("Look at those clouds, it's going to rain.","Посмотрите на тучи, сейчас пойдёт дождь."),E("I'm seeing the dentist on Thursday.","В четверг я иду к стоматологу."),E("The train leaves at seven in the morning.","Поезд отправляется в семь утра."),E("I'll call you when I get home.","Я позвоню вам, когда приду домой.")],
+ qn:[E("Should I open the window?","Мне открыть окно?"),E("I think prices will go down.","Думаю, цены снизятся."),E("What are you doing this weekend?","Что вы делаете в эти выходные?"),E("Are you going to apply for citizenship?","Вы собираетесь подавать на гражданство?"),E("As soon as I hear from them, I'll let you know.","Как только они мне ответят, я вам сообщу."),E("I won't forget.","Я не забуду.")],
+ phr:[E("I'd like to make an appointment for next week.","Я хотел бы записаться на следующую неделю.",F("Я хотела бы записаться на следующую неделю.")),E("Are you free on Tuesday afternoon?","Вы свободны во вторник после обеда?"),E("Let's meet at the cafe at eleven.","Давайте встретимся в кафе в одиннадцать."),E("I'm afraid I can't make it on Friday.","Боюсь, в пятницу я не смогу."),E("Can we reschedule for Monday?","Можно перенести на понедельник?"),E("We're going to spend the summer by the ocean.","Мы собираемся провести лето у океана."),E("I'll be back in ten minutes.","Я вернусь через десять минут."),E("What time does the pharmacy close?","Во сколько закрывается аптека?")],
+ words:[E("appointment","запись (к врачу), встреча"),E("reschedule","перенести (встречу)"),E("cancel","отменить"),E("available","свободен, доступен"),E("make it","успеть, смочь прийти"),E("in advance","заранее"),E("deadline","крайний срок"),E("the day after tomorrow","послезавтра"),E("next month","в следующем месяце"),E("let you know","сообщить вам")],
+ writing:[{ru:"Напишите письмо в клинику: попросите перенести запись на другой день и предложите два варианта времени.",min:80,max:120},{ru:"Напишите о своих планах на следующий год (going to, will, Present Continuous).",min:100,max:140}]},
+5:{title:"Урок 5. Рассказ о прошлом",short:"Narrative",
+ desc:"Past Simple, Past Continuous, Past Perfect, used to · как рассказать историю · авария, эвакуатор, поездки.",
+ gram:`Когда рассказываете историю:<br>• <b>Past Simple</b> — события по порядку: <i>My car broke down. I called the insurance company.</i><br>• <b>Past Continuous</b> — фон, что происходило: <i>I was driving home when…</i><br>• <b>Past Perfect</b> (had + 3-я форма) — что случилось <b>раньше</b> другого события в прошлом: <i>When I arrived, the meeting had already started.</i><br>
+<b>used to</b> + глагол — привычка или состояние в прошлом, которых больше нет: <i>We used to live in Kyiv. I didn't use to drink coffee.</i><br>
+Связки рассказа: at first, then, after that, suddenly, meanwhile, eventually, in the end.`,
+ tenses:["PaS","PaC","PaP"],verbs:["fix","cook","clean","write","pack","read"],
+ focus:"Narrative tenses: Past Simple (sequence), Past Continuous (background), Past Perfect (earlier past), used to (past habits); story linking words. Topic: telling stories, incidents on the road, travel, life before moving.",
+ intro:[E("When I arrived, the meeting had already started.","Когда я пришёл, встреча уже началась.",F("Когда я пришла, встреча уже началась.")),E("I was walking home when it started to rain.","Я шёл домой, когда начался дождь.",F("Я шла домой, когда начался дождь.")),E("We used to live in Kyiv.","Раньше мы жили в Киеве."),E("I didn't use to drink coffee.","Раньше я не пил кофе.",F("Раньше я не пила кофе.")),E("She had never flown before that trip.","До той поездки она никогда не летала."),E("By the time we got to the station, the train had left.","Когда мы добрались до вокзала, поезд уже ушёл.")],
+ qn:[E("Did you use to play sports?","Вы раньше занимались спортом?"),E("What happened next?","Что было дальше?"),E("I realized I had left my phone at home.","Я понял, что оставил телефон дома.",F("Я поняла, что оставила телефон дома.")),E("While I was waiting, I read the newspaper.","Пока я ждал, я читал газету.",F("Пока я ждала, я читала газету.")),E("It was the first time I had seen the ocean.","Это был первый раз, когда я увидел океан.",F("Это был первый раз, когда я увидела океан.")),E("Nobody had told me about it.","Мне никто об этом не сказал.")],
+ phr:[E("Let me tell you what happened yesterday.","Давайте я расскажу, что случилось вчера."),E("At first I didn't understand what was going on.","Сначала я не понял, что происходит.",F("Сначала я не поняла, что происходит.")),E("Luckily, someone had already called the police.","К счастью, кто-то уже вызвал полицию."),E("In the end, everything turned out fine.","В конце концов всё закончилось хорошо."),E("My car broke down on the highway.","У меня сломалась машина на трассе."),E("I called the insurance company and they sent a tow truck.","Я позвонил в страховую, и они прислали эвакуатор.",F("Я позвонила в страховую, и они прислали эвакуатор.")),E("It took them an hour to get there.","Им понадобился час, чтобы доехать."),E("When I was young, I used to go fishing with my father.","В молодости я ходил с отцом на рыбалку.",F("В молодости я ходила с отцом на рыбалку."))],
+ words:[E("at first","сначала"),E("after that","после этого"),E("eventually","в конце концов"),E("meanwhile","тем временем"),E("break down","сломаться (о машине)"),E("tow truck","эвакуатор"),E("insurance company","страховая компания"),E("turn out","оказаться"),E("by the time","к тому времени, как"),E("used to","раньше (бывало)")],
+ writing:[{ru:"Напишите историю о случае в дороге или в поездке (Past Simple, Past Continuous, Past Perfect, связки at first, then, eventually).",min:120,max:160},{ru:"Напишите, как изменилась ваша жизнь после переезда (used to / didn't use to).",min:80,max:120}]},
+6:{title:"Урок 6. Условия: если…",short:"If 0-1-2",
+ desc:"Условные предложения 0, 1 и 2 типа, unless, in case · решения, советы, мечты.",
+ gram:`<b>0 тип</b> — всегда так: <b>If + Present, Present</b>. <i>If you heat ice, it melts.</i><br>
+<b>1 тип</b> — реально в будущем: <b>If + Present, will</b>. <i>If it rains tomorrow, we'll stay at home.</i> (после if — не will!)<br>
+<b>2 тип</b> — нереально или маловероятно сейчас: <b>If + Past, would</b>. <i>If I had more time, I would learn the guitar.</i> С be — <b>were</b> для всех лиц: <i>If I were you, I would call them.</i><br>
+<b>unless</b> = if not: <i>Unless you hurry, you'll miss the bus.</i><br><b>in case</b> — на случай, если: <i>Take an umbrella in case it rains.</i><br><b>as long as</b> — при условии, что.`,
+ focus:"Conditionals type 0, 1 and 2; unless, in case, as long as; If I were you. Topic: decisions, advice, dreams, money, life choices.",
+ intro:[E("If you heat ice, it melts.","Если нагреть лёд, он тает."),E("If it rains tomorrow, we'll stay at home.","Если завтра пойдёт дождь, мы останемся дома."),E("If I had more time, I would learn to play the guitar.","Если бы у меня было больше времени, я бы научился играть на гитаре.",F("Если бы у меня было больше времени, я бы научилась играть на гитаре.")),E("If I were you, I would call them.","На вашем месте я бы им позвонил.",F("На вашем месте я бы им позвонила.")),E("Unless you hurry, you'll miss the bus.","Если не поторопитесь, опоздаете на автобус."),E("What would you do if you won the lottery?","Что бы вы сделали, если бы выиграли в лотерею?")],
+ qn:[E("If I see him, I'll tell him.","Если увижу его, скажу ему."),E("If I saw him, I would tell him.","Если бы я его увидел, я бы ему сказал.",F("Если бы я его увидела, я бы ему сказала.")),E("I'll go if you come with me.","Я пойду, если вы пойдёте со мной."),E("Would you mind if I opened the window?","Вы не против, если я открою окно?"),E("If you don't understand, ask me.","Если не понимаете, спросите меня."),E("It would be great if we could meet.","Было бы здорово, если бы мы смогли встретиться.")],
+ phr:[E("If the price is right, we'll buy it.","Если цена подойдёт, мы купим."),E("If I spoke better English, I would travel more.","Если бы я лучше говорил по-английски, я бы больше путешествовал.",F("Если бы я лучше говорила по-английски, я бы больше путешествовала.")),E("What will happen if we don't pay on time?","Что будет, если мы не заплатим вовремя?"),E("If I were younger, I would study medicine.","Если бы я был моложе, я бы изучал медицину.",F("Если бы я была моложе, я бы изучала медицину.")),E("If you need anything, just let me know.","Если что-нибудь понадобится, просто скажите мне."),E("We would buy a house if prices weren't so high.","Мы бы купили дом, если бы цены не были такими высокими.")],
+ words:[E("unless","если не"),E("in case","на случай, если"),E("as long as","при условии, что"),E("otherwise","иначе"),E("afford","позволить себе (по деньгам)"),E("win the lottery","выиграть в лотерею"),E("on time","вовремя"),E("I'd rather","я бы предпочёл",F("я бы предпочла")),E("it depends","это зависит"),E("make a decision","принять решение")],
+ bank:[E("If I have time, I'll call you.","Если у меня будет время, я тебе позвоню."),E("If I had a car, I would give you a ride.","Если бы у меня была машина, я бы тебя подвёз.",F("Если бы у меня была машина, я бы тебя подвезла.")),E("If you don't mind, I'll sit here.","Если вы не против, я сяду здесь."),E("What would you do if you were me?","Что бы вы сделали на моём месте?"),E("If we don't hurry, we'll be late.","Если не поторопимся, опоздаем."),E("If I knew, I would tell you.","Если бы я знал, я бы вам сказал.",F("Если бы я знала, я бы вам сказала.")),E("Take an umbrella in case it rains.","Возьмите зонт на случай, если пойдёт дождь."),E("We'll go as long as the weather is good.","Мы поедем при условии, что будет хорошая погода."),E("Unless you call them, they won't wait.","Если вы им не позвоните, они не будут ждать."),E("It would be better if you came earlier.","Было бы лучше, если бы вы пришли пораньше.")],
+ writing:[{ru:"Что бы вы изменили в своём городе, если бы были мэром? (2-й тип: If I were…, I would…)",min:100,max:140},{ru:"Напишите другу советы о переезде в Португалию: if…, unless…, in case…",min:80,max:120}]},
+7:{title:"Урок 7. Сожаления: 3-й тип и I wish",short:"If 3 · wish",
+ desc:"Условные 3-го типа, смешанные, I wish, if only, should have · о прошлом, которое не изменить.",
+ gram:`<b>3 тип</b> — о прошлом, которое уже не изменить: <b>If + had + 3-я форма, would have + 3-я форма</b>. <i>If I had known, I would have come earlier.</i><br>
+<b>Смешанный</b>: прошлое условие, результат сейчас: <i>If I had taken that job, I would be rich now.</i><br>
+<b>I wish + Past</b> — жаль, что сейчас не так: <i>I wish I spoke Portuguese better.</i><br><b>I wish + had + 3-я форма</b> — жаль, что тогда не сделал: <i>I wish I had started earlier.</i><br><b>If only…</b> — то же, сильнее.<br>
+<b>should have + 3-я форма</b> — следовало сделать (но не сделали): <i>You should have told me.</i> <b>could have</b> — мог бы.`,
+ focus:"Third and mixed conditionals, I wish / if only (present and past), should have / could have. Topic: regrets, past decisions, lessons learned.",
+ intro:[E("If I had known, I would have come earlier.","Если бы я знал, я бы пришёл раньше.",F("Если бы я знала, я бы пришла раньше.")),E("If we had left on time, we wouldn't have missed the flight.","Если бы мы выехали вовремя, мы бы не опоздали на рейс."),E("I wish I spoke Portuguese better.","Жаль, что я не говорю по-португальски лучше."),E("I wish I had started learning English earlier.","Жаль, что я не начал учить английский раньше.",F("Жаль, что я не начала учить английский раньше.")),E("If only I had listened to you!","Если бы я только вас послушал!",F("Если бы я только вас послушала!")),E("You should have told me.","Вам следовало мне сказать.")],
+ qn:[E("I wish it were summer.","Хотел бы я, чтобы сейчас было лето.",F("Хотела бы я, чтобы сейчас было лето.")),E("I wish you had been there.","Жаль, что вас там не было."),E("What would you have done in my place?","Что бы вы сделали тогда на моём месте?"),E("It wouldn't have happened if you had been careful.","Этого бы не случилось, если бы вы были осторожны."),E("If I had taken that job, I would be rich now.","Если бы я тогда согласился на ту работу, сейчас был бы богат.",F("Если бы я тогда согласилась на ту работу, сейчас была бы богата.")),E("We shouldn't have bought that car.","Не стоило нам покупать ту машину.")],
+ phr:[E("I wish I had more free time.","Жаль, что у меня мало свободного времени."),E("If I had known about the strike, I would have taken the bus.","Если бы я знал о забастовке, я бы поехал на автобусе.",F("Если бы я знала о забастовке, я бы поехала на автобусе.")),E("I should have checked the documents.","Мне следовало проверить документы."),E("It could have been worse.","Могло быть и хуже."),E("If only we had more time!","Если бы у нас только было больше времени!"),E("I regret not learning English at school.","Жалею, что не учил английский в школе.",F("Жалею, что не учила английский в школе."))],
+ words:[E("regret","сожалеть"),E("I wish","жаль, что; хотел бы",F("жаль, что; хотела бы")),E("if only","если бы только"),E("should have done","следовало сделать"),E("could have done","мог бы сделать",F("могла бы сделать")),E("miss a flight","опоздать на рейс"),E("strike","забастовка"),E("make a mistake","ошибиться"),E("luckily","к счастью"),E("unfortunately","к сожалению")],
+ bank:[E("If I had known, I would have helped you.","Если бы я знал, я бы вам помог.",F("Если бы я знала, я бы вам помогла.")),E("I wish I could swim.","Жаль, что я не умею плавать."),E("I wish we had bought that house.","Жаль, что мы не купили тот дом."),E("You should have called me.","Вам следовало позвонить мне."),E("If it hadn't rained, we would have gone to the beach.","Если бы не дождь, мы бы пошли на пляж."),E("If only I had known that earlier!","Если бы только я знал это раньше!",F("Если бы только я знала это раньше!")),E("This wouldn't have happened if you had listened to me.","Этого бы не случилось, если бы вы меня послушали."),E("It could have been better.","Могло быть и лучше."),E("I wish you were here.","Хотел бы я, чтобы ты был здесь.",F("Хотела бы я, чтобы ты был здесь.")),E("I shouldn't have said that.","Не надо было мне это говорить.")],
+ writing:[{ru:"Напишите о решении в прошлом, которое изменило вашу жизнь: что было бы, если бы вы поступили иначе (3-й и смешанный тип).",min:120,max:160},{ru:"Напишите о трёх вещах, о которых вы жалеете или которые хотели бы изменить (I wish…, If only…).",min:80,max:120}]},
+8:{title:"Урок 8. Страдательный залог",short:"Passive",
+ desc:"Passive voice во всех основных временах, have something done · документы, сервисы, объявления.",
+ gram:`<b>Passive</b> = <b>be + 3-я форма</b>. Нужен, когда важно действие или результат, а не кто его сделал. Очень частый в документах, письмах, объявлениях.<br>
+• is made / are made — Present Simple: <i>English is spoken here.</i><br>• was made — Past Simple: <i>The documents were sent.</i><br>• has been made — Present Perfect: <i>The meeting has been canceled.</i><br>• is being made — Present Continuous: <i>Your application is being processed.</i><br>• will be made — будущее: <i>The results will be announced on Monday.</i><br>
+<b>by</b> — кем: <i>built by a famous architect</i>.<br><b>have something done</b> — вам что-то сделали по вашей просьбе: <i>I had my car repaired.</i>`,
+ focus:"Passive voice in present, past, present perfect, continuous and future; modal passive (must be signed); have something done. Topic: documents, services, official notices, repairs.",
+ intro:[E("The documents were sent last week.","Документы были отправлены на прошлой неделе."),E("Your application is being processed.","Ваше заявление находится на рассмотрении."),E("The road has been closed because of the accident.","Дорогу закрыли из-за аварии."),E("English is spoken all over the world.","На английском говорят во всём мире."),E("The results will be announced on Monday.","Результаты объявят в понедельник."),E("I had my car repaired yesterday.","Мне вчера отремонтировали машину.")],
+ qn:[E("When was the bridge built?","Когда был построен мост?"),E("The meeting has been canceled.","Встреча отменена."),E("Smoking is not allowed here.","Здесь нельзя курить."),E("We're having the kitchen painted.","Нам красят кухню."),E("Were you told about the changes?","Вам сказали об изменениях?"),E("This form must be signed by both applicants.","Эту форму должны подписать оба заявителя.")],
+ phr:[E("Your appointment has been confirmed.","Ваша запись подтверждена."),E("The payment was received yesterday.","Платёж получен вчера."),E("All fees are paid in advance.","Все сборы оплачиваются заранее."),E("My passport was stolen.","У меня украли паспорт."),E("The package will be delivered tomorrow.","Посылку доставят завтра."),E("I need to get my documents translated.","Мне нужно перевести документы у переводчика."),E("The store is closed for renovation.","Магазин закрыт на ремонт."),E("You will be contacted by email.","С вами свяжутся по электронной почте.")],
+ words:[E("application","заявление"),E("process","обрабатывать, рассматривать"),E("confirm","подтверждать"),E("sign","подписывать"),E("fee","сбор, плата"),E("deliver","доставлять"),E("be allowed","быть разрешённым"),E("translate","переводить"),E("steal","красть (stole, stolen)"),E("repair","ремонтировать")],
+ bank:[E("The documents were sent yesterday.","Документы были отправлены вчера."),E("Your order has already been delivered.","Ваш заказ уже доставлен."),E("A new bridge is being built now.","Сейчас строится новый мост."),E("We were told to wait.","Нам сказали подождать."),E("I had my car fixed.","Мне починили машину."),E("English is spoken here.","Здесь говорят по-английски."),E("The results will be published tomorrow.","Результаты будут опубликованы завтра."),E("My flight was canceled.","Мой рейс отменили."),E("This form needs to be signed.","Эту форму нужно подписать."),E("Are you being served?","Вас уже обслуживают?")],
+ writing:[{ru:"Официальное письмо в сервисную компанию: вещь была сдана в ремонт, но работа не выполнена вовремя (используйте passive).",min:100,max:140},{ru:"Опишите, как оформляется какой-либо документ в Португалии: что подаётся, проверяется, выдаётся (passive).",min:80,max:120}]},
+9:{title:"Урок 9. Косвенная речь",short:"Reported",
+ desc:"Reported speech: said, told, asked if, asked to · передать сообщение, разговор с врачом, механиком, арендодателем.",
+ gram:`Когда передаём чужие слова, время обычно <b>сдвигается назад</b>:<br>am / is → was · will → would · can → could · have done → had done · did → had done.<br><i>"I'm tired." → She said she was tired.</i><br>
+<b>say</b> — сказать (без «кому»): <i>He said (that)…</i> · <b>tell</b> + кому: <i>He told me (that)…</i><br>
+Вопросы — <b>прямой порядок слов</b>: <i>She asked me where I lived.</i> (не where did I live). Вопрос без вопросительного слова — <b>if / whether</b>: <i>The doctor asked if I smoked.</i><br>
+Просьбы и указания: <i>She asked me to close the door. He told me not to worry.</i>`,
+ focus:"Reported speech: backshift of tenses, say vs tell, reported questions with if/whether and normal word order, reported requests (asked/told someone to). Topic: passing on messages, conversations with a doctor, mechanic, landlord.",
+ intro:[E("She said she was tired.","Она сказала, что устала."),E("He told me he would call later.","Он сказал мне, что позвонит позже."),E("They said they had already paid.","Они сказали, что уже заплатили."),E("The doctor asked if I smoked.","Врач спросил, курю ли я."),E("She asked me where I lived.","Она спросила, где я живу."),E("He told me not to worry.","Он сказал мне не волноваться.")],
+ qn:[E("He said he was busy.","Он сказал, что занят."),E("She asked me to close the door.","Она попросила меня закрыть дверь."),E("They wanted to know when the store opened.","Они хотели знать, когда открывается магазин."),E("I asked whether the price included tax.","Я спросил, входит ли налог в цену.",F("Я спросила, входит ли налог в цену.")),E("He promised he would help.","Он пообещал, что поможет."),E("The receptionist told us to wait outside.","Администратор сказала нам подождать снаружи.")],
+ phr:[E("Your wife called and said she would be late.","Звонила ваша жена и сказала, что задержится.",{enF:"Your husband called and said he would be late.",ruF:"Звонил ваш муж и сказал, что задержится."}),E("The mechanic said the car would be ready on Friday.","Механик сказал, что машина будет готова в пятницу."),E("The landlord asked if we wanted to renew the contract.","Арендодатель спросил, хотим ли мы продлить договор."),E("They told me I needed another document.","Мне сказали, что нужен ещё один документ."),E("She asked me to send her a copy.","Она попросила меня прислать ей копию."),E("I was told that the office was closed.","Мне сказали, что офис закрыт.")],
+ words:[E("tell somebody","сказать кому-то"),E("ask if","спросить, ли…"),E("explain","объяснять"),E("promise","обещать"),E("remind","напоминать"),E("suggest","предлагать"),E("mention","упоминать"),E("admit","признавать"),E("warn","предупреждать"),E("landlord","арендодатель")],
+ bank:[E("He said he lived here.","Он сказал, что живёт здесь."),E("She asked how old I was.","Она спросила, сколько мне лет."),E("They said they had already left.","Они сказали, что уже ушли."),E("The doctor told me to walk more.","Врач сказал мне больше гулять."),E("I asked if the store was open.","Я спросил, открыт ли магазин.",F("Я спросила, открыт ли магазин.")),E("He promised he would call the next day.","Он пообещал, что позвонит на следующий день."),E("She said she couldn't come.","Она сказала, что не сможет прийти."),E("I was told to wait.","Мне сказали подождать."),E("He asked where I worked.","Он спросил, где я работаю."),E("She reminded me to pay the bill.","Она напомнила мне оплатить счёт.")],
+ writing:[{ru:"Перескажите недавний разговор (с врачом, соседом, механиком): кто что сказал и о чём спросил (reported speech).",min:100,max:140},{ru:"Напишите записку члену семьи о трёх звонках, пока его не было дома: кто звонил и что сказал.",min:80,max:120}]},
+10:{title:"Урок 10. Модальные: советы, правила, догадки",short:"Modals",
+ desc:"must, have to, should, mustn't, don't have to, might, can't, must have · врач, аптека, правила.",
+ gram:`<b>must</b> — сильная необходимость (так считает говорящий), <b>have to</b> — так нужно по правилам или обстоятельствам: <i>I have to renew my passport.</i><br>
+<b>mustn't</b> — нельзя! <b>don't have to</b> — не обязательно: <i>You mustn't park here. You don't have to pay now.</i><br>
+<b>should / ought to / had better</b> — совет: <i>You should see a doctor. You'd better call them.</i><br>
+<b>Догадки о настоящем</b>: must be — наверняка; might / may / could be — возможно; can't be — не может быть.<br>
+<b>О прошлом</b>: must have done, might have done, can't have done, should have done: <i>They might have missed the bus.</i>`,
+ focus:"Modal verbs: obligation (must, have to), prohibition (mustn't), lack of necessity (don't have to), advice (should, ought to, had better), deduction about present and past (must be, might have, can't have). Topic: health, pharmacy, rules, guessing what happened.",
+ intro:[E("You should see a doctor.","Вам стоит сходить к врачу."),E("I have to renew my passport.","Мне нужно продлить паспорт."),E("You don't have to pay now.","Сейчас платить не обязательно."),E("You mustn't park here.","Здесь нельзя парковаться."),E("She must be at work.","Она, наверное, на работе."),E("They might have missed the bus.","Возможно, они опоздали на автобус.")],
+ qn:[E("He can't be serious.","Он не может говорить это всерьёз."),E("You must have been tired.","Вы, должно быть, устали."),E("We could go to the beach.","Мы могли бы пойти на пляж."),E("Do I have to bring my passport?","Мне нужно взять с собой паспорт?"),E("You ought to rest more.","Вам следует больше отдыхать."),E("I might be late.","Я, возможно, опоздаю.")],
+ phr:[E("You should take this medicine twice a day.","Это лекарство нужно принимать два раза в день."),E("You mustn't drink alcohol with these pills.","С этими таблетками нельзя пить алкоголь."),E("Do I need a prescription?","Мне нужен рецепт?"),E("The pharmacy might be closed on Sunday.","В воскресенье аптека, возможно, закрыта."),E("I must have left my glasses at the clinic.","Наверное, я оставил очки в поликлинике.",F("Наверное, я оставила очки в поликлинике.")),E("You can't smoke in the building.","В здании нельзя курить."),E("We had to wait for two hours.","Нам пришлось ждать два часа."),E("You'd better call them before you go.","Вам лучше позвонить им, прежде чем идти.")],
+ words:[E("prescription","рецепт"),E("pill","таблетка"),E("side effects","побочные эффекты"),E("renew","продлевать"),E("permission","разрешение"),E("had better","лучше бы (совет)"),E("ought to","следует"),E("probably","вероятно"),E("certainly","безусловно"),E("rest","отдыхать")],
+ bank:[E("You should rest more.","Вам нужно больше отдыхать."),E("I don't have to go to work tomorrow.","Мне не нужно завтра идти на работу."),E("You mustn't take photos here.","Здесь нельзя фотографировать."),E("He must be at home.","Он, наверное, дома."),E("She might have forgotten.","Возможно, она забыла."),E("It can't be true.","Не может быть, что это правда."),E("You should have come earlier.","Вам следовало прийти раньше."),E("I had to take a taxi.","Мне пришлось взять такси."),E("You must be very hungry.","Вы, должно быть, очень голодны."),E("You'd better take an umbrella.","Лучше возьмите зонт.")],
+ writing:[{ru:"Напишите советы новому жителю Португалии: что нужно сделать, что не обязательно и чего делать нельзя (must, have to, should, don't have to, mustn't).",min:100,max:140},{ru:"Опишите загадочную ситуацию (например, сосед давно не выходит из дома) и ваши догадки: must be, might have, can't be.",min:80,max:120}]},
+11:{title:"Урок 11. Фразовые глаголы",short:"Phrasal",
+ desc:"Самые нужные фразовые глаголы для быта · магазины, телефон, дом, документы.",
+ gram:`<b>Фразовый глагол</b> = глагол + частица (up, out, off, on, down, back…). Значение часто совсем новое: <i>run out of</i> — закончиться, <i>find out</i> — узнать, <i>put off</i> — отложить.<br>
+Если дополнение — местоимение, оно стоит <b>между</b> глаголом и частицей: <i>Turn it off</i> (не <s>turn off it</s>). С существительным можно и так, и так: <i>turn off the light / turn the light off</i>.<br>
+Учите их целыми фразами — так они быстрее запоминаются. В разговоре носители используют их гораздо чаще «книжных» слов: <i>find out</i> вместо <i>discover</i>, <i>put off</i> вместо <i>postpone</i>.`,
+ focus:"Everyday phrasal verbs (find out, run out of, fill out, look after, set up, sort out, put off, get back to, pick up, show up, deal with) and object pronoun position (turn it off). Topic: shopping, phone calls, home, paperwork.",
+ intro:[E("Could you turn down the music?","Не могли бы вы сделать музыку потише?"),E("I need to find out the opening hours.","Мне нужно узнать часы работы."),E("We ran out of milk.","У нас закончилось молоко."),E("Please fill out this form.","Пожалуйста, заполните эту форму."),E("I'm looking forward to seeing you.","Я с нетерпением жду встречи с вами."),E("Don't give up!","Не сдавайтесь!")],
+ qn:[E("Turn it off, please.","Выключите это, пожалуйста."),E("Can you pick me up at the airport?","Можете забрать меня из аэропорта?"),E("I'll look into it.","Я разберусь с этим."),E("The meeting was put off until Monday.","Встречу перенесли на понедельник."),E("How do you get along with your neighbors?","Как вы ладите с соседями?"),E("I came across an interesting article.","Я наткнулся на интересную статью.",F("Я наткнулась на интересную статью."))],
+ phr:[E("Could you set up the printer for me?","Не могли бы вы настроить мне принтер?"),E("My phone keeps running out of battery.","У меня всё время садится телефон."),E("I need to sort out my taxes.","Мне нужно разобраться с налогами."),E("We're thinking of eating out tonight.","Мы думаем сегодня поужинать в ресторане."),E("Can I try it on?","Можно примерить?"),E("Hold on a second, please.","Подождите секунду, пожалуйста."),E("I'll get back to you tomorrow.","Я вам отвечу завтра."),E("Prices have gone up a lot.","Цены сильно выросли.")],
+ words:[E("find out","узнать"),E("look after","присматривать за"),E("take off","снимать (одежду); взлетать"),E("put on","надевать"),E("throw away","выбрасывать"),E("calm down","успокоиться"),E("show up","появиться, прийти"),E("carry on","продолжать"),E("check in","зарегистрироваться (в отеле, на рейс)"),E("deal with","решать (проблему), иметь дело с")],
+ bank:[E("I filled out the form.","Я заполнил форму.",F("Я заполнила форму.")),E("Turn off the light, please.","Выключите свет, пожалуйста."),E("I need to find out the address.","Мне нужно узнать адрес."),E("We ran out of bread.","У нас кончился хлеб."),E("Can you look after the dog?","Можете присмотреть за собакой?"),E("He never showed up.","Он так и не пришёл."),E("I'm looking forward to our meeting.","Я с нетерпением жду нашей встречи."),E("The meeting was put off.","Встречу отложили."),E("I'll deal with this problem.","Я разберусь с этой проблемой."),E("Calm down, please.","Успокойтесь, пожалуйста.")],
+ writing:[{ru:"Опишите свой обычный день, используя не меньше 8 фразовых глаголов (get up, set off, pick up, …).",min:100,max:140},{ru:"Напишите соседу просьбу присмотреть за домом во время вашего отъезда (look after, water the plants, take out the trash…).",min:80,max:120}]},
+12:{title:"Урок 12. Письма и связки",short:"Letters",
+ desc:"Официальные и неофициальные письма, связки however, although, therefore, despite · жалоба, запрос, возврат денег.",
+ gram:`<b>Официальное письмо</b> (американский стиль):<br>• начало: <i>Dear Sir or Madam,</i> или <i>Dear Mr. Smith,</i><br>• цель: <i>I am writing to complain about… / to inquire about…</i><br>• просьба: <i>I would be grateful if you could… / Could you please…</i><br>• вложение: <i>Please find attached…</i><br>• конец: <i>I look forward to hearing from you. Sincerely,</i> + имя.<br>
+<b>Неофициальное</b>: <i>Hi Tom, Thanks for… Take care, Best,</i><br>
+<b>Связки</b>: however — однако; although — хотя; despite + существительное — несмотря на; therefore — поэтому; as a result — в результате; in addition — кроме того; on the other hand — с другой стороны.<br>В официальных письмах — без сокращений: <i>I am, I would, do not</i>.`,
+ focus:"Formal and informal letters and emails (American style), polite requests, complaints, inquiries, refunds; linking words (however, although, despite, therefore, as a result, in addition, on the other hand). Topic: dealing with companies, schools, landlords and official offices in writing.",
+ intro:[E("I am writing to complain about the service.","Пишу, чтобы пожаловаться на обслуживание."),E("I would be grateful if you could send me the invoice.","Буду признателен, если вы пришлёте мне счёт.",F("Буду признательна, если вы пришлёте мне счёт.")),E("Please find attached a copy of my passport.","Прилагаю копию паспорта."),E("I look forward to hearing from you.","Жду вашего ответа."),E("Although it was expensive, we bought it.","Хотя это было дорого, мы это купили."),E("The flight was delayed; therefore, we missed the connection.","Рейс задержали, поэтому мы опоздали на пересадку.")],
+ qn:[E("However, the problem has not been solved.","Однако проблема не решена."),E("Despite the rain, we went out.","Несмотря на дождь, мы вышли."),E("In addition, I would like to ask about the price.","Кроме того, я хотел бы узнать цену.",F("Кроме того, я хотела бы узнать цену.")),E("On the one hand it's cheap; on the other hand it's far.","С одной стороны, это дёшево, с другой — далеко."),E("As a result, we had to cancel the trip.","В результате нам пришлось отменить поездку."),E("Could you please confirm that you received this email?","Не могли бы вы подтвердить, что получили это письмо?")],
+ phr:[E("Dear Sir or Madam,","Уважаемые господа,"),E("Thank you for your quick reply.","Спасибо за быстрый ответ."),E("I am writing to inquire about your English courses.","Пишу, чтобы узнать о ваших курсах английского."),E("Unfortunately, the item arrived damaged.","К сожалению, товар пришёл повреждённым."),E("I would like a full refund.","Я хотел бы получить полный возврат денег.",F("Я хотела бы получить полный возврат денег.")),E("Please let me know if you need any further information.","Сообщите, пожалуйста, если нужна дополнительная информация."),E("Sincerely,","С уважением,"),E("Hi Tom, thanks for your message.","Привет, Том, спасибо за сообщение.")],
+ words:[E("invoice","счёт-фактура"),E("receipt","чек, квитанция"),E("refund","возврат денег"),E("complaint","жалоба"),E("inquire","наводить справки"),E("attached","приложенный"),E("damaged","повреждённый"),E("although","хотя"),E("therefore","поэтому"),E("despite","несмотря на")],
+ bank:[E("I am writing to complain about the delay.","Пишу, чтобы пожаловаться на задержку."),E("I would appreciate a quick reply.","Буду признателен за быстрый ответ.",F("Буду признательна за быстрый ответ.")),E("Please find attached the invoice.","Прилагаю счёт."),E("Although I paid, the order did not arrive.","Хотя я заплатил, заказ не пришёл.",F("Хотя я заплатила, заказ не пришёл.")),E("Therefore, I am asking for a refund.","Поэтому я прошу вернуть деньги."),E("Despite my calls, the problem has not been solved.","Несмотря на мои звонки, проблема не решена."),E("I look forward to hearing from you.","Жду вашего ответа."),E("Thank you for your help.","Спасибо за помощь."),E("In addition, the invoice was incorrect.","Кроме того, счёт был неверным."),E("Could you call me back?","Не могли бы вы мне перезвонить?")],
+ writing:[{ru:"Официальная жалоба в интернет-магазин: товар пришёл повреждённым, просите замену или возврат денег.",min:120,max:180},{ru:"Официальное письмо в языковую школу: спросите о курсах английского уровня B2, цене, расписании и экзамене.",min:120,max:160}]}
+};
+/* ===================== ПОЛ УЧЕНИКА ===================== */
+let FEMALE=false;try{FEMALE=localStorage.getItem("en_gender")==="f"}catch(e){}
+const G=x=>({...x,en:(FEMALE&&x.enF)||x.en,ru:(FEMALE&&x.ruF)||x.ru});
+Object.values(LESSONS).forEach(L=>["intro","qn","phr","words","bank"].forEach(a=>{if(L[a])L[a]=L[a].map(G)}));
+
+/* ===================== УТИЛИТЫ ===================== */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const KEYS=["k_azure","r_azure","k_gemini","m_gemini","k_openai","m_openai"];
+function loadKeys(){KEYS.forEach(k=>{let v;try{v=localStorage.getItem("ptt_"+k)}catch(e){};if(v)$(k).value=v})}
+function saveKeys(){KEYS.forEach(k=>{try{localStorage.setItem("ptt_"+k,$(k).value.trim())}catch(e){}})}
+const key=id=>$(id).value.trim();
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+let LESSON=1;try{LESSON=+(localStorage.getItem("en_lesson")||1)||1}catch(e){}
+if(!LESSONS[LESSON])LESSON=1;
+
+/* ===================== СРАВНЕНИЕ ТЕКСТА ===================== */
+const NUM={"0":"zero","1":"one","2":"two","3":"three","4":"four","5":"five","6":"six","7":"seven","8":"eight","9":"nine","10":"ten","11":"eleven","12":"twelve","15":"fifteen","20":"twenty","30":"thirty","100":"hundred"};
+function norm(s){
+ s=" "+String(s||"").toLowerCase().replace(/[’‘`]/g,"'").replace(/[—–-]/g," ").replace(/[.,!?;:"()«»]/g," ")+" ";
+ s=s.replace(/\bwon't\b/g,"will not").replace(/\bcan't\b/g,"can not").replace(/\bcannot\b/g,"can not").replace(/\bshan't\b/g,"shall not")
+  .replace(/n't\b/g," not").replace(/'m\b/g," am").replace(/'re\b/g," are").replace(/'ve\b/g," have").replace(/'ll\b/g," will").replace(/'d\b/g," would").replace(/'s\b/g," is")
+  .replace(/\bokay\b/g,"ok").replace(/\ba hundred\b/g,"hundred").replace(/\bone hundred\b/g,"hundred");
+ s=s.replace(/\b\d+\b/g,d=>NUM[d]||d).replace(/'/g,"");
+ return s.replace(/\s+/g," ").trim().replace(/^to /,"");
+}
+function looseEq(a,b){
+ const x=norm(a),y=norm(b);if(x===y)return true;
+ const L=s=>s.replace(/\bhas\b/g,"is").replace(/\bhad\b/g,"would").replace(/\bwhether\b/g,"if").replace(/\bthat /g,"");
+ return L(x)===L(y);
+}
+function diffWords(ref,said){
+ const a=norm(ref).split(" ").filter(Boolean),b=norm(said).split(" ").filter(Boolean);
+ const n=a.length,m=b.length,d=Array.from({length:n+1},()=>Array(m+1).fill(0));
+ for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)d[i][j]=a[i]===b[j]?d[i+1][j+1]+1:Math.max(d[i+1][j],d[i][j+1]);
+ const out=[];let i=0,j=0;
+ while(i<n&&j<m){if(a[i]===b[j]){out.push({w:a[i],acc:100,err:"None"});i++;j++}else if(d[i+1][j]>=d[i][j+1]){out.push({w:a[i],err:"Omission"});i++}else{out.push({w:b[j],err:"Insertion"});j++}}
+ while(i<n)out.push({w:a[i++],err:"Omission"});while(j<m)out.push({w:b[j++],err:"Insertion"});
+ return out;
+}
+
+/* ===================== РАСХОД ===================== */
+function month(){const d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)}
+function useAdd(kind,n){const u=LS.get("pl_usage",{});if(u.m!==month()){u.m=month();u.stt=0;u.tts=0}u[kind]=(u[kind]||0)+n;LS.set("pl_usage",u);showUsage()}
+function showUsage(){const u=LS.get("pl_usage",{});const ok=u.m===month();const stt=ok?(u.stt||0):0,tts=ok?(u.tts||0):0;
+ const o=LS.get("pl_oacost",{});
+ $("usage").innerHTML=`Распознавание речи Azure: <b>${(stt/60).toFixed(1)} мин</b> из 300 мин (5 часов) бесплатно<br>Озвучка Azure: <b>${tts.toLocaleString("ru")}</b> символов из 500 000 бесплатно<br>${o.m===month()&&o.n?`Учитель OpenAI: <b>${o.n}</b> ответов, примерно <b>$${o.usd.toFixed(3)}</b><br>`:""}<span class="muted">Счётчик общий для английской и португальской программ в этом браузере. Если ключ Azure используют несколько человек, общий расход больше.</span>`}
+
+/* ===================== АУДИО-КЭШ ===================== */
+const DB={open(){return new Promise((res,rej)=>{const q=indexedDB.open("en_audio",1);q.onupgradeneeded=()=>q.result.createObjectStore("a");q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})},
+ async get(k){try{const d=await this.open();return await new Promise(r=>{const q=d.transaction("a").objectStore("a").get(k);q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)})}catch(e){return null}},
+ async put(k,v){try{const d=await this.open();await new Promise(r=>{const t=d.transaction("a","readwrite");t.objectStore("a").put(v,k);t.oncomplete=r;t.onerror=r})}catch(e){}}};
+
+/* ===================== ОЗВУЧКА (Azure) ===================== */
+let player=null;
+function stopAudio(){if(player){player.pause();player=null}}
+function xml(s){return s.replace(/[<>&'"]/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;","'":"&apos;",'"':"&quot;"}[c]))}
+async function ttsBlob(text,rate,voice){
+ voice=voice||$("voice").value||"en-US-JennyNeural";
+ const k=voice+"|"+rate+"|"+text;let b=await DB.get(k);if(b)return b;
+ if(!key("k_azure"))throw new Error("Нет ключа Azure: откройте ⚙︎ Настройки.");
+ const ssml=`<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="en-US"><voice name="${voice}"><prosody rate="${rate}">${xml(text)}</prosody></voice></speak>`;
+ const r=await fetch(`https://${key("r_azure")}.tts.speech.microsoft.com/cognitiveservices/v1`,{method:"POST",
+  headers:{"Ocp-Apim-Subscription-Key":key("k_azure"),"Content-Type":"application/ssml+xml","X-Microsoft-OutputFormat":"audio-24khz-48kbitrate-mono-mp3"},body:ssml});
+ if(r.status===400&&voice!=="en-US-JennyNeural")return ttsBlob(text,rate,"en-US-JennyNeural");
+ if(!r.ok)throw new Error("Озвучка Azure "+r.status+": "+(await r.text()).slice(0,200));
+ b=await r.blob();useAdd("tts",text.length);await DB.put(k,b);return b;
+}
+async function say(text,opt={}){
+ stopAudio();const rate=opt.slow?"-30%":($("rate").value||"-10%");
+ const b=await ttsBlob(text,rate);
+ const a=new Audio(URL.createObjectURL(b));player=a;
+ await new Promise(res=>{a.onended=res;a.onerror=res;a.play().catch(res)});
+}
+
+/* ===================== ЗАПИСЬ ===================== */
+const Rec={mr:null,stream:null,chunks:[],timer:null,
+ async start(){
+  this.stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,channelCount:1}});
+  this.chunks=[];this.mr=new MediaRecorder(this.stream);
+  const p=new Promise(res=>{this.mr.onstop=()=>{this.stream.getTracks().forEach(t=>t.stop());const b=new Blob(this.chunks,{type:this.mr.mimeType||"audio/webm"});this.mr=null;clearTimeout(this.timer);res(b)}});
+  this.mr.ondataavailable=e=>{if(e.data&&e.data.size)this.chunks.push(e.data)};
+  this.mr.start();this.timer=setTimeout(()=>this.stop(),55000);return p;
+ },
+ stop(){if(this.mr&&this.mr.state!=="inactive")this.mr.stop()},
+ get active(){return !!this.mr}
+};
+async function toWav16k(blob){
+ const ab=await blob.arrayBuffer();
+ const ctx=new (window.AudioContext||window.webkitAudioContext)();
+ const dec=await ctx.decodeAudioData(ab);try{ctx.close()}catch(e){}
+ const len=Math.max(1,Math.ceil(dec.duration*16000));
+ const off=new OfflineAudioContext(1,len,16000);
+ const src=off.createBufferSource();src.buffer=dec;src.connect(off.destination);src.start();
+ const out=(await off.startRendering()).getChannelData(0);
+ const buf=new ArrayBuffer(44+out.length*2),v=new DataView(buf);
+ const w=(o,t)=>{for(let i=0;i<t.length;i++)v.setUint8(o+i,t.charCodeAt(i))};
+ w(0,"RIFF");v.setUint32(4,36+out.length*2,true);w(8,"WAVE");w(12,"fmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
+ v.setUint32(24,16000,true);v.setUint32(28,32000,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,"data");v.setUint32(40,out.length*2,true);
+ for(let i=0;i<out.length;i++){const x=Math.max(-1,Math.min(1,out[i]));v.setInt16(44+i*2,x<0?x*0x8000:x*0x7fff,true)}
+ return {wav:new Blob([buf],{type:"audio/wav"}),sec:dec.duration};
+}
+/* бесплатное распознавание браузера */
+const BR={r:null,get active(){return !!this.r},stop(){if(this.r)try{this.r.stop()}catch(e){}},
+ listen(){return new Promise((res,rej)=>{
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR)return rej(new Error("Этот браузер не умеет бесплатно распознавать речь. Откройте программу в Chrome или Safari, или включите Azure в ⚙︎ Настройках."));
+  const r=new SR();r.lang="en-US";r.interimResults=false;r.continuous=true;r.maxAlternatives=1;
+  let txt="",err=null;
+  r.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++)if(e.results[i].isFinal)txt+=e.results[i][0].transcript+" "};
+  r.onerror=e=>{if(e.error!=="no-speech"&&e.error!=="aborted")err=e.error};
+  r.onend=()=>{this.r=null;if(err)rej(new Error(err==="not-allowed"?"Нет доступа к микрофону: разрешите его для этой страницы.":"Ошибка распознавания браузера: "+err));else res(txt.trim())};
+  this.r=r;r.start();
+ })}};
+let sessionFallback=false;
+function sttMode(){return sessionFallback?"browser":($("sttMode").value||"azure")}
+
+/* ===================== AZURE: РАСПОЗНАВАНИЕ И ОЦЕНКА ===================== */
+function sttUrl(){return `https://${key("r_azure")}.stt.speech.microsoft.com/speech/recognition/conversation/cognitiveservices/v1?language=en-US&format=detailed`}
+async function azurePost(wav,extraHeaders){
+ if(!key("k_azure"))throw new Error("Нет ключа Azure: откройте ⚙︎ Настройки.");
+ for(let a=0;a<3;a++){
+  const r=await fetch(sttUrl(),{method:"POST",headers:Object.assign({"Ocp-Apim-Subscription-Key":key("k_azure"),"Content-Type":"audio/wav; codecs=audio/pcm; samplerate=16000","Accept":"application/json"},extraHeaders||{}),body:wav});
+  if(r.status===403||r.status===429){const t=await r.text();if(r.status===403||/quota/i.test(t)){const e=new Error("Бесплатный лимит распознавания Azure на этот месяц закончился.");e.quota=true;throw e}await sleep(2500);continue}
+  if(r.status>=500){await sleep(2500);continue}
+  if(!r.ok){const t=await r.text();const e=new Error("Распознавание Azure "+r.status+": "+t.slice(0,200));e.status=r.status;throw e}
+  return await r.json();
+ }
+ throw new Error("Сервис Azure занят, попробуйте через минуту.");
+}
+let noProsody=false;
+async function assess(wav,ref){
+ const mk=(miscue,pros)=>{const c={ReferenceText:ref,GradingSystem:"HundredMark",Granularity:"Word",Dimension:"Comprehensive"};if(miscue)c.EnableMiscue="True";if(pros)c.EnableProsodyAssessment="True";return btoa(unescape(encodeURIComponent(JSON.stringify(c))))};
+ const tries=noProsody?[[true,false],[false,false]]:[[true,true],[true,false],[false,false]];
+ for(let i=0;i<tries.length;i++){
+  try{const j=await azurePost(wav,{"Pronunciation-Assessment":mk(...tries[i])});return parseAssess(j)}
+  catch(e){if(e.status===400&&i<tries.length-1){if(tries[i][1])noProsody=true;continue}throw e}
+ }
+}
+function parseAssess(j){
+ if(j.RecognitionStatus&&j.RecognitionStatus!=="Success")return {none:true,status:j.RecognitionStatus};
+ const nb=(j.NBest||[])[0]||{};const pa=nb.PronunciationAssessment||nb;
+ const words=(nb.Words||[]).map(w=>{const p=w.PronunciationAssessment||w;return {w:w.Word,acc:p.AccuracyScore,err:p.ErrorType||"None"}});
+ return {text:nb.Display||j.DisplayText||"",acc:pa.AccuracyScore,pron:pa.PronScore,flu:pa.FluencyScore,comp:pa.CompletenessScore,pros:pa.ProsodyScore,words};
+}
+async function recognizeAz(wav){const j=await azurePost(wav);if(j.RecognitionStatus&&j.RecognitionStatus!=="Success")return "";return ((j.NBest||[])[0]||{}).Display||j.DisplayText||""}
+
+/* единая кнопка микрофона: 1-й клик — слушать, 2-й — стоп. Возвращает результат или null */
+async function listen(btn,label,ref){
+ if(Rec.active){Rec.stop();return null}
+ if(BR.active){BR.stop();return null}
+ stopAudio();
+ btn.classList.add("rec");btn.textContent="⏹ Стоп";
+ const done=()=>{btn.classList.remove("rec");btn.disabled=false;btn.textContent=label};
+ try{
+  if(sttMode()==="browser"){
+   const t=await BR.listen();
+   btn.classList.remove("rec");
+   if(!t)return {none:true};
+   return ref?{text:t,words:diffWords(ref,t),pron:null,free:true}:{text:t,free:true};
+  }
+  let blob;
+  try{blob=await Rec.start()}catch(e){throw new Error("Нет доступа к микрофону. Разрешите микрофон для этой страницы (значок слева в адресной строке) и попробуйте снова.\n"+(e.message||e))}
+  btn.classList.remove("rec");btn.textContent="⏳ Проверяю…";btn.disabled=true;
+  const {wav,sec}=await toWav16k(blob);
+  if(sec<0.4)throw new Error("Запись слишком короткая. Нажмите 🎤, скажите фразу, затем «Стоп».");
+  try{
+   useAdd("stt",sec);
+   if(ref)return await assess(wav,ref);
+   const t=await recognizeAz(wav);return t?{text:t}:{none:true};
+  }catch(e){
+   if(e.quota){sessionFallback=true;throw new Error("Бесплатный лимит Azure на этот месяц закончился. Программа переключилась на бесплатное распознавание браузера (без оценки произношения). Нажмите 🎤 ещё раз.")}
+   throw e;
+  }
+ }finally{done()}
+}
+function wordsHtml(r){
+ return (r.words||[]).map(x=>{let c=x.err==="Omission"?"o":x.err==="Insertion"?"i":(x.acc>=80?"g":x.acc>=60?"y":"r");
+  const t=x.err==="Omission"?"пропущено":x.err==="Insertion"?"лишнее слово":"точность "+Math.round(x.acc||0);
+  return `<span class="w ${c}" title="${t}">${esc(x.w)}</span>`}).join(" ");
+}
+function scoreOf(r){return r.pron!=null?r.pron:r.acc}
+function verdict(s){return s>=85?"Отлично!":s>=70?"Хорошо. Можно ещё чище.":s>=50?"Неплохо, повторите ещё раз.":"Послушайте эталон медленно 🐢 и попробуйте снова."}
+function scoreHtml(r){
+ if(r.free)return `<span class="muted">Распознано: «${esc(r.text)}» · оценка произношения недоступна в бесплатном режиме</span>`;
+ const s=scoreOf(r);if(s==null)return "";
+ return `<span class="score">${Math.round(s)}/100</span> — ${verdict(s)}`+(r.pros!=null?` <span class="pill">интонация ${Math.round(r.pros)}</span>`:"")+(r.flu!=null?` <span class="pill">беглость ${Math.round(r.flu)}</span>`:"");
+}
+function saveScore(id,score){if(score==null)return;const p=LS.get("en_prog",{});const e=p[id]||{best:0,n:0};e.n++;e.last=Math.round(score);e.best=Math.max(e.best,Math.round(score));e.t=Date.now();p[id]=e;LS.set("en_prog",p)}
+
+/* ===================== КАРТОЧКИ ФРАЗ ===================== */
+function cardHtml(p,id){return `<div class="card" data-id="${id}"><div class="en">${esc(p.en)}</div><div class="ru">${esc(p.ru)}</div>
+<button class="b s" data-act="play">▶ Слушать</button><button class="b s" data-act="slow">🐢 Медленно</button><button class="b mic" data-act="mic">🎤 Сказать</button>
+<div class="res"></div></div>`}
+function bindCards(container,items,prefix){
+ container.innerHTML=items.map((p,i)=>cardHtml(p,prefix+i)).join("");
+ container.querySelectorAll(".card").forEach((card,i)=>{
+  const p=items[i],res=card.querySelector(".res");
+  card.querySelector('[data-act="play"]').onclick=()=>say(p.en).catch(e=>res.innerHTML=`<div class="err">${esc(e.message)}</div>`);
+  card.querySelector('[data-act="slow"]').onclick=()=>say(p.en,{slow:true}).catch(e=>res.innerHTML=`<div class="err">${esc(e.message)}</div>`);
+  const mb=card.querySelector('[data-act="mic"]');
+  mb.onclick=()=>listen(mb,"🎤 Сказать",p.en).then(r=>{
+    if(!r)return;
+    if(r.none){res.innerHTML=`<div class="err">Не расслышал. Говорите чуть громче и ближе к микрофону.</div>`;return}
+    saveScore(card.dataset.id,scoreOf(r));
+    res.innerHTML=`<div>${wordsHtml(r)}</div><div>${scoreHtml(r)}</div>`;
+  }).catch(e=>res.innerHTML=`<div class="err">${esc(e.message||e)}</div>`);
+ });
+}
+
+/* ===================== ГЕНЕРАТОР ФРАЗ ДЛЯ ТАБЛИЦ ===================== */
+const BE_P=["am","are","is","is","are","are"],BE_PN=["'m not","aren't","isn't","isn't","aren't","aren't"],BE_PA=["was","were","was","was","were","were"],BE_PAN=["wasn't","weren't","wasn't","wasn't","weren't","weren't"],HAVE=["have","have","has","has","have","have"],HAVEN=["haven't","haven't","hasn't","hasn't","haven't","haven't"];
+const RU_BUD=["буду","будешь","будет","будет","будем","будут"],RU_SOB=["собираюсь","собираешься","собирается","собирается","собираемся","собираются"];
+function enPhrase(vk,t,i,k){
+ const v=VERBS[vk],e=v.en,S=SUBJ[i],third=i===2||i===3,obj=v.obj[0],m=TI[t].en;
+ let w;
+ const q=k==="?",n=k==="-";
+ const be=(arr,neg)=>{if(q)return [cap(arr[i]),S];if(n)return neg[i].startsWith("'")?[S+neg[i]]:[S,neg[i]];return [S,arr[i]]};
+ switch(t){
+  case"PS":w=q?[third?"Does":"Do",S,e.base]:n?[S,third?"doesn't":"don't",e.base]:[S,third?e.s:e.base];break;
+  case"PaS":w=q?["Did",S,e.base]:n?[S,"didn't",e.base]:[S,e.past];break;
+  case"FS":w=q?["Will",S,e.base]:n?[S,"won't",e.base]:[S,"will",e.base];break;
+  case"PC":case"PCF":w=[...be(BE_P,BE_PN),e.ing];break;
+  case"PaC":w=[...be(BE_PA,BE_PAN),e.ing];break;
+  case"FC":w=q?["Will",S,"be",e.ing]:n?[S,"won't be",e.ing]:[S,"will be",e.ing];break;
+  case"FG":w=[...be(BE_P,BE_PN),"going to",e.base];break;
+  case"PP":w=q?[cap(HAVE[i]),S,e.pp]:n?[S,HAVEN[i],e.pp]:[S,HAVE[i],"already",e.pp];break;
+  case"PPC":w=q?[cap(HAVE[i]),S,"been",e.ing]:n?[S,HAVEN[i],"been",e.ing]:[S,HAVE[i],"been",e.ing];break;
+  case"PaP":w=q?["Had",S,e.pp]:n?[S,"hadn't",e.pp]:[S,"had",e.pp];break;
+ }
+ const tail=t==="PP"?(q||n?"yet":""):m;
+ let s=[...w,obj,tail].filter(Boolean).join(" ").replace(/ I /," I ");
+ s=s.replace(/^i /,"I ");
+ return cap(s)+(q?"?":".");
+}
+function ruPhrase(vk,t,i,k){
+ const v=VERBS[vk],pi=RU_PI[i],gi=i===0?(FEMALE?1:0):i===3?1:i>=4?2:0;
+ const R=v.ru,P=v.pf;let vf;
+ switch(t){
+  case"PS":case"PC":case"PPC":case"PCF":vf=R.pres[pi];break;
+  case"PaS":vf=(k==="-"?R:(P||R)).past[gi];break;
+  case"PaP":case"PP":vf=(P||R).past[gi];break;
+  case"PaC":vf=R.past[gi];break;
+  case"FS":vf=P?P.fut[pi]:RU_BUD[i]+" "+R.inf;break;
+  case"FC":vf=RU_BUD[i]+" "+R.inf;break;
+  case"FG":vf=RU_SOB[i]+" "+(P&&k!=="-"?P.inf:R.inf);break;
+ }
+ const neg=k==="-";let pre="";
+ if(t==="PP")pre=neg?"ещё не":"уже";else if(neg)pre="не";
+ const mk=TI[t].ru;
+ let s=[SUBJ_RU[i],pre,vf,v.obj[1]].filter(Boolean).join(" ");
+ s+=mk.startsWith(",")?mk:(mk?" "+mk:"");
+ return cap(s)+(k==="?"?"?":".");
+}
+
+/* ===================== ПРАВИЛО И ТАБЛИЦА ===================== */
+function renderMatrix(){
+ const L=LESSONS[LESSON];if(!L.tenses)return;
+ const vk=$("verbSel").value,v=VERBS[vk];
+ let h=`<table class="m"><tr><th></th>${L.tenses.map(t=>`<th>${TI[t].name}<br><span class="tr">${TI[t].hint}</span></th>`).join("")}</tr>`;
+ SUBJ.forEach((S,i)=>{
+  h+=`<tr><td><b>${S}</b><br><span class="tr">${SUBJ_RU[i]}</span></td>`+L.tenses.map(t=>{const en=enPhrase(vk,t,i,"+");return `<td class="c" data-say="${esc(en)}"><b>${esc(en)}</b><br><span class="tr">${esc(ruPhrase(vk,t,i,"+"))}</span></td>`}).join("")+`</tr>`;
+ });
+ h+=`<tr><td class="muted">Формула</td>${L.tenses.map(t=>`<td class="muted legend">${esc(TI[t].f)}</td>`).join("")}</tr></table><p class="muted">Нажмите на клетку, чтобы послушать.</p>`;
+ $("matrix").innerHTML=h;
+ $("matrix").querySelectorAll("td.c").forEach(td=>td.onclick=()=>say(td.dataset.say).catch(e=>alert(e.message)));
+}
+
+/* ===================== ТРЕНАЖЁР ===================== */
+let cur=null;
+const FORMS=[["?","❓ Вопрос"],["+","✅ Утверждение"],["-","❌ Отрицание"]];
+let dVerb=LS.get("en_dverb","work");
+function gridGet(){return LS.get("en_grid",{})}
+function gKey(){return LESSON+":"+dVerb}
+function isBank(){return !LESSONS[LESSON].tenses}
+function renderGrid(){
+ const L=LESSONS[LESSON];
+ if(isBank()){const b=LS.get("en_bank",{})[LESSON]||{};const n=Object.keys(b).length;
+  $("grid").innerHTML=`<div class="muted" style="margin-top:6px">Фраз урока переведено верно: <b>${n} из ${L.bank.length}</b>${n===L.bank.length?" 🎉 Все фразы пройдены!":""}</div>`;return}
+ const g=gridGet()[gKey()]||{};
+ let h=`<table class="g3"><tr><th></th>${L.tenses.map(t=>`<th>${TI[t].name}</th>`).join("")}</tr>`;
+ h+=`<tr><td class="fm muted">Формула</td>${L.tenses.map(t=>`<td class="fm">${esc(TI[t].f).replace(/ · /g,"<br>")}</td>`).join("")}</tr>`;
+ FORMS.forEach(f=>{h+=`<tr><td>${f[1]}</td>${L.tenses.map(t=>{const k=t+"|"+f[0],v=g[k];
+   const isCur=cur&&!cur.bank&&cur.verb===dVerb&&cur.tense===t&&cur.form===f[0];
+   return `<td class="${v?"done":""} ${isCur?"cur":""}">${v?"✓ "+esc(v):(isCur?"← сейчас":"")}</td>`}).join("")}</tr>`});
+ const n=Object.keys(g).length;
+ h+=`</table><div class="muted legend" style="margin-top:4px">Заполнено: <b>${n} из 9</b>${n===9?" 🎉 Таблица заполнена! Выберите другой глагол.":""}</div>`;
+ $("grid").innerHTML=h;
+}
+function makeTask(){
+ const L=LESSONS[LESSON];
+ if(isBank()){const b=LS.get("en_bank",{})[LESSON]||{};const pool=L.bank.filter(x=>!b[x.en]);const arr=pool.length?pool:L.bank;const x=arr[Math.floor(Math.random()*arr.length)];
+  return {en:x.en,ru:x.ru,id:"E"+LESSON+"b:"+x.en,bank:true}}
+ const g=gridGet()[gKey()]||{};
+ const all=[];L.tenses.forEach(t=>FORMS.forEach(f=>all.push([t,f[0]])));
+ const free=all.filter(([t,f])=>!g[t+"|"+f]);const pool=free.length?free:all;
+ const [tense,form]=pool[Math.floor(Math.random()*pool.length)];
+ const i=form==="?"?1+Math.floor(Math.random()*5):Math.floor(Math.random()*6);
+ return {en:enPhrase(dVerb,tense,i,form),ru:ruPhrase(dVerb,tense,i,form),id:"d|"+dVerb+"|"+tense+"|"+i+"|"+form,verb:dVerb,tense,form};
+}
+function newTask(){cur=makeTask();$("dPrompt").textContent=cur.ru+(cur.bank?"":"  · "+TI[cur.tense].name);$("dRes").innerHTML="";$("dMic").disabled=false;$("dShow").disabled=false;renderGrid()}
+function showAnswer(extra){$("dRes").innerHTML=(extra||"")+`<div class="card"><div class="en">${esc(cur.en)}</div><button class="b s" id="dPlay">▶ Слушать правильный ответ</button><button class="b s" id="dSlow">🐢</button></div>`;
+ $("dPlay").onclick=()=>say(cur.en).catch(e=>alert(e.message));$("dSlow").onclick=()=>say(cur.en,{slow:true}).catch(()=>{})}
+function drillStat(){const s=LS.get("en_drill",{ok:0,n:0});$("dStat").textContent=s.n?`Правильно: ${s.ok} из ${s.n}`:""}
+function markDone(){
+ if(cur.bank){const b=LS.get("en_bank",{});b[LESSON]=b[LESSON]||{};b[LESSON][cur.en]=1;LS.set("en_bank",b)}
+ else{const g=gridGet();g[gKey()]=g[gKey()]||{};g[gKey()][cur.tense+"|"+cur.form]=cur.en;LS.set("en_grid",g)}
+ renderGrid();
+}
+$("dNew").onclick=newTask;
+$("dVerbSel").onchange=()=>{dVerb=$("dVerbSel").value;LS.set("en_dverb",dVerb);cur=null;$("dPrompt").textContent="Нажмите «Новое задание»";$("dRes").innerHTML="";$("dMic").disabled=true;$("dShow").disabled=true;renderGrid()};
+$("gClear").onclick=()=>{if(!confirm("Очистить отметки тренажёра для этого урока?"))return;
+ if(isBank()){const b=LS.get("en_bank",{});delete b[LESSON];LS.set("en_bank",b)}else{const g=gridGet();delete g[gKey()];LS.set("en_grid",g)}renderGrid()};
+function setNavH(){document.documentElement.style.setProperty("--navh",($("nav").offsetHeight||56)+"px")}
+window.addEventListener("resize",setNavH);setTimeout(setNavH,0);
+$("dShow").onclick=()=>showAnswer();
+$("dMic").onclick=()=>{const task=cur;listen($("dMic"),"🎤 Сказать",task.en).then(async r=>{
+  if(!r)return;
+  if(r.none){$("dRes").innerHTML=`<div class="err">Не расслышал. Скажите ещё раз, громче.</div>`;return}
+  let ok=looseEq(r.text,task.en),aiNote="";
+  if(!ok&&haveAI()){$("dRes").innerHTML=`<div class="muted">Распознано: «${esc(r.text)}». Учитель проверяет вариант…</div>`;
+   try{const j=await aiJudge(task.ru,task.en,r.text);ok=!!j.ok;aiNote=j.fix_ru||""}catch(e){aiNote=""}}
+  const s=LS.get("en_drill",{ok:0,n:0});s.n++;if(ok)s.ok++;LS.set("en_drill",s);
+  if(ok)markDone();
+  saveScore(task.id,ok?scoreOf(r):0);
+  const head=ok?`<div><b style="color:var(--ok)">✓ Верно!</b> ${scoreHtml(r)}</div>`:`<div><b style="color:var(--bad)">✗ Не совсем.</b> Распознано: «${esc(r.text)}»</div>`;
+  showAnswer(head+(aiNote?`<div class="wfix">✎ ${esc(aiNote)}</div>`:"")+(r.free?"":`<div>${wordsHtml(r)}</div>`));drillStat();
+}).catch(e=>$("dRes").innerHTML=`<div class="err">${esc(e.message||e)}</div>`)};
+
+/* ===================== ИИ-УЧИТЕЛЬ ===================== */
+const STUDENT=()=>FEMALE?"a Russian-speaking adult woman from Ukraine living in Portugal":"a Russian-speaking adult man from Ukraine (born 1962) living in Portugal";
+const LEVEL=()=>{const l=LS.get("en_level",null);return l&&l.level?l.level:"A2-B1"};
+function buildSYS(n){
+ const L=LESSONS[n];
+ return `You are a friendly, patient AMERICAN English teacher for ${STUDENT()}. Current level: ${LEVEL()}. Goal: B2 — fluent everyday conversation and confident letters/emails/documents.
+This is Lesson ${n}: ${L.title.replace(/^Урок \d+\. /,"")}. Focus: ${L.focus}
+Rules:
+- American English spelling and vocabulary.
+- Each reply: 2-3 natural sentences (max 45 words) slightly above the student's level, then ONE open question that invites a long answer (3-4 sentences) and naturally requires the lesson grammar. Topics from real life: Portugal, travel, health, documents, home, plans, news, opinions.
+- The student's text is speech-recognition output: ignore punctuation and capitalization. If it is unintelligible, kindly ask to repeat.
+- If the student's answer has grammar mistakes, wrong words or unnatural phrasing, put a short explanation IN RUSSIAN plus the corrected English sentence in "fix_ru"; otherwise "fix_ru" is "". If the answer is very short, encourage a longer answer.
+Answer ONLY with JSON: {"pt":"your reply in English","ru":"Russian translation of pt","fix_ru":"correction in Russian with the corrected English sentence, or empty"}`;
+}
+const DIAG_SYS=()=>`You are an experienced examiner running a short spoken English PLACEMENT TEST for ${STUDENT()}. The test has exactly 10 questions, asked ONE at a time, getting gradually harder: A2 (about yourself, daily routine), B1 (past experience, future plans, describing a problem), B2 (opinions with reasons, hypothetical situations "What would you do if…", comparing options), C1 (abstract topics). Use American English. Do not correct mistakes during the test ("fix_ru" is always ""). Keep each question short and clear.
+The student's text is speech-recognition output: ignore punctuation.
+For questions 1-10 answer ONLY with JSON: {"pt":"short comment + next question in English","ru":"Russian translation","fix_ru":"","q":question_number}
+After the student's answer to question 10, answer ONLY with JSON: {"done":true,"pt":"short thank-you in English","ru":"translation","fix_ru":"","level":"A2|A2+|B1|B1+|B2|B2+|C1","report_ru":"report IN RUSSIAN: 1) estimated CEFR level and why; 2) strengths; 3) typical mistakes with 3-5 concrete examples from the answers and corrections; 4) three priorities for the next month","lessons":[list of recommended lesson numbers from: ${Object.entries(LESSONS).map(([k,l])=>k+" "+l.short).join(", ")}]}`;
+let SYS=buildSYS(LESSON),diagMode=false;
+let gemModel=null,gemCands=[],chat=[];
+function haveAI(){return !!(key("k_openai")||key("k_gemini"))}
+function verNum(n){return (n.match(/\d+(\.\d+)?/g)||["0"]).map(Number)}
+async function pickModel(){
+ if(key("m_gemini")){gemModel=key("m_gemini").replace(/^models\//,"");gemCands=[gemModel];return gemModel}
+ if(gemModel)return gemModel;
+ try{
+  const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models?pageSize=200",{headers:{"x-goog-api-key":key("k_gemini")}});
+  if(r.ok){const j=await r.json();const ms=(j.models||[]).filter(m=>(m.supportedGenerationMethods||[]).includes("generateContent")).map(m=>m.name.replace(/^models\//,""));
+   const bad=/(tts|audio|live|image|embed|vision|robotics|computer|thinking|exp)/i;
+   const stable=ms.filter(n=>/flash/i.test(n)&&!bad.test(n)&&!/preview/i.test(n));
+   const srt=arr=>arr.sort((a,b)=>((verNum(b)[0]||0)-(verNum(a)[0]||0))||(a.length-b.length));
+   const full=srt(stable.filter(n=>!/lite/i.test(n))),lite=srt(stable.filter(n=>/lite/i.test(n)));
+   let c=[...new Set([full[0],lite[0],"gemini-2.5-flash","gemini-2.5-flash-lite",full[1],lite[1]].filter(n=>n&&ms.includes(n)))];
+   if(!c.length)c=srt(ms.filter(n=>/flash/i.test(n)&&!bad.test(n)));
+   if(c.length){gemCands=c.slice(0,6);gemModel=gemCands[0];return gemModel}}
+ }catch(e){}
+ gemCands=["gemini-2.5-flash","gemini-2.5-flash-lite"];gemModel=gemCands[0];return gemModel;
+}
+function thinkCfg(m){if(/^gemini-[34]/.test(m))return {thinkingLevel:"low"};if(/^gemini-2\.5-flash$/.test(m))return {thinkingBudget:0};return null}
+function parseJ(txt){try{return JSON.parse(String(txt).replace(/^```(json)?|```$/g,"").trim())}catch(e){return {pt:txt,ru:"",fix_ru:""}}}
+async function gemCall(sys,contents,status){
+ if(!key("k_gemini"))throw new Error("Нет ключа Gemini.");
+ await pickModel();
+ const order=[gemModel,...gemCands.filter(m=>m!==gemModel)].slice(0,5);let lastErr="";
+ for(let mi=0;mi<order.length;mi++){
+  const m=order[mi];let useThink=true;if(mi>0)status&&status("Переключаюсь на запасную модель учителя…");
+  for(let a=0;a<2;a++){
+   const gc={responseMimeType:"application/json",temperature:0.6};const tc=useThink?thinkCfg(m):null;if(tc)gc.thinkingConfig=tc;
+   const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),30000);let r;
+   try{r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent`,{method:"POST",signal:ctl.signal,headers:{"x-goog-api-key":key("k_gemini"),"Content-Type":"application/json"},body:JSON.stringify({systemInstruction:{parts:[{text:sys}]},contents,generationConfig:gc})})}
+   catch(e){clearTimeout(tm);lastErr="нет связи с Google";continue}
+   clearTimeout(tm);
+   if(r.status===400&&useThink){const t=await r.text();if(/think/i.test(t)){useThink=false;a--;continue}throw new Error("Gemini 400: "+t.slice(0,200))}
+   if(r.status===429){lastErr="бесплатный лимит этой модели исчерпан";break}
+   if(r.status>=500||r.status===404){lastErr="модель недоступна";break}
+   if(!r.ok)throw new Error("Gemini "+r.status+": "+(await r.text()).slice(0,200));
+   const j=await r.json();const txt=(((j.candidates||[])[0]||{}).content||{}).parts?.filter(p=>!p.thought).map(p=>p.text||"").join("")||"";
+   gemModel=m;return parseJ(txt);
+  }
+ }
+ throw new Error("Gemini недоступен: "+lastErr+".");
+}
+const OA_PREF=["gpt-6-luna","gpt-5.6-luna","gpt-5-mini","gpt-5.4-nano","gpt-5-nano","gpt-4.1-mini","gpt-4o-mini"];
+const OA_PRICE={"gpt-6-luna":[0.10,0.50],"gpt-5.6-luna":[0.20,1.20],"gpt-5-mini":[0.25,2.00],"gpt-5.4-nano":[0.20,1.25],"gpt-5-nano":[0.05,0.40],"gpt-4.1-mini":[0.40,1.60],"gpt-4o-mini":[0.15,0.60]};
+let oaModel=null,oaNoReason=false;
+async function oaPick(){
+ if(key("m_openai"))return oaModel=key("m_openai");
+ if(oaModel)return oaModel;
+ try{const r=await fetch("https://api.openai.com/v1/models",{headers:{"Authorization":"Bearer "+key("k_openai")}});
+  if(r.status===401)throw new Error("ключ OpenAI неверный");
+  if(r.ok){const ids=((await r.json()).data||[]).map(m=>m.id);const f=OA_PREF.find(m=>ids.includes(m));if(f)return oaModel=f}
+ }catch(e){if(/неверный/.test(e.message))throw e}
+ return oaModel="gpt-4o-mini";
+}
+function oaCost(m,u){const p=OA_PRICE[m]||[0.5,2];return ((u.prompt_tokens||0)*p[0]+(u.completion_tokens||0)*p[1])/1e6}
+async function oaCall(sys,msgs,status){
+ const m=await oaPick();
+ for(let a=0;a<3;a++){
+  const body={model:m,messages:[{role:"system",content:sys},...msgs],response_format:{type:"json_object"}};
+  if(!oaNoReason&&/^gpt-(5|6)/.test(m))body.reasoning_effort="low";
+  const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),45000);let r;
+  try{r=await fetch("https://api.openai.com/v1/chat/completions",{method:"POST",signal:ctl.signal,headers:{"Authorization":"Bearer "+key("k_openai"),"Content-Type":"application/json"},body:JSON.stringify(body)})}
+  catch(e){clearTimeout(tm);status&&status("OpenAI не отвечает, пробую ещё раз…");continue}
+  clearTimeout(tm);
+  if(r.status===400&&body.reasoning_effort){const t=await r.text();if(/reasoning/i.test(t)){oaNoReason=true;a--;continue}throw new Error("OpenAI 400: "+t.slice(0,200))}
+  if(r.status===401)throw new Error("OpenAI: ключ неверный. Проверьте ⚙︎ Настройки.");
+  if(r.status===429){const t=await r.text();if(/insufficient_quota|billing/i.test(t))throw new Error("OpenAI: на счёте закончились деньги (пополните на platform.openai.com).");status&&status("OpenAI просит подождать…");await sleep(3000);continue}
+  if(r.status>=500){status&&status("OpenAI перегружен, пробую ещё раз…");await sleep(2000);continue}
+  if(!r.ok)throw new Error("OpenAI "+r.status+": "+(await r.text()).slice(0,200));
+  const j=await r.json();const txt=((j.choices||[])[0]||{}).message?.content||"";
+  if(j.usage){const u=LS.get("pl_oacost",{});if(u.m!==month()){u.m=month();u.usd=0;u.n=0}u.usd+=oaCost(m,j.usage);u.n++;LS.set("pl_oacost",u);showUsage()}
+  return parseJ(txt);
+ }
+ throw new Error("OpenAI сейчас недоступен.");
+}
+/* один вызов: OpenAI, при сбое — Gemini. hist: [{role:"user"|"model",text}] */
+async function ai(sys,hist,status){
+ let oaErr=null;
+ if(key("k_openai")){try{return await oaCall(sys,hist.map(h=>({role:h.role==="model"?"assistant":"user",content:h.text})),status)}catch(e){oaErr=e;if(!key("k_gemini"))throw e;status&&status("OpenAI недоступен, пробую Gemini…")}}
+ if(!key("k_gemini"))throw new Error("Нет ключа учителя: откройте ⚙︎ Настройки и введите ключ OpenAI или Gemini.");
+ try{return await gemCall(sys,hist.map(h=>({role:h.role==="model"?"model":"user",parts:[{text:h.text}]})),status)}
+ catch(e){if(oaErr)throw new Error(oaErr.message+" Gemini: "+e.message);throw e}
+}
+async function aiJudge(ru,target,said){
+ const sys=`You check a spoken translation exercise for a Russian-speaking English learner. Given the Russian prompt, the model English answer and what the student said (speech-recognition output, ignore punctuation/capitalization and contractions), decide if the student's sentence is a correct and natural English translation with the same grammar idea (tense, conditional type, passive, etc.). Small differences in word choice are fine. Answer ONLY JSON: {"ok":true|false,"fix_ru":"if not ok: short explanation IN RUSSIAN of the mistake; if ok but could be better: a short tip in Russian; otherwise empty"}`;
+ return ai(sys,[{role:"user",text:`Russian: ${ru}\nModel answer: ${target}\nStudent said: ${said}`}]);
+}
+
+/* ===================== РАЗГОВОР ===================== */
+function addBubble(cls,html){const d=document.createElement("div");d.className="bubble "+cls;d.innerHTML=html;$("chatLog").appendChild(d);d.scrollIntoView({behavior:"smooth",block:"end"});return d}
+async function teacherTurn(userText){
+ const wait=addBubble("tu",`<span class="muted">Учитель думает…</span>`);
+ chat.push({role:"user",text:userText});
+ try{const o=await ai(diagMode?DIAG_SYS():SYS,chat,msg=>{wait.innerHTML=`<span class="muted">Учитель думает… (${esc(msg)})</span>`});
+  chat.push({role:"model",text:JSON.stringify(o)});
+  wait.innerHTML=(o.fix_ru?`<div class="wfix">✎ ${esc(o.fix_ru)}</div>`:"")+
+   `<div class="en">${esc(o.pt||"")}</div><div class="ru">${esc(o.ru||"")}</div>${diagMode&&o.q?`<div class="muted">Вопрос ${esc(o.q)} из 10</div>`:""}
+   <button class="b s">▶ Повторить</button><button class="b s">🐢</button>${o.done?"":`<button class="b mic">🎤 Ответить</button>`}`;
+  document.querySelectorAll("#chatLog .bubble button.mic").forEach(x=>{if(!wait.contains(x))x.remove()});
+  const bs=wait.querySelectorAll("button");bs[0].onclick=()=>say(o.pt).catch(()=>{});bs[1].onclick=()=>say(o.pt,{slow:true}).catch(()=>{});
+  if(bs[2]){bs[2].onclick=()=>replyMic(bs[2]);bs[2].scrollIntoView({behavior:"smooth",block:"center"})}
+  if(o.done){diagMode=false;const lv={level:o.level||"",report:o.report_ru||"",lessons:o.lessons||[],t:Date.now()};LS.set("en_level",lv);SYS=buildSYS(LESSON);
+   addBubble("tu",`<h2>Результат проверки: ${esc(lv.level)}</h2><div style="white-space:pre-wrap">${esc(lv.report)}</div>${lv.lessons.length?`<p><b>Рекомендуемые уроки:</b> ${lv.lessons.map(esc).join(", ")}</p>`:""}<p class="muted">Результат сохранён (Сегодня и Прогресс). Учитель теперь подстраивается под этот уровень.</p>`);
+   $("cMic").disabled=true;$("cSend").disabled=true}
+  await say(o.pt).catch(e=>wait.insertAdjacentHTML("beforeend",`<div class="err">${esc(e.message)}</div>`));
+ }catch(e){chat.pop();wait.innerHTML=`<div class="err">${esc(e.message||e)}</div><button class="b s">↻ Повторить</button>`;wait.querySelector("button").onclick=()=>{wait.remove();teacherTurn(userText)}}
+}
+function startChat(diag){diagMode=diag;chat=[];$("chatLog").innerHTML="";$("cMic").disabled=false;$("cSend").disabled=false;
+ teacherTurn(diag?"(Start the placement test: greet me briefly in English and ask question 1.)":"(Start the lesson: greet me briefly and ask the first question about the lesson topic.)")}
+$("cStart").onclick=()=>startChat(false);
+$("cDiag").onclick=()=>{if(confirm("Проверка уровня: 10 вопросов, от простых к сложным, около 15–20 минут. Отвечайте подробно, как можете. Начать?"))startChat(true)};
+$("cReset").onclick=()=>{chat=[];diagMode=false;$("chatLog").innerHTML="";$("cMic").disabled=true;$("cSend").disabled=true};
+function replyMic(btn){
+ return listen(btn,"🎤 Ответить",null).then(async r=>{
+  if(!r)return;
+  if(r.none||!r.text){addBubble("me",`<span class="muted">(не расслышал — попробуйте ещё раз)</span>`);return}
+  if(btn!==$("cMic"))btn.remove();
+  addBubble("me",esc(r.text));await teacherTurn(r.text);
+ }).catch(e=>addBubble("tu",`<div class="err">${esc(e.message||e)}</div>`));
+}
+$("cMic").onclick=()=>replyMic($("cMic"));
+$("cSend").onclick=async()=>{const t=$("cText").value.trim();if(!t)return;$("cText").value="";addBubble("me",esc(t));await teacherTurn(t)};
+$("cText").addEventListener("keydown",e=>{if(e.key==="Enter")$("cSend").click()});
+
+/* ===================== ПИСЬМО ===================== */
+const wc=s=>(s.trim().match(/[A-Za-z0-9'’-]+/g)||[]).length;
+function renderWriteTasks(){const L=LESSONS[LESSON];
+ $("wTask").innerHTML=L.writing.map((w,i)=>`<option value="${i}">Задание ${i+1} (${w.min}–${w.max} слов)</option>`).join("");
+ showTask();renderWHist()}
+function showTask(){const w=LESSONS[LESSON].writing[+$("wTask").value||0];$("wTaskText").textContent=w.ru+` Объём: ${w.min}–${w.max} слов.`;
+ const d=LS.get("en_wdraft",{})[LESSON+":"+$("wTask").value];$("wText").value=d||"";updCount();$("wRes").innerHTML=""}
+function updCount(){const w=LESSONS[LESSON].writing[+$("wTask").value||0],n=wc($("wText").value);
+ $("wCount").innerHTML=`Слов: <b>${n}</b> (нужно ${w.min}–${w.max})`+(n&&n<w.min?` <span style="color:var(--warn)">— мало</span>`:n>w.max?` <span style="color:var(--warn)">— больше нормы</span>`:"")}
+$("wTask").onchange=showTask;
+$("wText").oninput=()=>{updCount();const d=LS.get("en_wdraft",{});d[LESSON+":"+$("wTask").value]=$("wText").value;LS.set("en_wdraft",d)};
+$("wClear").onclick=()=>{if(confirm("Очистить текст?")){$("wText").value="";$("wText").oninput()}};
+function wResHtml(o){
+ return `${o.level?`<p><span class="pill">оценка уровня: ${esc(o.level)}</span></p>`:""}<div>${esc(o.comment_ru||"")}</div>
+ ${(o.errors||[]).length?`<h2 style="margin-top:12px">Ошибки</h2>`+(o.errors||[]).map(e=>`<div class="wfix"><s>${esc(e.wrong)}</s> → <b>${esc(e.right)}</b><br><span class="muted">${esc(e.why_ru)}</span></div>`).join(""):`<p style="color:var(--ok)">Ошибок не найдено.</p>`}
+ ${o.corrected?`<h2 style="margin-top:12px">Исправленный текст</h2><div class="card" style="white-space:pre-wrap">${esc(o.corrected)}</div>`:""}
+ ${o.better?`<h2>Как сказать на уровне B2</h2><div class="card" style="white-space:pre-wrap">${esc(o.better)}</div>`:""}`;
+}
+$("wCheck").onclick=async()=>{
+ const text=$("wText").value.trim(),w=LESSONS[LESSON].writing[+$("wTask").value||0];
+ if(wc(text)<15){$("wRes").innerHTML=`<div class="err">Напишите хотя бы 15 слов.</div>`;return}
+ $("wRes").innerHTML=`<span class="muted">Учитель проверяет…</span>`;$("wCheck").disabled=true;
+ const sys=`You are an experienced American English teacher checking a written task by ${STUDENT()} (current level ${LEVEL()}, goal B2). Task (in Russian): "${w.ru}" Required length: ${w.min}-${w.max} words. Lesson grammar focus: ${LESSONS[LESSON].focus}
+Find ALL grammar, vocabulary, spelling and style mistakes (American English). For letters, also check format (greeting, purpose, closing) and register.
+Answer ONLY JSON: {"level":"estimated CEFR level of this text","comment_ru":"3-5 sentences IN RUSSIAN: what is good, what to improve, whether the task and length are fulfilled","errors":[{"wrong":"fragment","right":"correction","why_ru":"short explanation in Russian"}],"corrected":"the full corrected text, keeping the student's ideas","better":"2-3 key sentences rewritten in natural B2 style"}`;
+ try{const o=await ai(sys,[{role:"user",text}],m=>$("wRes").innerHTML=`<span class="muted">Учитель проверяет… (${esc(m)})</span>`);
+  $("wRes").innerHTML=wResHtml(o);
+  const h=LS.get("en_writing",[]);h.unshift({l:LESSON,task:w.ru,text,o,t:Date.now(),n:wc(text)});LS.set("en_writing",h.slice(0,30));renderWHist();
+ }catch(e){$("wRes").innerHTML=`<div class="err">${esc(e.message||e)}</div>`}
+ finally{$("wCheck").disabled=false}
+};
+function renderWHist(){const h=LS.get("en_writing",[]);
+ $("wHist").innerHTML=h.length?h.map((x,i)=>`<details><summary>${new Date(x.t).toLocaleDateString("ru")} · урок ${x.l} · ${x.n} слов${x.o&&x.o.level?" · "+esc(x.o.level):""}</summary><p class="muted">${esc(x.task)}</p><div style="white-space:pre-wrap">${esc(x.text)}</div>${wResHtml(x.o||{})}</details>`).join(""):`<span class="muted">Пока нет проверенных писем.</span>`}
+
+/* ===================== ПРОГРЕСС ===================== */
+function levelHtml(){const l=LS.get("en_level",null);
+ if(!l||!l.level)return `<p>🧭 <b>Уровень ещё не проверен.</b> Откройте «5. Разговор» → «Проверка уровня» (15–20 минут): учитель определит уровень и подскажет, с каких уроков начать.</p>`;
+ return `<p>🧭 Ваш уровень: <b>${esc(l.level)}</b> <span class="muted">(проверка ${new Date(l.t).toLocaleDateString("ru")})</span>${l.lessons&&l.lessons.length?` · рекомендованы уроки: <b>${l.lessons.map(esc).join(", ")}</b>`:""}</p>`}
+function allItems(){const out=[];Object.entries(LESSONS).forEach(([n,L])=>[["intro","i"],["qn","q"],["phr","p"]].forEach(([a,pf])=>L[a].forEach((x,i)=>out.push(["E"+n+pf+i,x,n]))));return out}
+function renderProg(){
+ const p=LS.get("en_prog",{});const ds=LS.get("en_drill",{ok:0,n:0});const wr=LS.get("en_writing",[]);
+ const items=allItems().filter(([id])=>p[id]);
+ const weak=items.filter(([id])=>p[id].best<70).map(([,x])=>esc(x.en));
+ const l=LS.get("en_level",null);
+ $("progBox").innerHTML=levelHtml()+(l&&l.report?`<details><summary>Отчёт о проверке уровня</summary><div style="white-space:pre-wrap">${esc(l.report)}</div></details>`:"")+
+  `<p>Тренажёр: верно <b>${ds.ok}</b> из <b>${ds.n}</b> · Проверенных писем: <b>${wr.length}</b></p>`+
+  (weak.length?`<p><b>Повторить</b> (лучший балл ниже 70): ${weak.join(" · ")}</p>`:"")+
+  (items.length?`<table class="m"><tr><th>Фраза</th><th>Урок</th><th>Лучший балл</th><th>Попыток</th></tr>${items.map(([id,x,n])=>`<tr><td>${esc(x.en)}</td><td>${n}</td><td>${p[id].best}</td><td>${p[id].n}</td></tr>`).join("")}</table>`:`<p class="muted">Баллы появятся, когда вы начнёте произносить фразы.</p>`);
+}
+$("pClear").onclick=()=>{if(confirm("Сбросить баллы произношения и статистику тренажёра? Карточки, письма и уровень не затрагиваются.")){LS.set("en_prog",{});LS.set("en_drill",{ok:0,n:0});renderProg();drillStat()}};
+
+/* ===================== НАСТРОЙКИ ===================== */
+$("sSave").onclick=()=>{saveKeys();gemModel=null;oaModel=null;$("sRes").innerHTML=`<span style="color:var(--ok)">Сохранено.</span>`};
+$("sTest").onclick=async()=>{saveKeys();gemModel=null;let h="";
+ try{await ttsBlob("Hello!","0%");h+=`<div style="color:var(--ok)">✓ Azure: озвучка работает</div>`}catch(e){h+=`<div class="err">✗ Azure: ${esc(e.message)}</div>`}
+ if(key("k_openai")){oaModel=null;try{const m=await oaPick();h+=`<div style="color:var(--ok)">✓ OpenAI: ключ работает, учитель: <b>${esc(m)}</b></div>`}catch(e){h+=`<div class="err">✗ OpenAI: ${esc(e.message)}</div>`}}
+ try{if(!key("k_gemini"))throw new Error("нет ключа (необязательно)");const m=await pickModel();h+=`<div style="color:var(--ok)">✓ Gemini (запасной): <b>${esc(m)}</b></div>`}catch(e){h+=`<div class="muted">Gemini: ${esc(e.message)}</div>`}
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;h+=SR?`<div style="color:var(--ok)">✓ Бесплатное распознавание браузера доступно</div>`:`<div class="muted">Бесплатное распознавание в этом браузере недоступно (нужен Chrome или Safari)</div>`;
+ $("sRes").innerHTML=h};
+["rate","voice","sttMode"].forEach(id=>{const v=LS.get("en_"+id,null);if(v)$(id).value=v;$(id).onchange=()=>LS.set("en_"+id,$(id).value)});
+$("gender").value=FEMALE?"f":"m";$("gender").onchange=()=>{try{localStorage.setItem("en_gender",$("gender").value)}catch(e){};location.reload()};
+
+/* ===================== ИНТЕРВАЛЬНОЕ ПОВТОРЕНИЕ (SM-2, как Anki) ===================== */
+const DECK_ALL={};
+Object.entries(LESSONS).forEach(([n,L])=>{const k=(arr,c,kind)=>(arr||[]).map(x=>({...x,id:"E"+n+c+":"+x.en,kind:kind+" · урок "+n}));
+ DECK_ALL[n]=[...k(L.intro,"i","Фраза"),...k(L.words,"w","Слово"),...k(L.qn,"q","Фраза"),...k(L.phr,"p","Фраза"),...k(L.bank,"b","Перевод")]});
+let DECK=[];
+function rebuildDeck(){const un=LS.get("en_unlocked",[1]);DECK=Object.keys(DECK_ALL).map(Number).filter(n=>un.includes(n)).sort((a,b)=>a-b).flatMap(n=>DECK_ALL[n])}
+const SRS_CFG={newPerDay:10,steps:[1,10],relearn:[10],grad:1,easyIvl:4,startEase:2.5,hardMul:1.2,easyBonus:1.3,minEase:1.3};
+const MIN=60000;
+function dayNum(t){return Math.floor((t-4*3600000-new Date(t).getTimezoneOffset()*MIN)/86400000)}
+const today=()=>dayNum(Date.now());
+function srsAll(){return LS.get("en_srs",{})}
+function srsSave(a){LS.set("en_srs",a)}
+function srsMeta(){const m=LS.get("en_srsmeta",{});if(m.day!==today()){m.day=today();m.newToday=0;m.dayDone=false;m.eveDone=false}return m}
+function isDue(c,now){if(!c)return false;if(c.state==="review")return c.dueDay<=dayNum(now);return c.due<=now}
+function fmtIvl(c){if(c.state==="review")return c.ivl+" дн.";const m=Math.round((c.due-Date.now())/MIN);return m<1?"<1 мин":m+" мин"}
+function schedule(c0,g,now){
+ const c=Object.assign({state:"new",step:0,ease:SRS_CFG.startEase,ivl:0,lapses:0,reps:0},c0||{});
+ c.reps++;c.last=now;c.lastDay=dayNum(now);
+ if(c.state==="new"||c.state==="learn"||c.state==="relearn"){
+  const steps=c.state==="relearn"?SRS_CFG.relearn:SRS_CFG.steps;
+  if(c.state==="new")c.state="learn";
+  const grad=ivl=>{c.state="review";c.ivl=ivl;c.dueDay=dayNum(now)+ivl;delete c.due};
+  if(g===1){c.step=0;c.due=now+steps[0]*MIN}
+  else if(g===2){c.due=now+(c.step===0&&steps.length>1?(steps[0]+steps[1])/2:steps[c.step])*MIN}
+  else if(g===3){c.step++;if(c.step>=steps.length)grad(c.state==="relearn"?Math.max(1,c.ivl):SRS_CFG.grad);else c.due=now+steps[c.step]*MIN}
+  else grad(c.state==="relearn"?Math.max(1,c.ivl)+1:SRS_CFG.easyIvl);
+ }else{
+  if(g===1){c.lapses++;c.ease=Math.max(SRS_CFG.minEase,c.ease-0.2);c.ivl=1;c.state="relearn";c.step=0;c.due=now+SRS_CFG.relearn[0]*MIN;delete c.dueDay}
+  else{let ivl;
+   if(g===2){ivl=Math.max(c.ivl+1,Math.round(c.ivl*SRS_CFG.hardMul));c.ease=Math.max(SRS_CFG.minEase,c.ease-0.15)}
+   else if(g===3)ivl=Math.max(c.ivl+1,Math.round(c.ivl*c.ease));
+   else{ivl=Math.max(c.ivl+2,Math.round(c.ivl*c.ease*SRS_CFG.easyBonus));c.ease+=0.15}
+   c.ivl=Math.min(ivl,3650);c.dueDay=dayNum(now)+c.ivl}
+ }
+ return c;
+}
+let Q=[],qMode=null,qCard=null,qSug=3;
+function buildDay(){const a=srsAll(),m=srsMeta(),now=Date.now();
+ const due=DECK.filter(d=>a[d.id]&&isDue(a[d.id],now+20*MIN));
+ const fresh=DECK.filter(d=>!a[d.id]).slice(0,Math.max(0,SRS_CFG.newPerDay-m.newToday));
+ return [...due.sort(()=>Math.random()-.5),...fresh]}
+function buildEve(){const a=srsAll();return DECK.filter(d=>a[d.id]&&a[d.id].lastDay===today()).sort(()=>Math.random()-.5).slice(0,25)}
+function renderToday(){
+ const a=srsAll(),m=srsMeta(),now=Date.now();
+ const dueN=DECK.filter(d=>a[d.id]&&isDue(a[d.id],now+20*MIN)).length;
+ const newN=Math.min(DECK.filter(d=>!a[d.id]).length,Math.max(0,SRS_CFG.newPerDay-m.newToday));
+ const eveN=buildEve().length,known=DECK.filter(d=>a[d.id]&&a[d.id].state==="review").length;
+ $("levelBox").innerHTML=levelHtml();
+ $("todayBox").innerHTML=`<p class="muted">${new Date().toLocaleDateString("ru",{weekday:"long",day:"numeric",month:"long"})}</p>
+ <p><b>☀️ Дневное занятие</b> ${m.dayDone?'<span style="color:var(--ok)">✓ выполнено</span>':''}<br>К повторению: <b>${dueN}</b> · новых: <b>${newN}</b></p>
+ <button class="b" id="goDay" ${dueN+newN?"":"disabled"}>Начать повторение</button>
+ <p style="margin-top:14px"><b>🌙 Вечернее повторение (5 мин)</b> ${m.eveDone?'<span style="color:var(--ok)">✓ выполнено</span>':''}<br>Пройдено сегодня: <b>${eveN}</b> карточек</p>
+ <button class="b s" id="goEve" ${eveN?"":"disabled"}>Начать вечернее повторение</button>
+ <p class="muted" style="margin-top:14px">План на 30–50 минут: повторение карточек (10–15 мин) → урок: примеры, правило, тренажёр (10–15 мин) → разговор с учителем или письмо (10–20 мин).</p>
+ ${(()=>{const t=LS.get("en_lastbackup",0);return Object.keys(a).length&&Date.now()-t>7*86400000?`<p style="color:var(--warn)">💾 Прогресс не сохранялся больше недели. ⚙︎ Настройки → «Сохранить прогресс в файл».</p>`:""})()}
+ <p class="muted">Карточек в открытых уроках: ${DECK.length} · уже в долгом повторении: ${known}</p>`;
+ $("goDay").onclick=()=>startQ("day");$("goEve").onclick=()=>startQ("eve");
+}
+function startQ(mode){qMode=mode;Q=mode==="day"?buildDay():buildEve();$("revCard").style.display="block";nextCard()}
+function nextCard(){
+ $("rvRes").innerHTML="";$("rvGrades").innerHTML="";$("rvNew").innerHTML="";$("rvActions").style.display="block";
+ if(!Q.length){const m=srsMeta();if(qMode==="day")m.dayDone=true;else m.eveDone=true;LS.set("en_srsmeta",m);
+  $("revCard").style.display="none";renderToday();
+  $("todayBox").insertAdjacentHTML("afterbegin",`<p style="color:var(--ok)"><b>${qMode==="day"?"Дневное повторение закончено! Теперь урок, разговор или письмо.":"Вечернее повторение закончено. Good night!"}</b></p>`);return}
+ qCard=Q.shift();const isNew=!srsAll()[qCard.id];
+ $("rvKind").textContent=(isNew?"🆕 Новая карточка · ":"")+qCard.kind+" · скажите по-английски:";
+ $("rvFront").textContent=qCard.ru;
+ if(isNew&&qMode==="day"){$("rvNew").innerHTML=`<div class="en">${esc(qCard.en)}</div><p class="muted">Новое: послушайте и повторите вслух.</p>`;say(qCard.en).catch(()=>{})}
+ $("rvLeft").textContent="Осталось: "+(Q.length+1);
+}
+function judge(r){
+ const ok=looseEq(r.text,qCard.en),sc=scoreOf(r);
+ return {sug:!ok?1:(sc!=null&&sc<60?2:3),html:(ok?`<b style="color:var(--ok)">✓ Верно!</b> ${scoreHtml(r)}`:`<b style="color:var(--bad)">✗ Не совсем. Распознано: «${esc(r.text)}»</b>`)+(r.free?"":`<div>${wordsHtml(r)}</div>`)};
+}
+function reveal(r,noPlay){
+ $("rvActions").style.display="none";
+ $("rvRes").innerHTML=`<div id="rvTry">${r||""}</div><div class="card"><div class="en">${esc(qCard.en)}</div><button class="b s" id="rvPlay">▶ Слушать</button><button class="b s" id="rvSlow">🐢</button><button class="b mic" id="rvRetry">🎤 Сказать ещё раз</button></div>`;
+ $("rvPlay").onclick=()=>say(qCard.en).catch(()=>{});$("rvSlow").onclick=()=>say(qCard.en,{slow:true}).catch(()=>{});
+ $("rvRetry").onclick=()=>listen($("rvRetry"),"🎤 Сказать ещё раз",qCard.en).then(r2=>{
+   if(!r2)return;
+   if(r2.none){$("rvTry").innerHTML=`<div class="err">Не расслышал. Скажите ещё раз, громче.</div>`;return}
+   const j=judge(r2);qSug=j.sug;reveal(`<div class="muted">Новая попытка:</div>`+j.html,true);
+ }).catch(e=>{$("rvTry").innerHTML=`<div class="err">${esc(e.message||e)}</div>`});
+ if(!noPlay)say(qCard.en).catch(()=>{});
+ const a=srsAll(),now=Date.now();
+ if(qMode==="eve"){
+  $("rvGrades").innerHTML=`<button class="b" data-g="ok">✓ Помню</button><button class="b s" data-g="no">✗ Не вспомнил${FEMALE?"а":""}</button>`;
+  $("rvGrades").querySelectorAll("button").forEach(b=>b.onclick=()=>{
+   if(b.dataset.g==="no"){const c=a[qCard.id];if(c){if(c.state==="review"&&c.dueDay>today()+1)c.dueDay=today()+1;else if(c.state!=="review")c.due=Math.min(c.due||now,now+10*MIN);a[qCard.id]=c;srsSave(a)}}
+   nextCard()});
+  return;
+ }
+ const names=["","Снова","Трудно","Хорошо","Легко"];
+ $("rvGrades").innerHTML=`<p class="muted">Насколько легко вспомнили? Подсвечен вариант, который предлагает программа.</p>`+[1,2,3,4].map(g=>`<button class="b ${g===qSug?"":"s"}" data-g="${g}">${names[g]}<br><small>${fmtIvl(schedule(a[qCard.id],g,now))}</small></button>`).join("");
+ $("rvGrades").querySelectorAll("button").forEach(b=>b.onclick=()=>{
+  const g=+b.dataset.g,all=srsAll(),wasNew=!all[qCard.id];const c=schedule(all[qCard.id],g,Date.now());all[qCard.id]=c;srsSave(all);
+  if(wasNew){const m=srsMeta();m.newToday++;LS.set("en_srsmeta",m)}
+  if(c.state!=="review"&&c.due<=Date.now()+20*MIN)Q.splice(Math.min(Q.length,3),0,qCard);
+  nextCard()});
+}
+$("rvShow").onclick=()=>{qSug=1;reveal("")};
+$("rvMic").onclick=()=>listen($("rvMic"),"🎤 Сказать по-английски",qCard.en).then(r=>{
+ if(!r)return;
+ if(r.none){$("rvRes").innerHTML=`<div class="err">Не расслышал. Скажите ещё раз, громче.</div>`;return}
+ const j=judge(r);qSug=j.sug;reveal(j.html);
+}).catch(e=>$("rvRes").innerHTML=`<div class="err">${esc(e.message||e)}</div>`);
+
+/* ===================== РЕЗЕРВНАЯ КОПИЯ ===================== */
+const BK_KEYS=["en_lesson","en_unlocked","en_grid","en_bank","en_dverb","en_srs","en_srsmeta","en_prog","en_drill","en_gender","en_rate","en_voice","en_sttMode","en_level","en_writing","en_wdraft"];
+function bkInfo(){const t=LS.get("en_lastbackup",0);$("bkRes").innerHTML=t?`<span class="muted">Последнее сохранение: ${new Date(t).toLocaleString("ru")}</span>`:`<span class="muted">Резервных копий ещё не было.</span>`}
+$("bkSave").onclick=()=>{
+ const data={};BK_KEYS.forEach(k=>{try{const v=localStorage.getItem(k);if(v!=null)data[k]=v}catch(e){}});
+ const blob=new Blob([JSON.stringify({app:"english-en-US",version:1,saved:new Date().toISOString(),data},null,1)],{type:"application/json"});
+ const a=document.createElement("a");const d=new Date();
+ a.download=`english-progress-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}.json`;
+ a.href=URL.createObjectURL(blob);document.body.appendChild(a);a.click();a.remove();
+ LS.set("en_lastbackup",Date.now());bkInfo();
+ $("bkRes").insertAdjacentHTML("afterbegin",`<div style="color:var(--ok)">✓ Файл «${a.download}» сохранён в папку «Загрузки».</div>`);
+};
+$("bkLoad").onclick=()=>$("bkFile").click();
+$("bkFile").onchange=async()=>{
+ const f=$("bkFile").files[0];$("bkFile").value="";if(!f)return;
+ try{const o=JSON.parse(await f.text());
+  if(o.app!=="english-en-US"||!o.data)throw new Error("Это не файл прогресса английской программы.");
+  if(!confirm(`Загрузить прогресс от ${new Date(o.saved).toLocaleString("ru")}? Текущий прогресс английского в этом браузере будет заменён.`))return;
+  BK_KEYS.forEach(k=>{try{if(o.data[k]!=null)localStorage.setItem(k,o.data[k]);else localStorage.removeItem(k)}catch(e){}});
+  LS.set("en_lastbackup",Date.now());alert("Прогресс загружен. Страница перезагрузится.");location.reload();
+ }catch(e){$("bkRes").innerHTML=`<div class="err">Не удалось загрузить: ${esc(e.message||e)}</div>`}
+};
+
+/* ===================== УРОКИ ===================== */
+function renderLessonBar(){
+ $("lessonBar").innerHTML=Object.entries(LESSONS).map(([n,L])=>`<button data-l="${n}" class="${+n===LESSON?"on":""}" title="${esc(L.title)}">${n}. ${esc(L.short)}</button>`).join("");
+ $("lessonBar").querySelectorAll("button").forEach(b=>b.onclick=()=>applyLesson(+b.dataset.l));
+}
+function applyLesson(n){
+ LESSON=n;try{localStorage.setItem("en_lesson",n)}catch(e){}
+ const un=LS.get("en_unlocked",[1]);if(!un.includes(n)){un.push(n);LS.set("en_unlocked",un)}
+ rebuildDeck();
+ const L=LESSONS[n];
+ $("lTitle").textContent=L.title;$("lDesc").innerHTML=L.desc;$("gramBox").innerHTML=L.gram;
+ bindCards($("introList"),L.intro,"E"+n+"i");bindCards($("qnList"),L.qn,"E"+n+"q");bindCards($("phrList"),L.phr,"E"+n+"p");bindCards($("wordList"),L.words,"E"+n+"w");
+ if(L.tenses){$("tableCard").style.display="";
+  const opts=L.verbs.map(v=>`<option value="${v}">${VERBS[v].en.base} ${VERBS[v].obj[0]} — ${VERBS[v].ru.tr}</option>`).join("");
+  $("verbSel").innerHTML=opts;renderMatrix();
+  $("dVerbSel").innerHTML=opts;$("dVerbSel").style.display="";$("gClear").textContent="Очистить таблицу";
+  if(!L.verbs.includes(dVerb)){dVerb=L.verbs[0];LS.set("en_dverb",dVerb)}$("dVerbSel").value=dVerb;
+  $("dTitle").textContent="Тренажёр: таблица времён";
+  $("dHelp").innerHTML="Вы видите фразу по-русски и название времени. Скажите её по-английски <b>целиком, с местоимением</b>. Каждая верная фраза отмечается в таблице.";
+ }else{$("tableCard").style.display="none";$("dVerbSel").style.display="none";$("gClear").textContent="Начать заново";
+  $("dTitle").textContent="Тренажёр: перевод фраз";
+  $("dHelp").innerHTML="Вы видите фразу по-русски. Скажите её по-английски. Если вариант отличается от образца, учитель проверит, правильный ли он.";}
+ cur=null;$("dPrompt").textContent="Нажмите «Новое задание»";$("dRes").innerHTML="";$("dMic").disabled=true;$("dShow").disabled=true;renderGrid();
+ SYS=buildSYS(n);diagMode=false;chat=[];$("chatLog").innerHTML="";$("cMic").disabled=true;$("cSend").disabled=true;
+ renderWriteTasks();renderLessonBar();if($("t-today").classList.contains("on"))renderToday();
+ setTimeout(setNavH,0);
+}
+
+/* ===================== СТАРТ ===================== */
+document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>{
+ document.querySelectorAll("#nav button").forEach(x=>x.classList.toggle("on",x===b));
+ document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id==="t-"+b.dataset.t));
+ if(b.dataset.t==="prog")renderProg();if(b.dataset.t==="today")renderToday();
+ setTimeout(setNavH,0);
+});
+loadKeys();showUsage();bkInfo();
+$("verbSel").onchange=renderMatrix;applyLesson(LESSON);drillStat();
+document.querySelector('#nav button[data-t="today"]').click();
+if(!key("k_azure")){document.querySelector('#nav button[data-t="set"]').click();$("sRes").innerHTML=`<div class="err">Введите ключи (те же, что в португальской программе) и нажмите «Сохранить».</div>`}
+</script>
+</body></html>
