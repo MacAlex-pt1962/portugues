@@ -49,7 +49,7 @@ table.g3 td.cur{outline:3px solid var(--mid);outline-offset:-3px}
 <body><main>
 <div id="lessonBar" style="display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 8px"></div>
 <h1 id="lTitle">Урок 1</h1>
-<p class="muted" style="margin:0">Английский (американский) · путь к B2 · Версия 1.1 · 22.12.2026</p>
+<p class="muted" style="margin:0">Английский (американский) · путь к B2 · Версия 1.2 · 22.12.2026</p>
 <p class="muted" id="lDesc"></p>
 <nav id="nav">
 <button data-t="today">📅 Сегодня</button>
@@ -825,7 +825,18 @@ function addBubble(cls,html){const d=document.createElement("div");d.className="
 async function teacherTurn(userText){
  const wait=addBubble("tu",`<span class="muted">Учитель думает…</span>`);
  chat.push({role:"user",text:userText});
- try{const o=await ai(diagMode?DIAG_SYS():SYS,chat,msg=>{wait.innerHTML=`<span class="muted">Учитель думает… (${esc(msg)})</span>`});
+ try{const st=msg=>{wait.innerHTML=`<span class="muted">Учитель думает… (${esc(msg)})</span>`};
+  let o=await ai(diagMode?DIAG_SYS():SYS,chat,st);
+  if(diagMode){
+   const answers=chat.filter(h=>h.role==="user").length-1;
+   if(o.done===true||o.done==="true")o.done=true;
+   else if(o.level&&o.report_ru)o.done=true;
+   else if(answers>=10||o.level||(+o.q>10)){
+    /* учитель забыл выдать итог — просим отдельно */
+    const h2=chat.concat([{role:"model",text:JSON.stringify(o)},{role:"user",text:"(The test is OVER: the student has answered all 10 questions. Do not ask anything. Return ONLY the final JSON with done:true, a one-sentence thank-you in pt, level, report_ru and lessons, exactly as specified.)"}]);
+    try{const f=await ai(DIAG_SYS(),h2,st);if(f&&(f.level||f.report_ru))o=Object.assign({},f,{done:true,pt:f.pt||"Thank you! The test is over.",ru:f.ru||"Спасибо! Тест окончен."})}catch(e){}
+   }
+  }
   chat.push({role:"model",text:JSON.stringify(o)});
   wait.innerHTML=(o.fix_ru?`<div class="wfix">✎ ${esc(o.fix_ru)}</div>`:"")+
    `<div class="en">${esc(o.pt||"")}</div><div class="ru">${esc(o.ru||"")}</div>${diagMode&&o.q?`<div class="muted">Вопрос ${esc(o.q)} из 10</div>`:""}
